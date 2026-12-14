@@ -133,3 +133,38 @@ The vowel sign ຽ can occur without the preposed ເ in forms such as ວຽງ
 - Current open architectural PR: [#145](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/145). Its neural-first CLI/Python typed-IPA stage is not in current main. Head \`a70769d7005e40e15b68a3df181cadbfa4cce51f\` is 24 commits ahead / 428 behind current main, merge base \`c0d7218da907dbe0bae6cadb42824ca0cd09b83a\`, and GitHub reports non-mergeable. It remains open because its core change is unique; do not merge wholesale or force-update. Acceptance: selective port onto a fresh current-main branch, exact-head Python/Node/Chromium + pinned model smoke/benchmark + generated-data checks, then verify Pages architecture separately.
 - The neural-first PR's historic exact-head CI does not establish current-main integration. The static Pages app still cannot run the Python/PyTorch model without a separately deployed inference backend. Independent adjudicated Lao IPA gold remains 0; tone/contextual and word-segmentation coverage remain PARTIAL / evidence-limited.
 - \`main\` branch protection was reported disabled by GitHub; no repository settings were changed. Preserve this as a release-control risk.
+
+
+## Comprehensive phonetic IPA coverage expansion — 2026-12-15
+
+**Scope:** Vientiane-oriented Lao profile first; dialects remain separate. This is an evidence-gated coverage update, not a claim of complete IPA coverage.
+
+### Newly consolidated source evidence
+
+- Ueda's Vientiane description is a one-speaker phonological baseline, not a population norm. It supports a 20-onset inventory, nine vowel qualities with short/long contrast, three diphthongs, nine codas and five lexical tones, with tone availability conditioned by live/checked rhyme type. The paper's extracted vowel/diphthong symbols contain text corruption in some locations; those forms must be checked against the original publication before any machine-readable IPA is added. [Ued94]
+- Ueda reports candidate narrow-phonetic behaviours requiring source-located, environment-specific validation: possible affrication of /c/; preglottalized or implosive-like realizations of /b,d/; retracted /s/ before front vowels; vowel nasalization after /h/; variable approximant/fricative/vocalic realizations of /w/; reduced frication of /j/ before wide vowels; and unreleased stop codas. These are not new phonemes and must not be applied as universal replacements. [Ued94]
+- Yanagimura measured all 25 ordered combinations of the five Vientiane tones. Carryover effects are stronger/longer and tend toward assimilation of following onset F0; anticipatory effects are mostly dissimilatory. This is a contextual F0 layer, not 25 additional lexical tones. [Yan11]
+- Lao word/foot structure includes stressed tone-bearing syllables, dependent unstressed syllables, clitics, and final-foot prominence; loanword and compound syllables can reduce or neutralize tone. The existing tone function accepts onset class, syllable type, vowel length and tone mark, but no preceding/following tone or prosodic-position context. [Enf07, Enf20]
+
+### Verified implementation comparison
+
+- `src/lao_ukrainian/phonology.py` currently computes a lexical tone category from local onset/rhyme/tone-mark features and applies the selected IPA profile. It does not model the 25 adjacent-tone F0 contexts, stress/foot structure, phrase position, or the reported segmental phonetic variants.
+- Existing fixtures and tone rules remain valuable lexical-tone coverage; they are not evidence that contextual surface F0 or narrow allophones are implemented.
+- Open PR [#145](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/145) remains unique for its neural-first typed-IPA Python/CLI stage but is 24 ahead / 428 behind current main and non-mergeable. Do not merge wholesale. Selective port is a separate engineering task after this profile/evidence contract is implemented and reviewed.
+
+### Task ledger
+
+| Work item | Status | Acceptance evidence |
+|---|---|---|
+| Lexical inventory and live/checked tone conditioning | PARTIAL | Existing source-backed registries/tests; complete inventory and profile limits still require independent review |
+| All 25 adjacent-tone contexts | TODO | 25 context fixtures with source-located measured trajectories, tone-pair order, prosodic position and independent acoustic checks; no guessed curves |
+| Stress, foot, clitic and minor-syllable handling | PARTIAL | Profile-specific segmentation and prosodic evidence plus positive/negative fixtures and Python/browser parity |
+| Reported onset/coda allophones | TODO | Each rule must include exact environment, source locator, profile, competing variants, and independent native-speaker/audio adjudication before runtime promotion |
+| Independent Vientiane broad/narrow IPA gold | BLOCKED | No complete independently adjudicated, speaker-balanced gold set is established; current independent gold count remains 0 |
+| PR #145 neural-first integration | BLOCKED / separate | Selective port to current main; exact-head Python/Node/Chromium, pinned-model and build verification; separate Pages inference architecture decision |
+
+### Implementation policy
+
+Keep three separate outputs: (1) phonemic IPA for lexical contrasts; (2) profile-conditioned broad phonetic IPA for systematic, source-supported allophones; (3) narrow token transcription only when the audio is available. Preserve lexical tone labels separately from contextual F0 tracks. Do not infer stress, speech rate, phrase position, or an individual speaker's tone trajectory from spelling alone. Do not copy the corrupted vowel symbols or turn auditory observations from one speaker into universal deterministic rules.
+
+**Next acceptance batch:** inspect original Ueda figures/tables and Yanagimura's acoustic methods/results; derive a 25-pair context inventory without inventing numeric contours; audit Enfield foot/clitic structures against current segmentation; then collect independently annotated Vientiane audio before implementing narrow rules.
