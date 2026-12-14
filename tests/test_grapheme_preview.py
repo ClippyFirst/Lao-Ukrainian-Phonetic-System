@@ -7,15 +7,15 @@ from lao_ukrainian.cli import main
 
 
 class GraphemePreviewTests(unittest.TestCase):
-    def test_unconsumed_tail_gets_low_confidence_ukrainian_fallback(self):
+    def test_unconsumed_tail_is_not_guessed_as_a_coda(self):
         syllable = analyze("ກາລ").syllables[0]
         preview = syllable.grapheme_preview
         self.assertIsNone(syllable.phonemic_ipa)
-        self.assertEqual(syllable.practical_ukrainian, "кал???")
-        self.assertEqual(preview.ipa_preview, "kaːl")
+        self.assertEqual(syllable.practical_ukrainian, "к'а???")
+        self.assertEqual(preview.ipa_preview, "kaː")
         self.assertEqual(preview.status, "PROVISIONAL")
         self.assertEqual(preview.unresolved_graphemes, ("ລ",))
-        self.assertEqual(preview.graphemes[-1].ipa_hint, "l")
+        self.assertIsNone(preview.graphemes[-1].ipa_hint)
         self.assertIn("CONSONANT_POSITION_NOT_ESTABLISHED", preview.warnings)
         self.assertEqual(preview.phonetic_result.status, "PROVISIONAL")
         self.assertTrue(all(s.certainty == "PROVISIONAL" for s in preview.phonetic_result.segments))
@@ -35,19 +35,20 @@ class GraphemePreviewTests(unittest.TestCase):
         self.assertIsNone(syllable.grapheme_preview.phonetic_result.tone_category)
         self.assertEqual(syllable.practical_ukrainian, "к'а")
 
-    def test_partial_onset_is_visible_when_vowel_structure_is_unknown(self):
+    def test_unattached_preposed_vowel_is_not_guessed_without_an_onset(self):
         preview = analyze("ຂເ").syllables[0].grapheme_preview
-        self.assertEqual(preview.ipa_preview, "kʰe")
+        self.assertEqual(preview.ipa_preview, "kʰ")
         self.assertEqual(preview.unresolved_graphemes, ("ເ",))
-        self.assertEqual(preview.graphemes[-1].ipa_hint, "e")
+        self.assertIsNone(preview.graphemes[-1].ipa_hint)
         self.assertEqual(preview.graphemes[0].role, "syllable-onset")
+        self.assertIn("VOWEL_VALUE_CONTEXT_DEPENDENT", preview.warnings)
 
     def test_non_core_pali_consonant_stays_unknown_but_known_vowel_gets_hint(self):
         preview = analyze("ຆາ").syllables[0].grapheme_preview
         self.assertEqual(preview.ipa_preview, "aː")
         self.assertEqual(preview.status, "PROVISIONAL")
         self.assertIn("ຆ", preview.unresolved_graphemes)
-        self.assertEqual(preview.graphemes[0].ipa_hint, None)
+        self.assertIsNone(preview.graphemes[0].ipa_hint)
         self.assertEqual(preview.graphemes[1].ipa_hint, "aː")
         self.assertIn("???", analyze("ຆາ").syllables[0].practical_ukrainian)
 
@@ -60,7 +61,7 @@ class GraphemePreviewTests(unittest.TestCase):
             main()
         rendered = output.getvalue()
         self.assertIn("IPA=None", rendered)
-        self.assertIn("IPA preview=kaːl [PROVISIONAL]", rendered)
+        self.assertIn("IPA preview=kaː [PROVISIONAL]", rendered)
         self.assertIn("unresolved=ລ", rendered)
         self.assertIn("Confidence=LOW", rendered)
 
