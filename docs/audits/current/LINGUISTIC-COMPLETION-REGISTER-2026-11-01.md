@@ -1049,3 +1049,9 @@ Primary sources: https://metacpan.org/pod/Lingua::LO::NLP ; https://metacpan.org
 - Issue #9 remains PARTIAL / BLOCKED pending exact archive acquisition, checksum verification, dependency/license inspection, a rights-cleared sample, raw-output capture and expert mismatch adjudication. Independent IPA gold remains 0; accuracy remains null.
 
 Sources: https://mirrors.edge.kernel.org/CPAN/modules/by-module/Lingua/MBETHKE/ ; https://mirror.dogado.de/CPAN/modules/by-module/Lingua/MBETHKE/ ; https://mirrors.edge.kernel.org/CPAN/modules/by-module/Lingua/MBETHKE/CHECKSUMS ; https://mirrors.edge.kernel.org/CPAN/modules/by-module/Lingua/MBETHKE/Lingua-LO-NLP-v1.0.3.meta .
+
+
+## Adversarial stress-test status — 2026-12-14
+
+- **LAO-STRESS-IPA-001 — PARTIAL:** the adversarial paragraph contains two malformed-looking IPA runs. Existing parser guards and typed IPA boundary are present; per-syllable reproduction is required to isolate the exact source unit. Acceptance: source spans, parser warnings, typed segments and target unsupported-symbol trace align for every unit; no arbitrary IPA concatenation.
+- **LAO-TONE-TRACE-001 — PARTIAL:** tone rules and contours are stored in typed result metadata, but the pasted flat IPA does not expose per-syllable tone metadata. Acceptance: expose matched tone category/contour/rule provenance per syllable in the diagnostic output.
