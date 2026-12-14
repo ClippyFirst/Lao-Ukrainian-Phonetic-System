@@ -11,7 +11,7 @@ class GraphemePreviewTests(unittest.TestCase):
         syllable = analyze("ກາລ").syllables[0]
         preview = syllable.grapheme_preview
         self.assertIsNone(syllable.phonemic_ipa)
-        self.assertEqual(syllable.practical_ukrainian, "к'а???")
+        self.assertEqual(syllable.practical_ukrainian, "ка???")
         self.assertEqual(preview.ipa_preview, "kaː")
         self.assertEqual(preview.status, "PROVISIONAL")
         self.assertEqual(preview.unresolved_graphemes, ("ລ",))
