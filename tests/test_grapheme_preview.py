@@ -43,14 +43,15 @@ class GraphemePreviewTests(unittest.TestCase):
         self.assertEqual(preview.graphemes[0].role, "syllable-onset")
         self.assertIn("VOWEL_VALUE_CONTEXT_DEPENDENT", preview.warnings)
 
-    def test_non_core_pali_consonant_stays_unknown_but_known_vowel_gets_hint(self):
-        preview = analyze("ຆາ").syllables[0].grapheme_preview
-        self.assertEqual(preview.ipa_preview, "aː")
-        self.assertEqual(preview.status, "PROVISIONAL")
-        self.assertIn("ຆ", preview.unresolved_graphemes)
-        self.assertIsNone(preview.graphemes[0].ipa_hint)
-        self.assertEqual(preview.graphemes[1].ipa_hint, "aː")
-        self.assertIn("???", analyze("ຆາ").syllables[0].practical_ukrainian)
+    def test_non_core_pali_onset_does_not_license_a_vowel_guess(self):
+        syllable = analyze("ຆາ").syllables[0]
+        preview = syllable.grapheme_preview
+        self.assertIsNone(preview.ipa_preview)
+        self.assertEqual(preview.status, "UNRESOLVED")
+        self.assertEqual(preview.unresolved_graphemes, ("ຆ", "າ"))
+        self.assertTrue(all(item.ipa_hint is None for item in preview.graphemes))
+        self.assertIn("NO_CONFIDENT_SEGMENTAL_HINT", preview.warnings)
+        self.assertIn("???", syllable.practical_ukrainian)
 
     def test_complete_syllable_does_not_receive_fallback_preview(self):
         self.assertIsNone(analyze("ຂາ").syllables[0].grapheme_preview)
