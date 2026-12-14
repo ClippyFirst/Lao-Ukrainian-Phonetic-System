@@ -108,3 +108,12 @@ The implementation intentionally separates source evidence, IPA analysis, and Uk
 ### 8. Standalone ຽ and syllable boundaries
 
 The vowel sign ຽ can occur without the preposed ເ in forms such as ວຽງ. The browser parser recognizes this structure as /iːə/ and parses ວຽງ as one syllable. Segmentation also rejects a postposed vowel sign as if it were a valid prefix before a later onset, and penalizes a false coda boundary when the following character is a vowel sign attached to the next onset. These are orthographic heuristics, not a substitute for lexical analysis.
+
+## Adversarial IPA-preview correction — 2026-12-14
+
+- Starting `main`: `888752941eec01ae10939c7bcd3d2ed372eac23c`. Dedicated branch: `fix/lao-position-aware-ipa-preview-20261214`; draft PR [#288](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/288). Exact branch head: `b9575a9060a9aaa6492c1cdb887d545ea063c17d`.
+- Reproduced a concrete preview defect from the adversarial text: when structural parsing left graphemes unassigned, the fallback mapped every remaining consonant to its initial IPA and every remaining vowel sign to a context-free IPA value. This could concatenate unrelated hints into invalid-looking strings (e.g. the observed `ʋmtktŋlhʋ` run).
+- Fix: only structurally assigned onset, vowel and coda components can contribute to the provisional IPA preview. Unassigned consonants remain unresolved-position graphemes; unattached vowel signs remain unresolved context-dependent components. They are retained in the typed preview and rendered as uncertainty, not guessed IPA.
+- Regression coverage: `tests/test_grapheme_preview.py` and `tests/test_core.py`, including unresolved tails, unattached preposed vowels, unknown Pali onset and typed-segment counts.
+- Exact-head Verify [49298208230 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49298208230): 368 Python tests, 205 browser-engine tests, 30 Chromium UI tests; IPA-gold schema, repository/evidence audit, external-G2P harness, build, generated-data reproducibility and built-page checks all passed. MekongPhon deterministic rule-profile benchmark [49298208092 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49298208092).
+- Status: preview-position integrity DONE_VERIFIED on the exact PR head. Broad contextual tone coverage, source-role derivation and lexical word segmentation remain PARTIAL / evidence-limited; no tone or lexical pronunciation was invented.
