@@ -5434,3 +5434,11 @@ The cross-repository comparison and exact verification/Pages evidence for Lao, B
 - Regression coverage: `tests/test_grapheme_preview.py` and `tests/test_core.py`, including unresolved tails, unattached preposed vowels, unknown Pali onset and typed-segment counts.
 - Exact-head Verify [49298208230 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49298208230): 368 Python tests, 205 browser-engine tests, 30 Chromium UI tests; IPA-gold schema, repository/evidence audit, external-G2P harness, build, generated-data reproducibility and built-page checks all passed. MekongPhon deterministic rule-profile benchmark [49298208092 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49298208092).
 - Status: preview-position integrity DONE_VERIFIED on the exact PR head. Broad contextual tone coverage, source-role derivation and lexical word segmentation remain PARTIAL / evidence-limited; no tone or lexical pronunciation was invented.
+
+
+## Final merge verification — 2026-12-14
+
+- Fix merged by PR [#288](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/288); code merge commit: `a8b19ea3660246d4365071ea16979b58a5a8c771`.
+- Post-merge `verify` [49301168561](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168561) passed: 368 Python tests, 205 browser-engine tests and 30 Chromium UI tests.
+- Post-merge MekongPhon deterministic rule-profile [49301168604](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168604), three-engine benchmark [49301168683](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168683), Hybrid v2 HVULao 1k stress [49301168570](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168570) and HVULao three-engine stress [49301168580](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168580) all passed.
+- Final status: position-aware IPA preview integrity DONE_VERIFIED. Broader tone coverage and lexical word segmentation remain PARTIAL / evidence-limited; the fallback does not fabricate IPA for unresolved positions.
