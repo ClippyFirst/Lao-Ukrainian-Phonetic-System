@@ -5420,6 +5420,12 @@ The cross-repository comparison and exact verification/Pages evidence for Lao, B
 - The latest six-service matrix is `CROSS-SERVICE-OUTPUT-CONTRACT-2026-11-22.md`.
 
 
+## Adversarial stress-test continuation — 2026-12-14
+
+- Added `docs/audits/current/ADVERSARIAL-STRESS-TEST-DIAGNOSIS-2026-12-14.md` with code-path findings, exact unresolved areas, existing test coverage, PR reconciliation and acceptance criteria.
+- No unsupported phonological rules were added. The observed unresolved markers are evidence-gated; see the diagnosis for the specific parser/phonology/adapter boundary and next acceptance requirement.
+- No local tests were executed in this connector-only pass. Existing workflow results are distinguished from local execution; no new pass is claimed.
+
 ## Adversarial IPA-preview correction — 2026-12-14
 
 - Starting `main`: `888752941eec01ae10939c7bcd3d2ed372eac23c`. Dedicated branch: `fix/lao-position-aware-ipa-preview-20261214`; draft PR [#288](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/288). Exact branch head: `b9575a9060a9aaa6492c1cdb887d545ea063c17d`.

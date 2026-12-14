@@ -109,7 +109,6 @@ The implementation intentionally separates source evidence, IPA analysis, and Uk
 
 The vowel sign ຽ can occur without the preposed ເ in forms such as ວຽງ. The browser parser recognizes this structure as /iːə/ and parses ວຽງ as one syllable. Segmentation also rejects a postposed vowel sign as if it were a valid prefix before a later onset, and penalizes a false coda boundary when the following character is a vowel sign attached to the next onset. These are orthographic heuristics, not a substitute for lexical analysis.
 
-
 ## Adversarial IPA-preview correction — 2026-12-14
 
 - Starting `main`: `888752941eec01ae10939c7bcd3d2ed372eac23c`. Dedicated branch: `fix/lao-position-aware-ipa-preview-20261214`; draft PR [#288](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/288). Exact branch head: `b9575a9060a9aaa6492c1cdb887d545ea063c17d`.
