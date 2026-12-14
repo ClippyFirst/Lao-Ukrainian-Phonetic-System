@@ -5461,3 +5461,11 @@ The cross-repository comparison and exact verification/Pages evidence for Lao, B
 - Verification in this research pass: repository source and branch state inspected; main exact-head Verify run 49370716257 SUCCESS on `b69da2c24554a9922a9f0f9556de05ec57ccd000`. No local test commands were run. The new audit is documentation/research only and does not change runtime behaviour.
 
 - Full-text Ueda extraction adds exact locators and testable profile constraints: short/long checked tone licensing; [24] isolated vs [22]/[23] connected variants in the weak first-rise category; /s/ front-vowel retraction, /h/ vowel nasalization, /y/ friction loss, /w/ variation, unreleased stop codas, light [33] syllables and question-particle [34] rise. OCR-damaged IPA symbols remain withheld. Yanagimura's PDF was not retrievable, so no numeric pairwise F0 curves are claimed.
+
+
+## Final IPA coverage audit closeout — 2026-12-15
+
+- Evidence-gated coverage audit merged by PR [#291](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/291) as main commit `c4f771fe20ffe14b863684ba68fa6b965810a11d`; starting main was `b69da2c24554a9922a9f0f9556de05ec57ccd000`.
+- Exact PR-head Verify run [49409807241](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49409807241) SUCCESS; exact post-merge main Verify run [49410352204](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49410352204) SUCCESS. Both include independent IPA-gold schema, repository/data/evidence audit, Python tests, external-G2P syntax/CLI, browser engine tests, build, generated-data reproducibility, real Chromium UI and built-page/asset checks.
+- PR [#145](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/145) remains open and non-mergeable. Fresh comparison after this merge: 24 commits ahead / 430 behind main; merge base remains `c0d7218da907dbe0bae6cadb42824ca0cd09b83a`. Preserve its unique neural-first typed-IPA CLI stage; no wholesale merge. Acceptance remains selective port plus exact-head model, parity and Pages architecture verification.
+- No local tests were run in this connector-only pass. No runtime code or IPA targets were changed. The current real blocker is source-located acoustic evidence and independent Vientiane IPA adjudication, not an engineering test failure.
