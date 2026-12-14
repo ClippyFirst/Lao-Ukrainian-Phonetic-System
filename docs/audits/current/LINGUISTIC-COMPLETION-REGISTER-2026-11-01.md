@@ -1049,3 +1049,13 @@ Primary sources: https://metacpan.org/pod/Lingua::LO::NLP ; https://metacpan.org
 - Issue #9 remains PARTIAL / BLOCKED pending exact archive acquisition, checksum verification, dependency/license inspection, a rights-cleared sample, raw-output capture and expert mismatch adjudication. Independent IPA gold remains 0; accuracy remains null.
 
 Sources: https://mirrors.edge.kernel.org/CPAN/modules/by-module/Lingua/MBETHKE/ ; https://mirror.dogado.de/CPAN/modules/by-module/Lingua/MBETHKE/ ; https://mirrors.edge.kernel.org/CPAN/modules/by-module/Lingua/MBETHKE/CHECKSUMS ; https://mirrors.edge.kernel.org/CPAN/modules/by-module/Lingua/MBETHKE/Lingua-LO-NLP-v1.0.3.meta .
+
+
+## Adversarial IPA-preview correction — 2026-12-14
+
+- Starting `main`: `888752941eec01ae10939c7bcd3d2ed372eac23c`. Dedicated branch: `fix/lao-position-aware-ipa-preview-20261214`; draft PR [#288](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/288). Exact branch head: `b9575a9060a9aaa6492c1cdb887d545ea063c17d`.
+- Reproduced a concrete preview defect from the adversarial text: when structural parsing left graphemes unassigned, the fallback mapped every remaining consonant to its initial IPA and every remaining vowel sign to a context-free IPA value. This could concatenate unrelated hints into invalid-looking strings (e.g. the observed `ʋmtktŋlhʋ` run).
+- Fix: only structurally assigned onset, vowel and coda components can contribute to the provisional IPA preview. Unassigned consonants remain unresolved-position graphemes; unattached vowel signs remain unresolved context-dependent components. They are retained in the typed preview and rendered as uncertainty, not guessed IPA.
+- Regression coverage: `tests/test_grapheme_preview.py` and `tests/test_core.py`, including unresolved tails, unattached preposed vowels, unknown Pali onset and typed-segment counts.
+- Exact-head Verify [49298208230 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49298208230): 368 Python tests, 205 browser-engine tests, 30 Chromium UI tests; IPA-gold schema, repository/evidence audit, external-G2P harness, build, generated-data reproducibility and built-page checks all passed. MekongPhon deterministic rule-profile benchmark [49298208092 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49298208092).
+- Status: preview-position integrity DONE_VERIFIED on the exact PR head. Broad contextual tone coverage, source-role derivation and lexical word segmentation remain PARTIAL / evidence-limited; no tone or lexical pronunciation was invented.
