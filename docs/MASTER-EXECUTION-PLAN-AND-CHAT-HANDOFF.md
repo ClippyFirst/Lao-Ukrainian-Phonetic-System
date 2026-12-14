@@ -5418,3 +5418,10 @@ The cross-repository comparison and exact verification/Pages evidence for Lao, B
 - Sinhala PR #29 post-merge CI [45007599602](https://github.com/ClippyFirst/Sinhala-Ukrainian-Phonetic-System-/actions/runs/45007599602) completed SUCCESS. Shared fixtures now cover Python core, public API wrappers and Chromium browser rendering on the same expected input set.
 - Sinhala Pages remains the only deployment blocker: [45007599599](https://github.com/ClippyFirst/Sinhala-Ukrainian-Phonetic-System-/actions/runs/45007599599) fails while creating the Pages site for the private repository; owner-level repository/plan authorization is required.
 - The latest six-service matrix is `CROSS-SERVICE-OUTPUT-CONTRACT-2026-11-22.md`.
+
+
+## Adversarial stress-test continuation — 2026-12-14
+
+- Added `docs/audits/current/ADVERSARIAL-STRESS-TEST-DIAGNOSIS-2026-12-14.md` with code-path findings, exact unresolved areas, existing test coverage, PR reconciliation and acceptance criteria.
+- No unsupported phonological rules were added. The observed unresolved markers are evidence-gated; see the diagnosis for the specific parser/phonology/adapter boundary and next acceptance requirement.
+- No local tests were executed in this connector-only pass. Existing workflow results are distinguished from local execution; no new pass is claimed.
