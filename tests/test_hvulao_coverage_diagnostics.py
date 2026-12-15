@@ -1,5 +1,6 @@
 """HVULao coverage diagnostics must count every withheld syllable, not only failed rows."""
 import importlib.util
+import os
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -19,6 +20,30 @@ def item(status, ipa_status=None, warnings=(), uncertainty=(), ipa=None):
     return SimpleNamespace(
         status=status, warnings=list(warnings), phonetic_result=result
     )
+
+
+class TestGithubApiHeaders(unittest.TestCase):
+    def test_uses_read_only_workflow_token_when_available(self):
+        previous = os.environ.get("GITHUB_TOKEN")
+        os.environ["GITHUB_TOKEN"] = "test-token"
+        try:
+            self.assertEqual(
+                BENCHMARK.github_api_headers()["Authorization"],
+                "Bearer test-token",
+            )
+        finally:
+            if previous is None:
+                os.environ.pop("GITHUB_TOKEN", None)
+            else:
+                os.environ["GITHUB_TOKEN"] = previous
+
+    def test_anonymous_headers_remain_available_outside_github_actions(self):
+        previous = os.environ.pop("GITHUB_TOKEN", None)
+        try:
+            self.assertNotIn("Authorization", BENCHMARK.github_api_headers())
+        finally:
+            if previous is not None:
+                os.environ["GITHUB_TOKEN"] = previous
 
 
 class TestWithheldIpaDiagnostics(unittest.TestCase):
