@@ -5469,3 +5469,27 @@ The cross-repository comparison and exact verification/Pages evidence for Lao, B
 - Exact PR-head Verify run [49409807241](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49409807241) SUCCESS; exact post-merge main Verify run [49410352204](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49410352204) SUCCESS. Both include independent IPA-gold schema, repository/data/evidence audit, Python tests, external-G2P syntax/CLI, browser engine tests, build, generated-data reproducibility, real Chromium UI and built-page/asset checks.
 - PR [#145](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/145) remains open and non-mergeable. Fresh comparison after this merge: 24 commits ahead / 430 behind main; merge base remains `c0d7218da907dbe0bae6cadb42824ca0cd09b83a`. Preserve its unique neural-first typed-IPA CLI stage; no wholesale merge. Acceptance remains selective port plus exact-head model, parity and Pages architecture verification.
 - No local tests were run in this connector-only pass. No runtime code or IPA targets were changed. The current real blocker is source-located acoustic evidence and independent Vientiane IPA adjudication, not an engineering test failure.
+
+
+## Numeric spellout → IPA extension (2026-12-15)
+
+This section supersedes the earlier closeout sentence saying that no runtime code was changed; that sentence accurately described the prior research-only pass.
+
+### Task ledger
+
+- **PARTIAL — CLDR cardinal spellout:** locale-specific number spellout modules added for Lao (`lo`), Burmese (`my`) and Khmer (`km`), pinned to Unicode CLDR commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. Native-script and ASCII digits, cardinal integers, decimal digit-by-digit tails, negatives and validated comma grouping are covered by new tests.
+- **PARTIAL — IPA pipeline integration:** numeric-only input now expands to source-language spoken orthography and enters the existing IPA-first engine. Original numeric input and the generated spoken form are retained in `numeric_expansion` metadata. This does not claim every resulting syllable has established IPA.
+- **PARTIAL — context-sensitive numeric forms:** date/time/range/identifier-like tokens are withheld with an explicit context-required status rather than silently read as cardinals.
+- **TODO — mixed text:** numbers embedded inside ordinary source-language phrases are not yet expanded automatically.
+- **TODO — numeric modes:** date, time, year, currency, percentage, ordinal, phone/identifier digit-by-digit and mathematical-expression reading modes need explicit rules and tests.
+- **TODO — browser parity:** the Python path is updated; the browser/JavaScript runtime, exported model and browser smoke tests still need equivalent numeric expansion and source-offset preservation.
+- **TODO — full grapheme coverage:** this numeric work does not complete the consonant/vowel/sign/conjunct × syllable-position × context matrix. All unsupported or ambiguous combinations still need explicit typed status and source-grounded IPA coverage.
+- **BLOCKED — independent phonetic gold:** CLDR supplies orthographic number spellout, not acoustic IPA. Existing language-specific unresolved phonology remains unresolved; no gold IPA was fabricated.
+
+### Implementation and verification trail
+
+- Feature branch: `feat/cldr-numeric-spellout-ipa-2026-12-15`.
+- PRs: Lao #293, Burmese #212, Khmer #596.
+- TDD RED was confirmed before implementation: the new test modules failed collection because the numeric modules did not yet exist. After implementation, Lao's first run exposed a model-field placement error and Burmese's first run exposed a mistaken expected linker in the test; the model was corrected and the Burmese expectation was aligned to CLDR's 1001 rule.
+- CLDR RBNF sources are pinned, not fetched dynamically at runtime. Official source paths: `common/rbnf/lo.xml`, `my.xml`, `km.xml` at the pinned revision.
+- The implementation is not ready to merge until the exact latest PR heads pass all required CI, including browser parity. Do not infer success from earlier commits or from tests merely existing.
