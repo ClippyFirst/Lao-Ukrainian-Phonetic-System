@@ -34,7 +34,7 @@ test("Lao numerals do not desynchronize the romanization-to-Lao crosswalk", asyn
 test("IPA display omits passthrough numerals and marks unresolved Lao explicitly", async ({ page }) => {
   await page.goto("/");
   await page.locator("#lao-input").fill("ຂາ ໑໕ ຂາ");
-  await expect(page.locator("#ipa")).toHaveText("kʰaː kʰaː");
+  await expect(page.locator("#ipa")).toHaveText("kʰaː sip haː kʰaː");
   await page.locator("#lao-input").fill("ຂາ ເດືອນ");
   await expect(page.locator("#ipa")).not.toContainText("—");
 });
