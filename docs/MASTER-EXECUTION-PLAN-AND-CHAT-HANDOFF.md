@@ -5595,3 +5595,12 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Fresh compare of `feat/mekongphon-first-stage` against current `main`: 24 commits ahead / 442 behind; diverged from merge base `c0d7218da907dbe0bae6cadb42824ca0cd09b83a`.
 - Keep PR #145 open and untouched. Its neural-first CLI default remains inconsistent with the adopted deterministic-default contract; the required explicit stage separation has already been ported via PR #299. No need to merge the stale branch wholesale.
 - Owner scope unchanged: independent IPA-gold/audio adjudication is DEFERRED / OUT OF SCOPE, not an engineering blocker. Lao tone/rhyme coverage is source-backed at the Vientiane inventory/rule level but full lexical/contextual phonology remains PARTIAL.
+
+
+## Final current-main closeout — 2026-12-15
+
+- Current main: `f9d18ae199bc93ea68e70df2b17b8b05e2d10859` (PR #305 merged; PR #304 completion-register update also merged). Exact post-merge main Verify check: SUCCESS.
+- Fresh PR [#145](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/145) comparison: 24 commits ahead / 443 behind, diverged from merge base `c0d7218da907dbe0bae6cadb42824ca0cd09b83a`. Keep open and untouched; deterministic CLI default remains the adopted contract, and PR #299 already ported explicit stage separation.
+- `LAO-PHON-001` remains PARTIAL: the source-scoped Vientiane five-tone and plain/checked-rhyme × length resolver are implemented and tested, but complete lexical/contextual coverage and connected-speech realization are not.
+- Independent IPA gold/audio adjudication and the neural-first CLI default decision remain DEFERRED / OUT OF SCOPE; no accuracy or universal-converter claim.
+- Readiness: engineering-verified partial research prototype, not linguistically release-ready.
