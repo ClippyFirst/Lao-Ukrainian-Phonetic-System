@@ -1,6 +1,6 @@
 import unittest
 
-from lao_ukrainian import analyze, spellout_cardinal, NumericContextRequired
+from lao_ukrainian import analyze, spellout_cardinal, expand_numeric_tokens, NumericContextRequired
 
 
 class TestNumericSpellout(unittest.TestCase):
