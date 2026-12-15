@@ -61,7 +61,6 @@ class MekongPhonCliTests(unittest.TestCase):
         target.assert_not_called()
 
     def test_default_engine_remains_deterministic_rules(self):
-        from lao_ukrainian.model import AnalysisResult
         output = StringIO()
         with patch.object(sys, "argv", ["lao-ua", "ຂາ"]), \
              patch("lao_ukrainian.cli.analyze", return_value=SimpleNamespace(
@@ -86,3 +85,13 @@ class MekongPhonCliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_to_ukrainian_flag_is_rejected_for_non_mekongphon_engines(self):
+        for engine in ("rules", "hybrid-v2", "meta-hybrid-v3"):
+            with self.subTest(engine=engine), patch.object(
+                sys, "argv", ["lao-ua", "ຂາ", "--engine", engine, "--to-ukrainian"]
+            ):
+                with self.assertRaises(SystemExit) as raised:
+                    main()
+                self.assertEqual(raised.exception.code, 2)
+
