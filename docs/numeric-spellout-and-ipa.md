@@ -1,0 +1,26 @@
+# Numeric input → Lao words → IPA
+
+**Status:** PARTIAL implementation; engineering tests are running on the feature branch.
+
+## Supported behavior
+
+`lao_ukrainian.spellout_cardinal()` expands a single unambiguous cardinal token written with Lao digits U+0ED0–U+0ED9 or ASCII digits. It supports integers, decimal fractions (fractional digits read individually), negative values, and correctly grouped thousands. `lao_ukrainian.analyze()` routes a numeric-only input through this expansion and then through the ordinary Lao structural analysis → phonology → typed IPA → Ukrainian adapter. The returned `Analysis.numeric_expansion` preserves the original token, spoken Lao form, ruleset and pinned source revision.
+
+## Evidence and data provenance
+
+The number-spelling rules are taken from Unicode CLDR Rule-Based Number Formatting, locale `lo`, `common/rbnf/lo.xml`, pinned at commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. Source: [CLDR RBNF file](https://github.com/unicode-org/cldr/blob/dcd3a6bf709b98824148aac44e2417e3fc12ce94/common/rbnf/lo.xml). CLDR specifies spellout forms including 0–9, 10, 20, tens, hundreds, thousands, ten-thousands, hundred-thousands and millions. The repository does not invent these forms.
+
+## Deliberate non-guesses
+
+Date/time/range/identifier-like forms (for example `2026-12-15`) are marked `CONTEXT_REQUIRED` rather than read as a cardinal. Currency, percentages, ordinals, telephone numbers, years in special reading contexts, and mixed text containing numbers are not yet normalized automatically. Punctuation is structural input, not a segment to invent an IPA value for.
+
+## IPA limitations
+
+Spellout produces Lao orthography, not IPA. The spoken form then enters the existing IPA-first engine. If that engine cannot establish a segment, tone or target adaptation, its existing unresolved/uncertain status remains; number normalization does not promote a candidate to gold and does not claim independent phonetic accuracy.
+
+## Next acceptance work
+
+- Expand numeric tokens embedded in ordinary Lao phrases without changing the original source offsets.
+- Add explicit date, time, currency, percentage, ordinal and digit-by-digit identifier modes.
+- Exhaustively test all 10 digit graphemes, all supported digit-string lengths, decimal/grouping/sign boundaries and malformed forms.
+- Keep grapheme/orthographic-combination coverage separate from the number-spellout layer.
