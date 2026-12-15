@@ -25,6 +25,8 @@ def main():
         help="run the explicit second stage (typed IPA → Ukrainian) for MekongPhon engines",
     )
     args = ap.parse_args()
+    if args.to_ukrainian and args.engine not in {"mekongphon-tonal", "mekongphon-nontonal"}:
+        ap.error("--to-ukrainian applies only to MekongPhon engines; rules and hybrid engines already own their target stage")
 
     if args.engine == "rules":
         result = analyze(args.text, ipa_profile=args.ipa_profile)
