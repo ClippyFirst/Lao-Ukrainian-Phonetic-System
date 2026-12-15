@@ -7,6 +7,7 @@ import base64
 from collections import Counter
 import hashlib
 import json
+import os
 import statistics
 import time
 import unicodedata
@@ -37,15 +38,21 @@ def git_blob_sha1(payload: bytes) -> str:
     return hashlib.sha1(header + payload).hexdigest()
 
 
+def github_api_headers() -> dict[str, str]:
+    """Use the workflow's read-only token when available to avoid anonymous API limits."""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "ClippyFirst-HVULao-1k-benchmark/1.0",
+    }
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
 def load_dataset() -> tuple[list[str], str, int]:
     url = f"https://api.github.com/repos/{SOURCE_REPO}/git/blobs/{SOURCE_GIT_BLOB_SHA1}"
-    request = urllib.request.Request(
-        url,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "ClippyFirst-HVULao-1k-benchmark/1.0",
-        },
-    )
+    request = urllib.request.Request(url, headers=github_api_headers())
     with urllib.request.urlopen(request, timeout=60) as response:
         blob = json.loads(response.read().decode("utf-8"))
     if blob.get("sha") != SOURCE_GIT_BLOB_SHA1 or blob.get("encoding") != "base64":
