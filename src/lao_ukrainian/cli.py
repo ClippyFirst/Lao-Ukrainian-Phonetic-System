@@ -20,7 +20,13 @@ def main():
     ap.add_argument("--revision", help="Hugging Face model commit SHA (recommended for reproducibility)")
     ap.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     ap.add_argument("--num-beams", type=int, default=5)
+    ap.add_argument(
+        "--to-ukrainian", action="store_true",
+        help="run the explicit second stage (typed IPA → Ukrainian) for MekongPhon engines",
+    )
     args = ap.parse_args()
+    if args.to_ukrainian and args.engine not in {"mekongphon-tonal", "mekongphon-nontonal"}:
+        ap.error("--to-ukrainian applies only to MekongPhon engines; rules and hybrid engines already own their target stage")
 
     if args.engine == "rules":
         result = analyze(args.text, ipa_profile=args.ipa_profile)
@@ -98,21 +104,30 @@ def main():
     if args.ipa_profile != DEFAULT_ENGINE_PROFILE:
         ap.error("--ipa-profile applies only to --engine rules")
 
-    from .mekongphon import transcribe_lao
+    from .mekongphon import transcribe_ipa, transcribe_lao
 
-    result = transcribe_lao(
-        args.text,
+    inference_options = dict(
         tonal=args.engine == "mekongphon-tonal",
         revision=args.revision,
         device=args.device,
         num_beams=args.num_beams,
     )
+    # Stage 1 is the default for both MekongPhon engines. The target adapter
+    # is a separate, explicit second stage and never runs implicitly here.
+    result = (
+        transcribe_lao(args.text, **inference_options)
+        if args.to_ukrainian
+        else transcribe_ipa(args.text, **inference_options)
+    )
     if args.json:
         print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
         return
-    print(f"Input: {result.input}\nEngine: {result.model_id}")
+    print(f"Input: {result.input}\\nEngine: {result.model_id}")
     print(f"Model revision: {result.model_revision}")
     print(f"IPA: {result.raw_ipa}")
-    print(f"Ukrainian: {result.ukrainian or 'NOT MAPPED'} [{result.status}]")
+    if args.to_ukrainian:
+        print(f"Ukrainian: {result.ukrainian or 'NOT MAPPED'} [{result.status}]")
+    else:
+        print(f"IPA status: {result.status}")
     if result.warnings:
         print("Warnings: " + ", ".join(result.warnings))
