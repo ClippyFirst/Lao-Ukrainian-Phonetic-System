@@ -84,9 +84,7 @@ class TestNumericSpellout(unittest.TestCase):
         self.assertEqual(result.status, "PARTIAL")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
+class TestNumericSpelloutBoundaries(unittest.TestCase):
     def test_numeric_prefix_hyphenated_identifier_is_not_spelled_out(self):
         source = "123-ABC and ABC-123"
         expanded, records = expand_numeric_tokens(source)
@@ -100,8 +98,6 @@ if __name__ == "__main__":
         self.assertEqual(expanded, source)
         self.assertEqual([item["status"] for item in records], ["CONTEXT_REQUIRED", "CONTEXT_REQUIRED"])
 
-
-class TestNumericSpelloutBoundaries(unittest.TestCase):
     def test_cldr_place_value_boundaries(self):
         cases = {
             "10": "ສິບ",
@@ -121,3 +117,7 @@ class TestNumericSpelloutBoundaries(unittest.TestCase):
         for source, expected in cases.items():
             with self.subTest(source=source):
                 self.assertEqual(spellout_cardinal(source), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
