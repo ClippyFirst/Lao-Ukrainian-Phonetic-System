@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyze as analyzeDefault } from "./engine.js";
+import { spelloutLaoCardinal, expandLaoNumericTokens } from "./numeric.js";
 
 // Existing browser fixtures pin the explicit Vientiane baseline. Default
 // profile selection is covered separately so profile changes stay deliberate.
@@ -878,4 +879,23 @@ test("browser Lao numeric tokens are expanded inside mixed source text", () => {
   assert.equal(result.numericExpansion.tokens[0].source, "31");
   assert.equal(result.numericExpansion.tokens[0].spoken_form, "ສາມ​ສິບ​ເອັດ");
   assert.equal(result.input, "ຂາ 31 ປີ");
+});
+
+test("browser Lao numeric spellout covers all ten digits and CLDR boundary forms", () => {
+  const expected = ["ສູນ", "ໜຶ່ງ", "ສອງ", "ສາມ", "ສີ່", "ຫ້າ", "ຫົກ", "ເຈັດ", "ແປດ", "ເກົ້າ"];
+  assert.deepEqual([...Array(10)].map((_, i) => spelloutLaoCardinal(String(i))), expected);
+  assert.deepEqual([...Array(10)].map((_, i) => spelloutLaoCardinal(String.fromCodePoint(0x0ED0 + i))), expected);
+  assert.equal(spelloutLaoCardinal("1001"), "ໜຶ່ງ​ພັນ​ໜຶ່ງ");
+  assert.equal(spelloutLaoCardinal("1.05"), "ໜຶ່ງ​ຈຸດ​ສູນ​ຫ້າ");
+});
+
+test("browser Lao mixed-token offsets preserve the source and protect dates", () => {
+  const source = "ຂາ 31 ປີ";
+  const expanded = expandLaoNumericTokens(source);
+  assert.equal(expanded.text, "ຂາ ສາມ​ສິບ​ເອັດ ປີ");
+  assert.deepEqual(expanded.tokens[0], {
+    source: "31", start: 3, end: 5, status: "EXPANDED",
+    spoken_form: "ສາມ​ສິບ​ເອັດ", offset_unit: "utf16_code_unit"
+  });
+  assert.equal(expandLaoNumericTokens("2026-12-15").text, "2026-12-15");
 });
