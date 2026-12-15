@@ -16,6 +16,17 @@ class TestNumericSpellout(unittest.TestCase):
         self.assertEqual(result.numeric_expansion["status"], "CONTEXT_REQUIRED")
         self.assertEqual(result.status, "PARTIAL")
 
+    def test_currency_percentage_and_malformed_groups_require_context(self):
+        source = "price $12 and 20% and 12,34"
+        expanded, records = expand_numeric_tokens(source)
+        self.assertEqual(expanded, source)
+        self.assertEqual([item["status"] for item in records], ["CONTEXT_REQUIRED", "CONTEXT_REQUIRED", "INVALID"])
+
+    def test_valid_grouped_decimal_expands_as_one_number(self):
+        expanded, records = expand_numeric_tokens("sum 1,234.56")
+        self.assertIn("ພັນ", expanded)
+        self.assertEqual(records[0]["source"], "1,234.56")
+
     def test_all_ten_lao_digit_graphemes_have_spellout_forms(self):
         expected = ["ສູນ", "ໜຶ່ງ", "ສອງ", "ສາມ", "ສີ່", "ຫ້າ", "ຫົກ", "ເຈັດ", "ແປດ", "ເກົ້າ"]
         self.assertEqual([spellout_cardinal(str(i)) for i in range(10)], expected)
