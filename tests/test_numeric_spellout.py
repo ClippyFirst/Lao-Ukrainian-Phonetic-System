@@ -1,6 +1,6 @@
 import unittest
 
-from lao_ukrainian.numeric import spellout_cardinal, NumericContextRequired
+from lao_ukrainian import analyze, spellout_cardinal, NumericContextRequired
 
 
 class TestNumericSpellout(unittest.TestCase):
@@ -25,6 +25,18 @@ class TestNumericSpellout(unittest.TestCase):
     def test_invalid_grouping_is_rejected(self):
         with self.assertRaises(ValueError):
             spellout_cardinal("12,34")
+
+    def test_numeric_input_enters_the_normal_ipa_first_analysis_pipeline(self):
+        result = analyze("໑໑")
+        self.assertEqual(result.numeric_expansion["spoken_form"], "ສິບ\u200bເອັດ")
+        self.assertTrue(result.syllables)
+        self.assertEqual(result.input, "໑໑")
+        self.assertIn("NUMERIC_SPELLOUT:CLDR-RBNF-lo", result.warnings[0])
+
+    def test_date_like_input_is_not_silently_passed_through(self):
+        result = analyze("2026-12-15")
+        self.assertEqual(result.numeric_expansion["status"], "CONTEXT_REQUIRED")
+        self.assertEqual(result.status, "PARTIAL")
 
 
 if __name__ == "__main__":
