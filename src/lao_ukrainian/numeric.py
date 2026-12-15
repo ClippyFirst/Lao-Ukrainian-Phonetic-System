@@ -101,8 +101,6 @@ def spellout_cardinal(token: str) -> str:
     """Spell an unambiguous Lao cardinal integer/decimal using CLDR forms."""
     negative = token.strip().startswith("-")
     body = token.strip()[1:] if negative else token.strip()
-    if negative:
-        body = body[1:] if body.startswith("-") else body
     _, value, fraction = _parse(body)
     result = _cardinal(value)
     if fraction is not None:
