@@ -64,7 +64,6 @@ class SyllableAnalysis:
     status: str
     rules: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
-    numeric_expansion: dict | None = None
     tone_contour: str | None = None
     phonetic_result: PhoneticResult | None = None
     grapheme_preview: GraphemePreview | None = None
@@ -76,3 +75,4 @@ class Analysis:
     syllables: list[SyllableAnalysis]
     status: str
     warnings: list[str] = field(default_factory=list)
+    numeric_expansion: dict | None = None
