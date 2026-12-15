@@ -1072,3 +1072,11 @@ Sources: https://mirrors.edge.kernel.org/CPAN/modules/by-module/Lingua/MBETHKE/ 
 - Post-merge `verify` [49301168561](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168561) passed: 368 Python tests, 205 browser-engine tests and 30 Chromium UI tests.
 - Post-merge MekongPhon deterministic rule-profile [49301168604](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168604), three-engine benchmark [49301168683](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168683), Hybrid v2 HVULao 1k stress [49301168570](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168570) and HVULao three-engine stress [49301168580](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49301168580) all passed.
 - Final status: position-aware IPA preview integrity DONE_VERIFIED. Broader tone coverage and lexical word segmentation remain PARTIAL / evidence-limited; the fallback does not fabricate IPA for unresolved positions.
+
+
+## 2026-12-15 current-main status reconciliation
+
+- `LAO-PHON-001`: **PARTIAL**. The Vientiane-scoped five-tone inventory and source-reported plain/checked-rhyme × vowel-length selection are implemented in `data/lao/tone_rules.csv` and `src/lao_ukrainian/phonology.py`, with resolver reachability and no-ambiguous-winner tests. Ueda (1994) is a single Haysok informant analysis; connected-speech surface variation, full lexical/rhyme coverage, unresolved coda analyses and Ukrainian labialization policy remain incomplete. Do not conflate Ueda's five-tone model with Erickson's separate six-tone framework.
+- `LAO-GOLD-001`: **DEFERRED / OUT OF SCOPE** for the current engineering execution. This supersedes historical BLOCKED language as an execution gate; no gold labels or empirical accuracy are claimed.
+- `PR-145-ARCH-001`: **DEFERRED / owner architecture decision**. The stage separation was selectively ported; deterministic CLI default remains intentional. PR #145 is open and divergent; no wholesale merge.
+- `LAO-REL-001`: **PARTIAL**; engineering CI is green, but this remains a scoped research prototype, not a universal Lao-to-Ukrainian release.
