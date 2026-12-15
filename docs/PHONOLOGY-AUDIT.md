@@ -219,3 +219,8 @@ This section supersedes the earlier gold-corpus status and any next-step wording
 ## HVULao 1k stress rerun — 2026-12-15
 
 **DONE_VERIFIED (engineering stress only):** the authenticated rerun [#49581893184](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893184) passed on main commit `cefcfc2e7cea8b6194efb9f392acb694987db6c4`; artifact [#16902410909](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893184/artifacts/16902410909), SHA-256 `fd7e8854bdc32f998e9f22e1eb39e1b5c6f32b6c3bd79473f84abc074c4cdd09`. Hybrid rendering was 1,000/1,000; complete IPA sentence coverage 661/1,000; neural coverage 934/1,000; zero runtime errors. This dataset has no IPA gold, so the run does not measure pronunciation accuracy. The preceding 403 was an unauthenticated GitHub API rate limit before data load, fixed by PR #297 using a read-only workflow token.
+
+
+## Hybrid v2 tone-association rerun — 2026-12-15
+
+**DONE_VERIFIED (engineering parseability only):** exact-main Hybrid v2 rerun [#49581893348](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893348) passed; artifact [#16902301053](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893348/artifacts/16902301053), JSON SHA-256 `449f87bf60b63f3e5b41b83c050045862b656aab95e1cbb2c556aa6397146554`. It produced 228/1,000 parseable tonal IPA rows (22.8%), 10 fully order-aligned tone rows and 4 partial rows; 920 rows remain unaligned. Neural tone predictions cover only 200/18,042 phonetic units (1.109%) and remain UNCERTAIN. This supports keeping per-syllable tone association PARTIAL; it does not establish contour accuracy or justify filling missing tone contexts. The corpus has no IPA gold.
