@@ -1,0 +1,99 @@
+"""CLDR-backed Lao numeric spellout before grapheme-to-phoneme analysis.
+
+Rule source: Unicode CLDR common/rbnf/lo.xml, pinned revision
+dcd3a6bf709b98824148aac44e2417e3fc12ce94. This module expands only
+unambiguous cardinal numeric tokens; it does not assign IPA itself.
+"""
+from __future__ import annotations
+
+import unicodedata
+
+ZWSP = "\u200b"
+ONES = {
+    0: "ສູນ", 1: "ໜຶ່ງ", 2: "ສອງ", 3: "ສາມ", 4: "ສີ່",
+    5: "ຫ້າ", 6: "ຫົກ", 7: "ເຈັດ", 8: "ແປດ", 9: "ເກົ້າ",
+}
+SCALES = (
+    (1_000_000, "ລ້ານ"),
+    (100_000, "ແສນ"),
+    (10_000, "ໝື່ນ"),
+    (1_000, "ພັນ"),
+    (100, "ຮ້ອຍ"),
+)
+
+
+class NumericContextRequired(ValueError):
+    """Raised when a digit sequence is not safely interpretable as a cardinal."""
+
+
+def _cardinal(value: int) -> str:
+    if value < 10:
+        return ONES[value]
+    if value == 10:
+        return "ສິບ"
+    if value == 20:
+        return "ຊາວ"
+    if value < 20:
+        return "ສິບ" + ZWSP + _alt_one(value - 10)
+    if value < 30:
+        return "ຊາວ" + ZWSP + _alt_one(value - 20)
+    if value < 100:
+        return _cardinal(value // 10) + "ສິບ" + (
+            ZWSP + _alt_one(value % 10) if value % 10 else ""
+        )
+    for scale, word in SCALES:
+        if value >= scale:
+            quotient, remainder = divmod(value, scale)
+            return _cardinal(quotient) + ZWSP + word + (
+                ZWSP + _cardinal(remainder) if remainder else ""
+            )
+    raise ValueError("number is outside the supported CLDR Lao spellout range")
+
+
+def _alt_one(value: int) -> str:
+    return "ເອັດ" if value == 1 else _cardinal(value)
+
+
+def _ascii_digits(token: str) -> str:
+    out = []
+    for char in token:
+        try:
+            out.append(str(unicodedata.decimal(char)))
+        except (TypeError, ValueError):
+            out.append(char)
+    return "".join(out)
+
+
+def _parse(token: str) -> tuple[bool, int, str | None]:
+    normalized = _ascii_digits(token.strip())
+    if not normalized or not any(ch.isdigit() for ch in normalized):
+        raise ValueError("expected a numeric token")
+    if any(ch in normalized for ch in "/:-+%"):
+        raise NumericContextRequired("date, time, range, identifier or signed-context notation requires an explicit reading mode")
+    if normalized.count(".") > 1:
+        raise NumericContextRequired("multiple decimal separators require an explicit reading mode")
+    integer, dot, fraction = normalized.partition(".")
+    if "," in integer:
+        groups = integer.split(",")
+        if not groups[0].isdigit() or not 1 <= len(groups[0]) <= 3 or any(len(g) != 3 or not g.isdigit() for g in groups[1:]):
+            raise ValueError("invalid thousands grouping")
+        integer = "".join(groups)
+    if not integer.isdigit() or (dot and (not fraction or not fraction.isdigit())):
+        raise NumericContextRequired("numeric token requires an explicit reading mode")
+    value = int(integer)
+    if value >= 1_000_000_000_000_000_000:
+        raise NumericContextRequired("value exceeds the pinned Lao CLDR spellout range")
+    return False, value, fraction if dot else None
+
+
+def spellout_cardinal(token: str) -> str:
+    """Spell an unambiguous Lao cardinal integer/decimal using CLDR forms."""
+    negative = token.strip().startswith("-")
+    body = token.strip()[1:] if negative else token.strip()
+    if negative:
+        body = body[1:] if body.startswith("-") else body
+    _, value, fraction = _parse(body)
+    result = _cardinal(value)
+    if fraction is not None:
+        result += ZWSP + "ຈຸດ" + ZWSP + ZWSP.join(ONES[int(d)] for d in fraction)
+    return ("ລົບ" + ZWSP if negative else "") + result
