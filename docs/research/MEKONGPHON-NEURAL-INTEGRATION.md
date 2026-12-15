@@ -72,3 +72,8 @@ The adapter tests are offline and do not download weights. They cover in-word to
 ## Hosted verification checkpoint
 
 On commit 2a9a54f4c3961d030e757d9d4e919c6d6f760f46, Verify run [42367579457](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/42367579457) reported the repository Python test step SUCCESS, which includes these offline adapter tests. The full workflow remains FAILURE because the browser engine step has the same three previously recorded regressions (modern Lao ຣ context-dependent reading, uncertain IPA withholding and incomplete IPA withholding). Build, generated-data reproducibility and Chromium UI steps were skipped by the workflow dependency. Actual model downloads/inference against the two checkpoints remain unverified.
+
+
+## CLI stage separation — 2026-12-15
+
+The deterministic rules engine remains the CLI default. For explicit `--engine mekongphon-tonal` or `--engine mekongphon-nontonal`, CLI stage 1 now calls `transcribe_ipa()` and returns the inspectable typed IPA result without running the Ukrainian target adapter. The target stage is opt-in with `--to-ukrainian`, which calls `transcribe_lao()`. Missing optional neural dependencies raise an error; they never trigger a silent deterministic fallback. The static Pages app remains its existing browser-native deterministic engine and is not changed by this CLI patch.
