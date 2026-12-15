@@ -304,6 +304,10 @@ class TestCore(unittest.TestCase):
             with self.subTest(codepoint=row["codepoint"], grapheme=character):
                 result = core_module.analyze(character)
                 self.assertNotEqual(result.status, "INVALID")
+                if character in core_module.LAO_NATIVE_DIGITS:
+                    self.assertEqual(result.numeric_expansion["source"], character)
+                    self.assertTrue(result.numeric_expansion["spoken_form"])
+                    continue
                 self.assertEqual(len(result.syllables), 1)
                 unit = result.syllables[0]
                 if unit.status == "PASSTHROUGH":
