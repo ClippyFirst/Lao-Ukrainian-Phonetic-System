@@ -197,3 +197,23 @@ Tone alignment status counts: NOT_ALIGNED 920, ORDER_ALIGNED 10, PARTIAL 4. The 
 **Task ledger:** Hybrid v2 1k sentence-domain run DONE_VERIFIED (stress/coverage only); 100% Ukrainian rendering DONE_VERIFIED; complete segmental IPA PARTIAL; parseable tonal IPA PARTIAL; per-syllable tone association PARTIAL; independent IPA accuracy BLOCKED (requires independently adjudicated IPA gold); neural input acceptance TODO/evidence-limited (define safe policy for 66 explicit rejections; never truncate or strip silently). Browser integration remains DEFERRED until a supported inference backend is available.
 
 The dedicated workflow `hybrid-v2-hvulao-1k.yml` and script `benchmark_hybrid_v2_hvulao_1k.py` already implement this test. Do not duplicate it inside the older three-engine benchmark workflow.
+
+
+## Authenticated post-fix rerun — 2026-12-15
+
+Exact main commit: `cefcfc2e7cea8b6194efb9f392acb694987db6c4`. Workflow [#49581893184 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893184). Aggregate-only artifact [#16902410909](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893184/artifacts/16902410909), SHA-256 `fd7e8854bdc32f998e9f22e1eb39e1b5c6f32b6c3bd79473f84abc074c4cdd09`.
+
+The previous exact-main attempt [#49581002602](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581002602) failed before dataset loading/inference because the anonymous GitHub API request received HTTP 403 rate limiting. PR [#297](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/297) added read-only `github.token` authentication for the pinned public blob; this rerun succeeded. The dataset revision, path, Git blob SHA-1, model revision and benchmark logic are unchanged.
+
+| Engine | IPA-complete sentences | IPA sentence coverage | Ukrainian rendering | Syllable IPA coverage | Mean all-attempt latency | p95 all-attempt latency |
+|---|---:|---:|---:|---:|---:|---:|
+| Vientiane rules | 661/1,000 | 66.1% | 625/1,000 (62.5%) | 97.794% | 13.04 ms | 23.79 ms |
+| MekongPhon-reference rules | 661/1,000 | 66.1% | 341/1,000 (34.1%) | 97.794% | 12.71 ms | 23.66 ms |
+| Hybrid deterministic rules | 661/1,000 | 66.1% | **1,000/1,000 (100%)** | 97.794% | 12.94 ms | 24.13 ms |
+| MekongPhon Neural | 934/1,000 | 93.4% | not scored | not comparable | 331.58 ms | 648.42 ms |
+
+All four engines reported zero unexpected runtime errors. Neural explicitly rejected 66 inputs (61 source-codepoint-limit and 5 unsupported-character rejections). The hybrid's 100% rendering includes typed PROVISIONAL placeholders and explicit target-side unknown markers; it is not 100% accepted IPA or pronunciation accuracy. The deterministic profiles have 661 complete IPA sentences and 17,644 IPA-bearing syllables out of 18,042 phonetic syllables (97.794%).
+
+There were 631 sentences with complete outputs from all four engines. Pairwise output disagreement on that shared subset was: Vientiane vs MekongPhon-reference 7.94% CER; Vientiane vs neural 20.62%; MekongPhon-reference vs neural 13.64%. The deterministic reference and hybrid outputs were identical on the shared subset (0.00% disagreement). These are output-comparison metrics only; the corpus has no IPA gold and cannot identify which output is correct.
+
+The authenticated fetch resolved the external API rate-limit blocker. This rerun is engineering-verified and reproducible; the repository remains a research prototype with independent IPA gold deferred and phonological coverage gaps unchanged. The separate Hybrid v2 rerun [#49581893348](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893348) was still in progress when this report section was written.

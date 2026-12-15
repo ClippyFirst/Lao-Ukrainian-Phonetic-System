@@ -45,3 +45,29 @@ The 100% Ukrainian rendering figure is a product/engineering coverage result, no
 Only 14 rows received any syllable-level neural tone association (10 full and 4 partial), and 706 returned tonal outputs were unsupported by the current typed IPA inventory. The raw tonal IPA remains preserved separately, but the current adapter cannot safely associate most long sentence outputs with deterministic syllables. This is why the hybrid does not concatenate or vote across lanes.
 
 No IPA gold is supplied for HVULao. These figures establish stress behavior, explicit rejection, coverage and runtime only; they do not establish which engine is more accurate. The separate 100-word MekongPhon held-out lexicon report is a dictionary-reference diagnostic and must not be conflated with this sentence-domain stress test.
+
+
+## Authenticated post-fix rerun — 2026-12-15
+
+Exact main commit `cefcfc2e7cea8b6194efb9f392acb694987db6c4`. Workflow [#49581893348 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893348). Aggregate-only artifact [#16902301053](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893348/artifacts/16902301053), JSON SHA-256 `449f87bf60b63f3e5b41b83c050045862b656aab95e1cbb2c556aa6397146554` (artifact ZIP digest `f17c4b52b314c57ac7d6181cfd79015e8a24133bdd3aa1389770c0666e4f568e`).
+
+| Measure | Result |
+|---|---:|
+| Ukrainian-side rendering | **1,000/1,000 (100%)** |
+| Complete segmental IPA sentences | 661/1,000 (66.1%) |
+| Segmental IPA units | 17,644/18,042 (97.794%) |
+| SUPPORTED segmental IPA units | 17,625 |
+| UNCERTAIN segmental IPA units | 19 |
+| Raw neural tonal IPA outputs | 934/1,000 (93.4%) |
+| Parseable tonal IPA outputs | 228/1,000 (22.8%) |
+| Rows with fully order-aligned tone associations | 10/1,000 (1.0%) |
+| Rows with partial tone associations | 4/1,000 (0.4%) |
+| Rows without aligned tone association | 920/1,000 (92.0%) |
+| Neural tone predictions | 200/18,042 phonetic units (1.109%) |
+| Unexpected runtime errors | **0** |
+
+The neural model rejected 66 inputs (61 source-codepoint-limit; 5 unsupported-character). All 398 deterministic provisional units remain explicit unknown markers; they are counted for Ukrainian-side rendering only, never as accepted IPA. The tonal IPA parser supports 228 rows and rejects 706 as unsupported external IPA symbols. Raw tonal IPA remains separate from deterministic segmental IPA; all neural tone predictions remain UNCERTAIN.
+
+This rerun reproduces the earlier Hybrid v2 coverage profile (100% rendering, 66.1% complete segmental IPA, 22.8% parseable tonal IPA) with a fresh hosted CPU execution. The tone-association result remains highly incomplete: only 10 rows are fully order-aligned and 4 partially aligned. This is an engineering stress/parseability result, not a tone-accuracy or phonetic-accuracy benchmark; the dataset has no IPA gold. Do not infer or synthesize missing tone contours from this output.
+
+Latency on this run: deterministic mean 14.87 ms / p95 27.73 ms; neural all-attempt mean 392.48 ms / p95 773.00 ms; neural successful-call mean 403.42 ms / p95 754.14 ms. These are one hosted CPU run and are not hardware-independent guarantees.
