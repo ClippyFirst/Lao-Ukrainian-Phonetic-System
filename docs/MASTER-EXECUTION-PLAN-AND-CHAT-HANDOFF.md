@@ -5576,3 +5576,14 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - **Owner scope for this execution:** independent IPA-gold acquisition, external annotator/adjudicator recruitment, and audio-based accuracy adjudication are **DEFERRED / OUT OF SCOPE**, not blockers to the current engineering work. Existing issues #9 and #99 remain preserved as research backlog; they are not acceptance gates for this pass. No gold corpus or empirical accuracy is claimed.
 - Current engineering ledger: DONE_VERIFIED — typed IPA boundary, deterministic/explicit neural stage separation, Unicode/orthographic parsing gates, and configured exact-main Verify; PARTIAL — modern Lao orthographic grammar, lexical/rime conditioning, contextual tone-pair realization and connected-speech rules; DEFERRED — independent IPA gold/audio adjudication and neural-first CLI default decision.
 - Readiness remains an engineering-verified research prototype, not linguistically release-ready. Tone/contextual realization is not fabricated where the current source registry does not support a deterministic mapping.
+
+
+## Current-main closeout — 2026-12-15 (follow-up)
+
+- Current main: `8919e045b3cfd67ac8d7dda2435c8c37a4fd4340` (PR #302 merged). Exact post-merge Verify [49617716087 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49617716087).
+- The canonical tone resolver and registry already encode the five Ueda (1994) central-Vientiane tone categories and source-reported live/checked × vowel-length distinctions. Keep the profile scoped to the source's single Haysok informant; do not universalize it or conflate it with Erickson's separate six-tone framework.
+- PR #145 remains open by design: 24 commits ahead / 440 behind, diverged; its only remaining material proposal is neural-first CLI default, which conflicts with the adopted deterministic-default contract. PR #299 already ported the stage-separation behavior. No wholesale rebase/merge.
+- **DONE_VERIFIED:** PR #302 owner-scope reconciliation and current-main Verify.
+- **PARTIAL:** source-supported five-tone category/rhyme resolver exists; lexical coverage, connected-speech surface variation, multi-syllable prosody, some coda/onset analyses and Ukrainian labialization policy remain incomplete or evidence-limited.
+- **DEFERRED / OUT OF SCOPE:** independent IPA gold/audio adjudication and neural-first CLI default architecture decision. These are not gates for the current engineering pass.
+- Readiness: engineering-verified partial research prototype; not linguistically release-ready. No empirical accuracy claim.
