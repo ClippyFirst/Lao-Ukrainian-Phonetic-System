@@ -12,6 +12,8 @@ The number-spelling rules are taken from Unicode CLDR Rule-Based Number Formatti
 
 ## Deliberate non-guesses
 
+The mixed-text tokenizer also withholds dates, times, ranges and separator-based phone-like strings; currency symbols and a bounded set of currency codes; percentages; URLs, email addresses, social handles and hashtags; English ordinal suffixes; common measurement-unit suffixes; mathematical expressions; malformed thousands grouping; and digit scripts not supported by the locale. These are marked as context-required or invalid rather than assigned a guessed pronunciation. Punctuation and symbols remain structural/non-linguistic unless a dedicated reading mode is selected.
+
 Date/time/range/identifier-like forms (for example `2026-12-15`) are marked `CONTEXT_REQUIRED` rather than read as a cardinal. Currency, percentages, ordinals, telephone numbers, years in special reading contexts, and alphanumeric identifiers or numbers attached to words (for example `ABC-123` or `word123`) are not expanded automatically. Punctuation is structural input, not a segment to invent an IPA value for.
 
 ## IPA limitations
