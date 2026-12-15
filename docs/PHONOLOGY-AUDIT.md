@@ -182,3 +182,30 @@ The full-text extraction was checked against exact printed/PDF page locators. It
 - The paper reports an unstressed non-final light CV syllable with short /a/ and neutral [33], chiefly in some polysyllabic words; question particles can show [34] sentence-finally versus [33] in ordinary use; tones are smoothed medially and preserved/exaggerated on final independent words. (§5–6, printed pp.112–113 / PDF pp.18–19.)
 
 **Yanagimura limitation:** Undermind could not retrieve the Yanagimura PDF in this pass. The all-25-pairs result is retained as a bibliographic/report-level finding only; no pairwise numerical trajectories, durations or effect sizes are added. Acceptance requires inspection of the original article or audio/measurement data.
+
+
+## Owner scope decision and exact-head numeric continuation — 2026-12-15
+
+- **User-directed scope:** independent IPA gold collection, audio submission, outside adjudication and independent-expert review are explicitly **DEFERRED / OUT OF SCOPE** for this continuation. They are not current execution blockers and no request for those materials is outstanding. Do not acquire, annotate or claim independent gold. Existing counts/accuracy statements remain historical factual disclosures only; no accuracy claim is introduced.
+- **Work retained in scope:** continue using already registered, rights-checked public sources and existing code/tests to improve deterministic orthographic structure, source-phonology rules, typed IPA boundaries, Ukrainian IPA adaptation, numeric preprocessing, Python/browser parity, and fail-closed handling. Only add IPA values where existing source evidence gives an exact, applicable environment; unsupported combinations stay explicit.
+- **Numeric continuation branch:** `feat/cldr-numeric-spellout-ipa-2026-12-15`, PR #293, exact head `76bc20ee50544488df9fbf86759d7e32aecf3448`. The latest exact-head workflows are all complete: Verify #4981 (run 49537992799) SUCCESS; MekongPhon benchmark #287 (run 49537992664) SUCCESS.
+- **Verified fixes on this head:** protected numeric-leading hyphenated identifiers and spaced date/range separators from accidental cardinal expansion; Khmer structural segmentation benchmarks can disable pronunciation-number expansion so their source-reconstruction contract remains orthographic. Regression tests are included in the branch.
+- **Numeric acceptance status:** cardinal spellout and the tested protected contexts are implemented; explicit date/time/year/currency/percentage/ordinal/phone reading modes remain TODO rather than being guessed. Python source spans are Unicode code-point offsets; browser source spans are UTF-16 code-unit offsets and carry an explicit unit label. This runtime-specific contract remains documented; no false parity claim is made.
+- **Remaining phonological work:** existing profile-specific structural/context matrices remain PARTIAL/TODO and should be advanced from already available source-located evidence. Do not promote dictionary/model agreement, CLDR spellout, or parser coverage into pronunciation evidence. Preserve unresolved/provisional statuses and source provenance.
+- **Local verification:** not run in this connector-only environment (the prior local clone attempt failed because github.com DNS was unavailable). Hosted exact-head CI above is the verification evidence; it does not replace unrun local commands or establish linguistic accuracy.
+
+
+## Owner-directed scope correction — 2026-12-15
+
+This section supersedes the earlier gold-corpus status and any next-step wording that treated independent audio adjudication as a current prerequisite.
+
+| Work item | Current status | In-scope acceptance |
+|---|---|---|
+| Independent Vientiane broad/narrow IPA gold | **DEFERRED / OUT OF SCOPE** | No audio collection, annotator recruitment or independent adjudication in this continuation. Do not report its absence as a blocker. |
+| Lexical inventory and live/checked tone conditioning | PARTIAL | Extend only from already registered, rights-checked source claims and existing deterministic tests; preserve dialect/profile scope. |
+| 25 ordered adjacent-tone contexts | TODO / evidence-limited | Keep the lexical five-tone inventory distinct from surface F0. Add a contextual schema or deterministic behavior only where the cited source supplies exact, applicable values; do not fabricate trajectories. |
+| Stress, foot, clitic and minor-syllable handling | PARTIAL | Continue orthographic/structural parsing and regression coverage supported by existing sources; unsupported prosodic realization remains typed unresolved. |
+| Reported onset/coda allophones | TODO / evidence-limited | Implement only exact, source-located environments already established in the cited literature. Do not generalize single-speaker observations or invent narrow variants. |
+| PR #145 neural-first integration | BLOCKED / separate architecture task | Keep its existing integration and Pages constraints separate from phonological coverage; no wholesale merge. |
+
+**Current execution focus:** complete deterministic structural and lexical-rule tests using the existing Vientiane profile and registered sources; preserve phonemic tone labels separately from contextual F0 and narrow phonetics. No audio acquisition or independent IPA gold is part of the acceptance gate.

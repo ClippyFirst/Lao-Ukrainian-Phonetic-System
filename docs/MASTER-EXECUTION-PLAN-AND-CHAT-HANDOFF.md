@@ -5471,6 +5471,41 @@ The cross-repository comparison and exact verification/Pages evidence for Lao, B
 - No local tests were run in this connector-only pass. No runtime code or IPA targets were changed. The current real blocker is source-located acoustic evidence and independent Vientiane IPA adjudication, not an engineering test failure.
 
 
+## Numeric spellout → IPA extension (2026-12-15)
+
+This section supersedes the earlier closeout sentence saying that no runtime code was changed; that sentence accurately described the prior research-only pass.
+
+### Task ledger
+
+- **PARTIAL — CLDR cardinal spellout:** locale-specific number spellout modules added for Lao (`lo`), Burmese (`my`) and Khmer (`km`), pinned to Unicode CLDR commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. Native-script and ASCII digits, cardinal integers, locale-specific decimal tails (Lao/Khmer digit-by-digit; Burmese cardinal fractional tail), negatives, valid comma grouping and invalid grouping rejection are covered by new tests.
+- **PARTIAL — IPA pipeline integration:** standalone and mixed-text numeric tokens now expand to source-language spoken orthography and enters the existing IPA-first engine. Original numeric input, spoken form, token status and source spans are retained in `numeric_expansion` metadata. This does not claim every resulting syllable has established IPA.
+- **PARTIAL — context-sensitive numeric forms:** date/time/range/identifier-like tokens are withheld with an explicit context-required status rather than silently read as cardinals.
+- **PARTIAL — mixed text:** standalone numeric tokens inside ordinary phrases expand when bounded by punctuation/whitespace. Attached forms such as `word123`, `ABC-123`, and ambiguous digit runs remain unresolved rather than guessed.
+- **TODO — numeric modes:** date, time, year, currency, percentage, ordinal, phone/identifier digit-by-digit and mathematical-expression reading modes need explicit rules and tests.
+- **PARTIAL — browser parity:** browser JavaScript mirrors the locale spellout and mixed-text expansion; browser tests are included. Python offsets count Unicode code points while JavaScript offsets count UTF-16 code units; a common offset contract remains TODO.
+- **TODO — full grapheme coverage:** this numeric work does not complete the consonant/vowel/sign/conjunct × syllable-position × context matrix. All unsupported or ambiguous combinations still need explicit typed status and source-grounded IPA coverage.
+- **DEFERRED — independent phonetic gold:** CLDR supplies orthographic number spellout, not acoustic IPA. Existing language-specific unresolved phonology remains unresolved; no gold IPA was fabricated.
+
+### Implementation and verification trail
+
+- Feature branch: `feat/cldr-numeric-spellout-ipa-2026-12-15`.
+- PRs: Lao #293, Burmese #212, Khmer #596.
+- TDD RED was confirmed before implementation: the new test modules failed collection because the numeric modules did not yet exist. After implementation, Lao's first run exposed a model-field placement error and Burmese's first run exposed a mistaken expected linker in the test; the model was corrected and the Burmese expectation was aligned to CLDR's 1001 rule.
+- CLDR RBNF sources are pinned, not fetched dynamically at runtime. Official source paths: `common/rbnf/lo.xml`, `my.xml`, `km.xml` at the pinned revision.
+- The implementation is not ready to merge until the exact latest PR heads pass all required CI, including browser smoke tests and the existing repository regression suites. Do not infer success from earlier commits or from tests merely existing.
+
+
+## Owner scope decision and exact-head numeric continuation — 2026-12-15
+
+- **User-directed scope:** independent IPA gold collection, audio submission, outside adjudication and independent-expert review are explicitly **DEFERRED / OUT OF SCOPE** for this continuation. They are not current execution blockers and no request for those materials is outstanding. Do not acquire, annotate or claim independent gold. Existing counts/accuracy statements remain historical factual disclosures only; no accuracy claim is introduced.
+- **Work retained in scope:** continue using already registered, rights-checked public sources and existing code/tests to improve deterministic orthographic structure, source-phonology rules, typed IPA boundaries, Ukrainian IPA adaptation, numeric preprocessing, Python/browser parity, and fail-closed handling. Only add IPA values where existing source evidence gives an exact, applicable environment; unsupported combinations stay explicit.
+- **Numeric continuation branch:** `feat/cldr-numeric-spellout-ipa-2026-12-15`, PR #293, exact head `76bc20ee50544488df9fbf86759d7e32aecf3448`. The latest exact-head workflows are all complete: Verify #4981 (run 49537992799) SUCCESS; MekongPhon benchmark #287 (run 49537992664) SUCCESS.
+- **Verified fixes on this head:** protected numeric-leading hyphenated identifiers and spaced date/range separators from accidental cardinal expansion; Khmer structural segmentation benchmarks can disable pronunciation-number expansion so their source-reconstruction contract remains orthographic. Regression tests are included in the branch.
+- **Numeric acceptance status:** cardinal spellout and the tested protected contexts are implemented; explicit date/time/year/currency/percentage/ordinal/phone reading modes remain TODO rather than being guessed. Python source spans are Unicode code-point offsets; browser source spans are UTF-16 code-unit offsets and carry an explicit unit label. This runtime-specific contract remains documented; no false parity claim is made.
+- **Remaining phonological work:** existing profile-specific structural/context matrices remain PARTIAL/TODO and should be advanced from already available source-located evidence. Do not promote dictionary/model agreement, CLDR spellout, or parser coverage into pronunciation evidence. Preserve unresolved/provisional statuses and source provenance.
+- **Local verification:** not run in this connector-only environment (the prior local clone attempt failed because github.com DNS was unavailable). Hosted exact-head CI above is the verification evidence; it does not replace unrun local commands or establish linguistic accuracy.
+
+
 ## Owner-directed one-pass continuation — 2026-12-15
 
 - **Scope decision:** independent IPA-gold collection, audio acquisition/submission, outside annotator recruitment and independent adjudication are **DEFERRED / OUT OF SCOPE** for this continuation. Do not request these materials, acquire audio, or describe their absence as a current execution blocker. Existing zero-gold/accuracy disclosures remain factual; no accuracy claim is introduced.
@@ -5479,3 +5514,14 @@ The cross-repository comparison and exact verification/Pages evidence for Lao, B
 - **Language coverage ledger:** Lao: structural parser and Vientiane-oriented lexical tone/rhyme rules remain partial; adjacent-tone F0, phrase/foot prosody and contextual allophones remain TODO/evidence-limited. Existing provisional IPA and uncertainty boundary are preserved.
 - **Verification boundary:** the current session uses the GitHub connector; no local shell/test command is claimed. Hosted run results are cited only for the exact PR heads above. Run the repository's full local commands when a checked-out runtime is available, and verify generated artifacts and exact post-merge main independently.
 - **Method:** apply the Karpathy and Unlazy practices added to `AGENTS.md`; reuse this canonical handoff and the existing audit/completion registers. Do not create another plan, install Unlazy runtime machinery, or duplicate the numeric PR already in flight.
+
+
+## Current-main numeric integration closeout — 2026-12-15
+
+- **Current integration PR:** [#295](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/295) on branch `agent/integrate-lao-numeric-spellout-2026-12-15`, based on the latest `main`. The earlier numeric PR [#293](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/293) is stale/non-mergeable after the separate Karpathy/Unlazy guidance merge and is superseded by this clean current-main port. Preserve both branches; close the old PR only after the replacement passes exact-head checks.
+- **Code head before this handoff sync:** `9c809d7018c783333e12b058963a122f62d78b78`. Exact-head checks: Verify [49579463743 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49579463743); MekongPhon benchmark [49579463689 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49579463689).
+- **Verification qualification:** Both required exact-head workflows passed before this final handoff synchronization; fresh runs are required on the resulting handoff commit.
+- **Implementation status:** CLDR RBNF numeric cardinal spellout is **PARTIAL pending merge and post-merge verification**. It handles supported locale/native and ASCII digits, integers, locale-specific decimal semantics, negatives and valid thousands grouping, then sends the spoken source-language orthography through the existing IPA-first engine. Dates, times, identifiers, currencies, percentages, ordinals, measurements, math expressions and unsupported digit scripts remain context-required/withheld, not guessed.
+- **Evidence and licensing:** one consolidated source-registry record per locale references CLDR RBNF at pinned commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. The registry records Unicode License v3 (SPDX Unicode-3.0) and the additional UTS #35/CLDR notice present in the pinned LICENSE. This is orthographic number data, not IPA evidence.
+- **Owner scope:** independent IPA gold, audio acquisition and external adjudication remain **DEFERRED / OUT OF SCOPE**, not blockers. Existing phonological coverage gaps remain language-specific PARTIAL/TODO; no accuracy or full-IPA claim is introduced.
+- **Local verification:** not run in this connector-only session. Hosted checks are the only test evidence claimed.

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyze as analyzeDefault } from "./engine.js";
+import { spelloutLaoCardinal, expandLaoNumericTokens } from "./numeric.js";
 
 // Existing browser fixtures pin the explicit Vientiane baseline. Default
 // profile selection is covered separately so profile changes stay deliberate.
@@ -155,9 +156,15 @@ test("browser hybrid recognizes every assigned Lao inventory codepoint", () => {
   for (const grapheme of Object.keys(GRAPHEME_INVENTORY)) {
     const result = analyzeDefault(grapheme);
     assert.notEqual(result.status, "INVALID", grapheme);
-    assert.equal(result.syllables.length, 1, grapheme);
     assert.equal(typeof result.output, "string", grapheme);
     assert.ok(result.output.length > 0, grapheme);
+    const codepoint = grapheme.codePointAt(0);
+    if (codepoint >= 0x0ED0 && codepoint <= 0x0ED9) {
+      assert.equal(result.numericExpansion.source, grapheme);
+      assert.ok(result.numericExpansion.tokens[0].spoken_form);
+      continue;
+    }
+    assert.equal(result.syllables.length, 1, grapheme);
     const unit = result.syllables[0];
     if (unit.status !== "PASSTHROUGH") {
       assert.ok(unit.graphemePreview, grapheme);
@@ -846,4 +853,49 @@ test("browser engine preserves Lao native digits as non-IPA passthrough", () => 
   assert.equal(digits.map((item) => item.surface).join(""), "໑໒໓");
   assert.ok(digits.every((item) => item.passthrough && item.ipa === "" && item.ukrainian === item.surface));
   assert.equal(result.syllables[0].ipa, "kʰaː");
+});
+
+
+test("browser numeric spellout sends Lao digits through the same IPA-first engine", () => {
+  const native = analyzeDefault("໑໑");
+  const ascii = analyzeDefault("11");
+  assert.equal(native.numericExpansion.tokens[0].spoken_form, "ສິບ\u200bເອັດ");
+  assert.equal(ascii.numericExpansion.tokens[0].spoken_form, native.numericExpansion.tokens[0].spoken_form);
+  assert.equal(analyzeDefault("31").numericExpansion.tokens[0].spoken_form, "ສາມ​ສິບ​ເອັດ");
+  assert.equal(native.input, "໑໑");
+  assert.notEqual(native.output, "໑໑");
+});
+
+test("browser numeric spellout withholds date-like tokens instead of guessing", () => {
+  const result = analyzeDefault("2026-12-15");
+  assert.equal(result.numericExpansion.status, "CONTEXT_REQUIRED");
+  assert.equal(result.status, "PARTIAL");
+  assert.equal(result.output, "2026-12-15");
+});
+
+test("browser Lao numeric tokens are expanded inside mixed source text", () => {
+  const result = analyzeDefault("ຂາ 31 ປີ");
+  assert.equal(result.numericExpansion.status, "EXPANDED");
+  assert.equal(result.numericExpansion.tokens[0].source, "31");
+  assert.equal(result.numericExpansion.tokens[0].spoken_form, "ສາມ​ສິບ​ເອັດ");
+  assert.equal(result.input, "ຂາ 31 ປີ");
+});
+
+test("browser Lao numeric spellout covers all ten digits and CLDR boundary forms", () => {
+  const expected = ["ສູນ", "ໜຶ່ງ", "ສອງ", "ສາມ", "ສີ່", "ຫ້າ", "ຫົກ", "ເຈັດ", "ແປດ", "ເກົ້າ"];
+  assert.deepEqual([...Array(10)].map((_, i) => spelloutLaoCardinal(String(i))), expected);
+  assert.deepEqual([...Array(10)].map((_, i) => spelloutLaoCardinal(String.fromCodePoint(0x0ED0 + i))), expected);
+  assert.equal(spelloutLaoCardinal("1001"), "ໜຶ່ງ​ພັນ​ໜຶ່ງ");
+  assert.equal(spelloutLaoCardinal("1.05"), "ໜຶ່ງ​ຈຸດ​ສູນ​ຫ້າ");
+});
+
+test("browser Lao mixed-token offsets preserve the source and protect dates", () => {
+  const source = "ຂາ 31 ປີ";
+  const expanded = expandLaoNumericTokens(source);
+  assert.equal(expanded.text, "ຂາ ສາມ​ສິບ​ເອັດ ປີ");
+  assert.deepEqual(expanded.tokens[0], {
+    source: "31", start: 3, end: 5, status: "EXPANDED",
+    spoken_form: "ສາມ​ສິບ​ເອັດ", offset_unit: "utf16_code_unit"
+  });
+  assert.equal(expandLaoNumericTokens("2026-12-15").text, "2026-12-15");
 });
