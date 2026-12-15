@@ -4,6 +4,18 @@ from lao_ukrainian import analyze, spellout_cardinal, NumericContextRequired
 
 
 class TestNumericSpellout(unittest.TestCase):
+    def test_mixed_text_cardinal_tokens_expand_before_ipa(self):
+        result = analyze("ຂາ 31 ປີ")
+        self.assertEqual(result.numeric_expansion["status"], "EXPANDED")
+        self.assertEqual(result.numeric_expansion["tokens"][0]["source"], "31")
+        self.assertEqual(result.numeric_expansion["tokens"][0]["spoken_form"], "ສາມ\u200bສິບ\u200bເອັດ")
+        self.assertEqual(result.input, "ຂາ 31 ປີ")
+
+    def test_mixed_text_date_is_not_guessed_as_a_cardinal(self):
+        result = analyze("ຂາ 2026-12-15")
+        self.assertEqual(result.numeric_expansion["status"], "CONTEXT_REQUIRED")
+        self.assertEqual(result.status, "PARTIAL")
+
     def test_all_ten_lao_digit_graphemes_have_spellout_forms(self):
         expected = ["ສູນ", "ໜຶ່ງ", "ສອງ", "ສາມ", "ສີ່", "ຫ້າ", "ຫົກ", "ເຈັດ", "ແປດ", "ເກົ້າ"]
         self.assertEqual([spellout_cardinal(str(i)) for i in range(10)], expected)
