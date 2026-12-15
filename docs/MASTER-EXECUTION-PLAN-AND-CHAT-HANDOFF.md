@@ -5544,3 +5544,13 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - The deterministic rules CLI default is preserved. When the user explicitly selects a MekongPhon tonal or non-tonal engine, CLI now calls stage 1 `transcribe_ipa()` by default; stage 2 IPA → Ukrainian is explicit via `--to-ukrainian`.
 - Added CLI regression tests for stage-1 default, explicit stage 2, non-tonal selection, unchanged deterministic default, no silent fallback on missing neural dependencies, and rejection of the target flag on unrelated engines.
 - This does not alter browser Pages or change the neural model's optional dependency contract. Exact-head CI is pending; classify PARTIAL until verified.
+
+
+## Neural CLI IPA-first stage — exact-head and post-merge verification — 2026-12-15
+
+- PR [#299](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/299) merged as `a687a9c64243f73f74a7a7fe9b5503dc2ebb402b`.
+- The historical open PR #145 remains untouched; its head is 436 commits behind and diverged. PR #299 ported only the small CLI stage-separation behavior onto current main while preserving deterministic rules as the default.
+- Exact PR-head Verify [49592854398 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49592854398) and deterministic rule-profile benchmark [49592854307 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49592854307). Exact post-merge main Verify [49593248244 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248244) and deterministic rule-profile benchmark [49593247960 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593247960).
+- **DONE_VERIFIED:** deterministic rules remain default; explicitly selected MekongPhon engines return stage-1 typed IPA only unless `--to-ukrainian` is supplied. The flag is rejected for unrelated engines. Missing optional neural dependencies do not fall back to rules.
+- Mainline HVULao 1k, Hybrid v2 HVULao 1k and three-engine benchmarks on merge commit `a687a9c` were still running when this note was written. Prior exact-main runs on `cefcfc2` passed, but the new post-merge benchmark executions are not yet claimed as passed.
+- Static Pages remains a deterministic browser engine; this CLI change does not add a deployed neural inference backend or alter web runtime.
