@@ -4,6 +4,18 @@ from lao_ukrainian import analyze, spellout_cardinal, NumericContextRequired
 
 
 class TestNumericSpellout(unittest.TestCase):
+    def test_all_ten_lao_digit_graphemes_have_spellout_forms(self):
+        expected = ["ສູນ", "ໜຶ່ງ", "ສອງ", "ສາມ", "ສີ່", "ຫ້າ", "ຫົກ", "ເຈັດ", "ແປດ", "ເກົ້າ"]
+        self.assertEqual([spellout_cardinal(str(i)) for i in range(10)], expected)
+        native = "".join(chr(0x0ED0 + i) for i in range(10))
+        self.assertEqual([spellout_cardinal(ch) for ch in native], expected)
+
+    def test_foreign_or_mixed_digit_scripts_are_not_silently_reinterpreted(self):
+        for token in ("١٢", "1໑", "²"):
+            with self.subTest(token=token):
+                with self.assertRaises(NumericContextRequired):
+                    spellout_cardinal(token)
+
     def test_native_and_ascii_digits_share_cardinal_rules(self):
         self.assertEqual(spellout_cardinal("໑໑"), "ສິບ\u200bເອັດ")
         self.assertEqual(spellout_cardinal("11"), "ສິບ\u200bເອັດ")
