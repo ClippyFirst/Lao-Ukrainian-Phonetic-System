@@ -899,3 +899,10 @@ test("browser Lao mixed-token offsets preserve the source and protect dates", ()
   });
   assert.equal(expandLaoNumericTokens("2026-12-15").text, "2026-12-15");
 });
+
+
+test("browser numeric parser rejects repeated and mixed signs", () => {
+  for (const token of ["--1", "---1", "-+1", "+-1", "−1"]) {
+    assert.throws(() => spelloutLaoCardinal(token), /requires an explicit reading mode|malformed numeric notation/);
+  }
+});
