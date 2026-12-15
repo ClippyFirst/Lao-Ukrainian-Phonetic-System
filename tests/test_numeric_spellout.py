@@ -86,3 +86,10 @@ class TestNumericSpellout(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_numeric_prefix_hyphenated_identifier_is_not_spelled_out(self):
+        source = "123-ABC and ABC-123"
+        expanded, records = expand_numeric_tokens(source)
+        self.assertEqual(expanded, source)
+        self.assertEqual(records[0]["status"], "CONTEXT_REQUIRED")
+        self.assertEqual(records[0]["reason"], "hyphenated_identifier")
