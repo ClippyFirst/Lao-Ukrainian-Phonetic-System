@@ -157,7 +157,8 @@ test("browser hybrid recognizes every assigned Lao inventory codepoint", () => {
     assert.notEqual(result.status, "INVALID", grapheme);
     assert.equal(typeof result.output, "string", grapheme);
     assert.ok(result.output.length > 0, grapheme);
-    if (/[\\u0ED0-\\u0ED9]/u.test(grapheme)) {
+    const codepoint = grapheme.codePointAt(0);
+    if (codepoint >= 0x0ED0 && codepoint <= 0x0ED9) {
       assert.equal(result.numericExpansion.source, grapheme);
       assert.ok(result.numericExpansion.spokenForm);
       continue;
