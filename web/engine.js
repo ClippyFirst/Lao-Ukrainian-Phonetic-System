@@ -1,5 +1,5 @@
 import { CONSONANTS, ONSET_CLUSTERS, VOWELS, CODAS, CORRESPONDENCES, TONE_MARKS, TONE_RULES, SPECIAL_TONE_RULES, GRAPHEME_INVENTORY } from "./data.js";
-import { spelloutLaoCardinal, NumericContextRequired } from "./numeric.js";
+import { expandLaoNumericTokens } from "./numeric.js";
 
 const TONE_MARK_SET = new Set(Object.keys(TONE_MARKS));
 const POTENTIAL_MINOR_TONE_RULE = SPECIAL_TONE_RULES.find(
@@ -797,20 +797,17 @@ export function analyze(text, options = {}) {
   }
   const normalized = input.normalize("NFC").replace(/^\uFEFF/, "").trim();
   if (!normalized) return { input, normalized, status: "EMPTY", output: "", syllables: [], warnings: [] };
-  if (/^[0-9\u0ED0-\u0ED9.,-]+$/u.test(normalized) && [...normalized].some((ch) => /[0-9\u0ED0-\u0ED9]/u.test(ch))) {
-    try {
-      const spokenForm = spelloutLaoCardinal(normalized);
-      const expanded = analyze(spokenForm, { ipaProfile });
-      return { ...expanded, input, normalized, numericExpansion: {
-        status: "EXPANDED", source: normalized, spokenForm,
-        ruleset: "CLDR-RBNF-lo", cldrRevision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94"
-      }, warnings: ["NUMERIC-SPELLOUT:CLDR-RBNF-lo", ...(expanded.warnings || [])] };
-    } catch (error) {
-      if (!(error instanceof NumericContextRequired)) throw error;
-      return { input, normalized, status: "PARTIAL", output: "???", syllables: [],
-        warnings: ["NUMERIC-CONTEXT-REQUIRED:" + error.message],
-        numericExpansion: { status: "CONTEXT_REQUIRED", source: normalized, reason: error.message } };
-    }
+  const numeric = expandLaoNumericTokens(normalized);
+  const numericStatus = numeric.tokens.length
+    ? (numeric.tokens.some((item) => item.status !== "EXPANDED") ? "PARTIAL" : "EXPANDED")
+    : null;
+  if (numeric.text !== normalized) {
+    const expanded = analyze(numeric.text, { ipaProfile });
+    return { ...expanded, input, normalized, numericExpansion: {
+      status: numericStatus, source: normalized, expandedText: numeric.text,
+      tokens: numeric.tokens, ruleset: "CLDR-RBNF-lo",
+      cldrRevision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94"
+    }, warnings: ["NUMERIC-SPELLOUT:CLDR-RBNF-lo", ...(numericStatus === "PARTIAL" ? ["NUMERIC-CONTEXT-REQUIRED"] : []), ...(expanded.warnings || [])] };
   }
   const inputWarnings = validateInput(normalized);
   const hasUnsafeControls = [...normalized].some((ch) => {
@@ -894,5 +891,12 @@ export function analyze(text, options = {}) {
   if (words.length > 1) warnings.push("Пробіли збережено як межі введених фрагментів; у лаоському письмі пробіли не позначають кожну межу слова.");
   const complete = inputWarnings.length === 0 && syllables.every((s) => s.passthrough || (s.ukrainian && s.status === "ESTABLISHED"));
   const output = analyzedWords.map((word) => word.map((s) => s.ukrainian || ("⟦" + s.surface + "⟧")).join("")).join(" ");
-  return { input, normalized, status: complete ? "OK" : "PARTIAL", output, syllables, warnings: [...new Set(warnings)] };
+  return {
+    input, normalized, status: numericStatus ? "PARTIAL" : complete ? "OK" : "PARTIAL",
+    output, syllables, warnings: [...new Set([...warnings, ...(numericStatus === "PARTIAL" ? ["NUMERIC-CONTEXT-REQUIRED"] : [])])],
+    ...(numericStatus ? { numericExpansion: {
+      status: numericStatus, source: normalized, tokens: numeric.tokens,
+      ruleset: "CLDR-RBNF-lo", cldrRevision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94"
+    } } : {})
+  };
 }
