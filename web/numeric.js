@@ -12,7 +12,7 @@ function cardinal(value) {
   if (value === 20n) return "ຊາວ";
   if (value < 20n) return "ສິບ" + ZWSP + (value - 10n === 1n ? "ເອັດ" : cardinal(value - 10n));
   if (value < 30n) return "ຊາວ" + ZWSP + (value - 20n === 1n ? "ເອັດ" : cardinal(value - 20n));
-  if (value < 100n) return cardinal(value / 10n) + "ສິບ" + (value % 10n ? ZWSP + (value % 10n === 1n ? "ເອັດ" : cardinal(value % 10n)) : "");
+  if (value < 100n) return cardinal(value / 10n) + ZWSP + "ສິບ" + (value % 10n ? ZWSP + (value % 10n === 1n ? "ເອັດ" : cardinal(value % 10n)) : "");
   for (const [scale, word] of SCALES) {
     if (value >= scale) {
       const quotient = value / scale, remainder = value % scale;
