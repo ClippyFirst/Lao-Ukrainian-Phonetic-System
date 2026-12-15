@@ -38,7 +38,7 @@ def _cardinal(value: int) -> str:
     if value < 30:
         return "ຊາວ" + ZWSP + _alt_one(value - 20)
     if value < 100:
-        return _cardinal(value // 10) + "ສິບ" + (
+        return _cardinal(value // 10) + ZWSP + "ສິບ" + (
             ZWSP + _alt_one(value % 10) if value % 10 else ""
         )
     for scale, word in SCALES:
