@@ -847,3 +847,20 @@ test("browser engine preserves Lao native digits as non-IPA passthrough", () => 
   assert.ok(digits.every((item) => item.passthrough && item.ipa === "" && item.ukrainian === item.surface));
   assert.equal(result.syllables[0].ipa, "kʰaː");
 });
+
+
+test("browser numeric spellout sends Lao digits through the same IPA-first engine", () => {
+  const native = analyzeDefault("໑໑");
+  const ascii = analyzeDefault("11");
+  assert.equal(native.numericExpansion.spokenForm, "ສິບ\u200bເອັດ");
+  assert.equal(ascii.numericExpansion.spokenForm, native.numericExpansion.spokenForm);
+  assert.equal(native.input, "໑໑");
+  assert.notEqual(native.output, "໑໑");
+});
+
+test("browser numeric spellout withholds date-like tokens instead of guessing", () => {
+  const result = analyzeDefault("2026-12-15");
+  assert.equal(result.numericExpansion.status, "CONTEXT_REQUIRED");
+  assert.equal(result.status, "PARTIAL");
+  assert.equal(result.output, "???");
+});
