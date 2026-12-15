@@ -93,3 +93,9 @@ if __name__ == "__main__":
         self.assertEqual(expanded, source)
         self.assertEqual(records[0]["status"], "CONTEXT_REQUIRED")
         self.assertEqual(records[0]["reason"], "hyphenated_identifier")
+
+    def test_spaced_date_and_range_are_not_spelled_as_separate_cardinals(self):
+        source = "date 12 / 15 / 2026 and range 3 - 4"
+        expanded, records = expand_numeric_tokens(source)
+        self.assertEqual(expanded, source)
+        self.assertEqual([item["status"] for item in records], ["CONTEXT_REQUIRED", "CONTEXT_REQUIRED"])
