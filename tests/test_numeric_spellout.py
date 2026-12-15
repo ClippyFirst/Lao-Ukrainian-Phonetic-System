@@ -98,6 +98,12 @@ class TestNumericSpelloutBoundaries(unittest.TestCase):
         self.assertEqual(expanded, source)
         self.assertEqual([item["status"] for item in records], ["CONTEXT_REQUIRED", "CONTEXT_REQUIRED"])
 
+    def test_repeated_or_mixed_signs_require_context(self):
+        for token in ("--1", "---1", "-+1", "+-1", "−1"):
+            with self.subTest(token=token):
+                with self.assertRaises(NumericContextRequired):
+                    spellout_cardinal(token)
+
     def test_cldr_place_value_boundaries(self):
         cases = {
             "10": "ສິບ",
