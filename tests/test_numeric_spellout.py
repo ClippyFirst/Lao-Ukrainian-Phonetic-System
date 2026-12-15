@@ -19,6 +19,9 @@ class TestNumericSpellout(unittest.TestCase):
     def test_native_and_ascii_digits_share_cardinal_rules(self):
         self.assertEqual(spellout_cardinal("໑໑"), "ສິບ\u200bເອັດ")
         self.assertEqual(spellout_cardinal("11"), "ສິບ\u200bເອັດ")
+        self.assertEqual(spellout_cardinal("21"), "ຊາວ\u200bເອັດ")
+        self.assertEqual(spellout_cardinal("31"), "ສາມ\u200bສິບ\u200bເອັດ")
+        self.assertEqual(spellout_cardinal("99"), "ເກົ້າ\u200bສິບ\u200bເກົ້າ")
 
     def test_place_value_composition(self):
         self.assertEqual(spellout_cardinal("໑໒໓"), "ໜຶ່ງ\u200bຮ້ອຍ\u200bຊາວ\u200bສາມ")
