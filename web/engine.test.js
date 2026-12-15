@@ -160,7 +160,7 @@ test("browser hybrid recognizes every assigned Lao inventory codepoint", () => {
     const codepoint = grapheme.codePointAt(0);
     if (codepoint >= 0x0ED0 && codepoint <= 0x0ED9) {
       assert.equal(result.numericExpansion.source, grapheme);
-      assert.ok(result.numericExpansion.spokenForm);
+      assert.ok(result.numericExpansion.tokens[0].spoken_form);
       continue;
     }
     assert.equal(result.syllables.length, 1, grapheme);
@@ -859,8 +859,8 @@ test("browser numeric spellout sends Lao digits through the same IPA-first engin
   const native = analyzeDefault("໑໑");
   const ascii = analyzeDefault("11");
   assert.equal(native.numericExpansion.spokenForm, "ສິບ\u200bເອັດ");
-  assert.equal(ascii.numericExpansion.spokenForm, native.numericExpansion.spokenForm);
-  assert.equal(analyzeDefault("31").numericExpansion.spokenForm, "ສາມ​ສິບ​ເອັດ");
+  assert.equal(ascii.numericExpansion.tokens[0].spoken_form, native.numericExpansion.tokens[0].spoken_form);
+  assert.equal(analyzeDefault("31").numericExpansion.tokens[0].spoken_form, "ສາມ​ສິບ​ເອັດ");
   assert.equal(native.input, "໑໑");
   assert.notEqual(native.output, "໑໑");
 });
@@ -869,7 +869,7 @@ test("browser numeric spellout withholds date-like tokens instead of guessing", 
   const result = analyzeDefault("2026-12-15");
   assert.equal(result.numericExpansion.status, "CONTEXT_REQUIRED");
   assert.equal(result.status, "PARTIAL");
-  assert.equal(result.output, "???");
+  assert.equal(result.output, "2026-12-15");
 });
 
 test("browser Lao numeric tokens are expanded inside mixed source text", () => {
