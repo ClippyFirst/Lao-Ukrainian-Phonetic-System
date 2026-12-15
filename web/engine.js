@@ -1,4 +1,5 @@
 import { CONSONANTS, ONSET_CLUSTERS, VOWELS, CODAS, CORRESPONDENCES, TONE_MARKS, TONE_RULES, SPECIAL_TONE_RULES, GRAPHEME_INVENTORY } from "./data.js";
+import { spelloutLaoCardinal, NumericContextRequired } from "./numeric.js";
 
 const TONE_MARK_SET = new Set(Object.keys(TONE_MARKS));
 const POTENTIAL_MINOR_TONE_RULE = SPECIAL_TONE_RULES.find(
@@ -796,6 +797,21 @@ export function analyze(text, options = {}) {
   }
   const normalized = input.normalize("NFC").replace(/^\uFEFF/, "").trim();
   if (!normalized) return { input, normalized, status: "EMPTY", output: "", syllables: [], warnings: [] };
+  if (/^[0-9\u0ED0-\u0ED9.,-]+$/u.test(normalized) && [...normalized].some((ch) => /[0-9\u0ED0-\u0ED9]/u.test(ch))) {
+    try {
+      const spokenForm = spelloutLaoCardinal(normalized);
+      const expanded = analyze(spokenForm, { ipaProfile });
+      return { ...expanded, input, normalized, numericExpansion: {
+        status: "EXPANDED", source: normalized, spokenForm,
+        ruleset: "CLDR-RBNF-lo", cldrRevision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94"
+      }, warnings: ["NUMERIC-SPELLOUT:CLDR-RBNF-lo", ...(expanded.warnings || [])] };
+    } catch (error) {
+      if (!(error instanceof NumericContextRequired)) throw error;
+      return { input, normalized, status: "PARTIAL", output: "???", syllables: [],
+        warnings: ["NUMERIC-CONTEXT-REQUIRED:" + error.message],
+        numericExpansion: { status: "CONTEXT_REQUIRED", source: normalized, reason: error.message } };
+    }
+  }
   const inputWarnings = validateInput(normalized);
   const hasUnsafeControls = [...normalized].some((ch) => {
     const cp = ch.codePointAt(0);
