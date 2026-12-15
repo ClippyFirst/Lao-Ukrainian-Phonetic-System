@@ -798,9 +798,10 @@ export function analyze(text, options = {}) {
   const normalized = input.normalize("NFC").replace(/^\uFEFF/, "").trim();
   if (!normalized) return { input, normalized, status: "EMPTY", output: "", syllables: [], warnings: [] };
   const numeric = expandLaoNumericTokens(normalized);
-  const numericStatus = numeric.tokens.length
-    ? (numeric.tokens.some((item) => item.status !== "EXPANDED") ? "PARTIAL" : "EXPANDED")
-    : null;
+  const numericStatus = !numeric.tokens.length ? null
+    : numeric.tokens.every((item) => item.status === "CONTEXT_REQUIRED") ? "CONTEXT_REQUIRED"
+    : numeric.tokens.every((item) => item.status === "INVALID") ? "INVALID"
+    : numeric.tokens.some((item) => item.status !== "EXPANDED") ? "PARTIAL" : "EXPANDED";
   if (numeric.text !== normalized) {
     const expanded = analyze(numeric.text, { ipaProfile });
     return { ...expanded, input, normalized, numericExpansion: {
