@@ -1,4 +1,5 @@
 import { CONSONANTS, ONSET_CLUSTERS, VOWELS, CODAS, CORRESPONDENCES, TONE_MARKS, TONE_RULES, SPECIAL_TONE_RULES, GRAPHEME_INVENTORY } from "./data.js";
+import { expandLaoNumericTokens } from "./numeric.js";
 
 const TONE_MARK_SET = new Set(Object.keys(TONE_MARKS));
 const POTENTIAL_MINOR_TONE_RULE = SPECIAL_TONE_RULES.find(
@@ -796,6 +797,19 @@ export function analyze(text, options = {}) {
   }
   const normalized = input.normalize("NFC").replace(/^\uFEFF/, "").trim();
   if (!normalized) return { input, normalized, status: "EMPTY", output: "", syllables: [], warnings: [] };
+  const numeric = expandLaoNumericTokens(normalized);
+  const numericStatus = !numeric.tokens.length ? null
+    : numeric.tokens.every((item) => item.status === "CONTEXT_REQUIRED") ? "CONTEXT_REQUIRED"
+    : numeric.tokens.every((item) => item.status === "INVALID") ? "INVALID"
+    : numeric.tokens.some((item) => item.status !== "EXPANDED") ? "PARTIAL" : "EXPANDED";
+  if (numeric.text !== normalized) {
+    const expanded = analyze(numeric.text, { ipaProfile });
+    return { ...expanded, input, normalized, status: numericStatus === "PARTIAL" ? "PARTIAL" : expanded.status, numericExpansion: {
+      status: numericStatus, source: normalized, expandedText: numeric.text,
+      tokens: numeric.tokens, ruleset: "CLDR-RBNF-lo",
+      cldrRevision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94"
+    }, warnings: ["NUMERIC-SPELLOUT:CLDR-RBNF-lo", ...(numericStatus === "PARTIAL" ? ["NUMERIC-CONTEXT-REQUIRED"] : []), ...(expanded.warnings || [])] };
+  }
   const inputWarnings = validateInput(normalized);
   const hasUnsafeControls = [...normalized].some((ch) => {
     const cp = ch.codePointAt(0);
@@ -878,5 +892,12 @@ export function analyze(text, options = {}) {
   if (words.length > 1) warnings.push("Пробіли збережено як межі введених фрагментів; у лаоському письмі пробіли не позначають кожну межу слова.");
   const complete = inputWarnings.length === 0 && syllables.every((s) => s.passthrough || (s.ukrainian && s.status === "ESTABLISHED"));
   const output = analyzedWords.map((word) => word.map((s) => s.ukrainian || ("⟦" + s.surface + "⟧")).join("")).join(" ");
-  return { input, normalized, status: complete ? "OK" : "PARTIAL", output, syllables, warnings: [...new Set(warnings)] };
+  return {
+    input, normalized, status: numericStatus ? "PARTIAL" : complete ? "OK" : "PARTIAL",
+    output, syllables, warnings: [...new Set([...warnings, ...(numericStatus === "PARTIAL" ? ["NUMERIC-CONTEXT-REQUIRED"] : [])])],
+    ...(numericStatus ? { numericExpansion: {
+      status: numericStatus, source: normalized, tokens: numeric.tokens,
+      ruleset: "CLDR-RBNF-lo", cldrRevision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94"
+    } } : {})
+  };
 }

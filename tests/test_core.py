@@ -304,6 +304,10 @@ class TestCore(unittest.TestCase):
             with self.subTest(codepoint=row["codepoint"], grapheme=character):
                 result = core_module.analyze(character)
                 self.assertNotEqual(result.status, "INVALID")
+                if character in core_module.LAO_NATIVE_DIGITS:
+                    self.assertEqual(result.numeric_expansion["source"], character)
+                    self.assertTrue(result.numeric_expansion["spoken_form"])
+                    continue
                 self.assertEqual(len(result.syllables), 1)
                 unit = result.syllables[0]
                 if unit.status == "PASSTHROUGH":
@@ -356,12 +360,14 @@ class TestMinorSyllableSelectorEvidence(unittest.TestCase):
     def test_ascii_and_common_punctuation_are_explicit_passthrough_not_ipa(self):
         result = analyze("ຂາ, 2026! abc.&%–…#/`+•")
         passthrough = [item for item in result.syllables if item.status == "PASSTHROUGH"]
-        self.assertEqual("".join(item.surface for item in passthrough), ",2026!abc.&%–…#/`+•")
+        self.assertEqual("".join(item.surface for item in passthrough), ",!abc.&%–…#/`+•")
         self.assertTrue(all(item.phonemic_ipa is None for item in passthrough))
         self.assertTrue(all(item.practical_ukrainian == item.surface for item in passthrough))
         self.assertTrue(all("PASSTHROUGH:NON_LAO_ORTHOGRAPHIC_CHARACTER" in item.rules for item in passthrough))
         self.assertEqual(result.syllables[0].phonemic_ipa, "kʰaː")
-        self.assertEqual(result.status, "OK")
+        self.assertEqual(result.numeric_expansion["tokens"][0]["source"], "2026")
+        self.assertEqual(result.numeric_expansion["tokens"][0]["status"], "EXPANDED")
+        self.assertNotEqual(result.status, "INVALID")
 
     def test_passthrough_only_input_is_preserved_without_fabricated_ipa(self):
         result = analyze("ABC-123!?")
