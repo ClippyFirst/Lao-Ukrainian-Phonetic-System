@@ -871,3 +871,11 @@ test("browser numeric spellout withholds date-like tokens instead of guessing", 
   assert.equal(result.status, "PARTIAL");
   assert.equal(result.output, "???");
 });
+
+test("browser Lao numeric tokens are expanded inside mixed source text", () => {
+  const result = analyzeDefault("ຂາ 31 ປີ");
+  assert.equal(result.numericExpansion.status, "EXPANDED");
+  assert.equal(result.numericExpansion.tokens[0].source, "31");
+  assert.equal(result.numericExpansion.tokens[0].spoken_form, "ສາມ​ສິບ​ເອັດ");
+  assert.equal(result.input, "ຂາ 31 ປີ");
+});
