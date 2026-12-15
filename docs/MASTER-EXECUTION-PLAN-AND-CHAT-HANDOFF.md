@@ -5567,3 +5567,12 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - MekongPhon three-engine benchmark [49593248146 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248146), artifact [16906665081](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248146/artifacts/16906665081).
 
 **DONE_VERIFIED:** PR #299's CLI stage separation passes exact PR-head and post-merge Verify, and all configured post-merge deterministic/neural benchmark workflows pass. These engineering and cross-engine comparison runs do not create independent IPA gold or empirical accuracy claims.
+
+
+## Current owner-scope and PR #145 reconciliation — 2026-12-15
+
+- Current main before this handoff update: `14cb307cfed48eeff3cd4a5bcff8fe2a08b989a0`. Exact-main Verify [49596005789 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49596005789).
+- Fresh compare: PR [#145](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/145), branch `feat/mekongphon-first-stage`, head `a70769d7005e40e15b68a3df181cadbfa4cce51f`, is 24 commits ahead / 439 behind current main; merge base `c0d7218da907dbe0bae6cadb42824ca0cd09b83a`. The typed IPA stage-1 API and explicit CLI stage separation have since been selectively integrated through PR #299; current CLI keeps deterministic rules as default. PR #145's remaining material delta is neural-first CLI default. Keep it open and do not merge/rebase wholesale pending an explicit architecture decision.
+- **Owner scope for this execution:** independent IPA-gold acquisition, external annotator/adjudicator recruitment, and audio-based accuracy adjudication are **DEFERRED / OUT OF SCOPE**, not blockers to the current engineering work. Existing issues #9 and #99 remain preserved as research backlog; they are not acceptance gates for this pass. No gold corpus or empirical accuracy is claimed.
+- Current engineering ledger: DONE_VERIFIED — typed IPA boundary, deterministic/explicit neural stage separation, Unicode/orthographic parsing gates, and configured exact-main Verify; PARTIAL — modern Lao orthographic grammar, lexical/rime conditioning, contextual tone-pair realization and connected-speech rules; DEFERRED — independent IPA gold/audio adjudication and neural-first CLI default decision.
+- Readiness remains an engineering-verified research prototype, not linguistically release-ready. Tone/contextual realization is not fabricated where the current source registry does not support a deterministic mapping.
