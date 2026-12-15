@@ -5554,3 +5554,16 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - **DONE_VERIFIED:** deterministic rules remain default; explicitly selected MekongPhon engines return stage-1 typed IPA only unless `--to-ukrainian` is supplied. The flag is rejected for unrelated engines. Missing optional neural dependencies do not fall back to rules.
 - Mainline HVULao 1k, Hybrid v2 HVULao 1k and three-engine benchmarks on merge commit `a687a9c` were still running when this note was written. Prior exact-main runs on `cefcfc2` passed, but the new post-merge benchmark executions are not yet claimed as passed.
 - Static Pages remains a deterministic browser engine; this CLI change does not add a deployed neural inference backend or alter web runtime.
+
+
+## PR #299 post-merge benchmark closeout — 2026-12-15
+
+The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7fe9b5503dc2ebb402b` have now completed successfully:
+
+- Main Verify [49593248244 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248244).
+- MekongPhon deterministic rule-profile benchmark [49593247960 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593247960).
+- HVULao 1k three-engine stress benchmark [49593248197 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248197), artifact [16906565720](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248197/artifacts/16906565720).
+- Hybrid v2 HVULao 1k benchmark [49593248152 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248152), artifact [16905484688](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248152/artifacts/16905484688).
+- MekongPhon three-engine benchmark [49593248146 SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248146), artifact [16906665081](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49593248146/artifacts/16906665081).
+
+**DONE_VERIFIED:** PR #299's CLI stage separation passes exact PR-head and post-merge Verify, and all configured post-merge deterministic/neural benchmark workflows pass. These engineering and cross-engine comparison runs do not create independent IPA gold or empirical accuracy claims.
