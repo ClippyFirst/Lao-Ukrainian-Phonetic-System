@@ -27,6 +27,13 @@ class TestNumericSpellout(unittest.TestCase):
         self.assertIn("ພັນ", expanded)
         self.assertEqual(records[0]["source"], "1,234.56")
 
+    def test_urls_identifiers_ordinals_units_and_math_require_context(self):
+        source = "price $12 and 20% and 12,34 #7 1st 5kg 3+4 USD 10 https://x.test/9 user123@example.com @user123"
+        expanded, records = expand_numeric_tokens(source)
+        self.assertEqual(expanded, source)
+        self.assertEqual(len(records), 11)
+        self.assertTrue(all(item["status"] in {"CONTEXT_REQUIRED", "INVALID"} for item in records))
+
     def test_all_ten_lao_digit_graphemes_have_spellout_forms(self):
         expected = ["ສູນ", "ໜຶ່ງ", "ສອງ", "ສາມ", "ສີ່", "ຫ້າ", "ຫົກ", "ເຈັດ", "ແປດ", "ເກົ້າ"]
         self.assertEqual([spellout_cardinal(str(i)) for i in range(10)], expected)
