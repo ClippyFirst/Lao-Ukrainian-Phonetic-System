@@ -5587,3 +5587,11 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - **PARTIAL:** source-supported five-tone category/rhyme resolver exists; lexical coverage, connected-speech surface variation, multi-syllable prosody, some coda/onset analyses and Ukrainian labialization policy remain incomplete or evidence-limited.
 - **DEFERRED / OUT OF SCOPE:** independent IPA gold/audio adjudication and neural-first CLI default architecture decision. These are not gates for the current engineering pass.
 - Readiness: engineering-verified partial research prototype; not linguistically release-ready. No empirical accuracy claim.
+
+
+## PR #145 divergence refresh — 2026-12-15
+
+- Current main at refresh: `84d607f1d6d9453eb26c671233759ca5140ca985` (after PR #304 completion-register reconciliation).
+- Fresh compare of `feat/mekongphon-first-stage` against current `main`: 24 commits ahead / 442 behind; diverged from merge base `c0d7218da907dbe0bae6cadb42824ca0cd09b83a`.
+- Keep PR #145 open and untouched. Its neural-first CLI default remains inconsistent with the adopted deterministic-default contract; the required explicit stage separation has already been ported via PR #299. No need to merge the stale branch wholesale.
+- Owner scope unchanged: independent IPA-gold/audio adjudication is DEFERRED / OUT OF SCOPE, not an engineering blocker. Lao tone/rhyme coverage is source-backed at the Vientiane inventory/rule level but full lexical/contextual phonology remains PARTIAL.
