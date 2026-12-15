@@ -155,9 +155,14 @@ test("browser hybrid recognizes every assigned Lao inventory codepoint", () => {
   for (const grapheme of Object.keys(GRAPHEME_INVENTORY)) {
     const result = analyzeDefault(grapheme);
     assert.notEqual(result.status, "INVALID", grapheme);
-    assert.equal(result.syllables.length, 1, grapheme);
     assert.equal(typeof result.output, "string", grapheme);
     assert.ok(result.output.length > 0, grapheme);
+    if (/[\\u0ED0-\\u0ED9]/u.test(grapheme)) {
+      assert.equal(result.numericExpansion.source, grapheme);
+      assert.ok(result.numericExpansion.spokenForm);
+      continue;
+    }
+    assert.equal(result.syllables.length, 1, grapheme);
     const unit = result.syllables[0];
     if (unit.status !== "PASSTHROUGH") {
       assert.ok(unit.graphemePreview, grapheme);
