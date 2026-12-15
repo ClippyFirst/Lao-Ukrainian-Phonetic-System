@@ -1,5 +1,5 @@
 from .normalize import normalize_lao, validate_unicode, PASSTHROUGH_CHARACTERS, LAO_NATIVE_DIGITS
-from .numeric import NumericContextRequired, spellout_cardinal
+from .numeric import NumericContextRequired, spellout_cardinal, expand_numeric_tokens
 from .parser import segment_syllables, parse_syllable
 from .phonology import phonologize, classify_syllable_type
 from .target import rank_ukrainian_candidates, practical_from_ipa
@@ -48,6 +48,26 @@ def analyze(text: str, *, ipa_profile: str = DEFAULT_ENGINE_PROFILE) -> Analysis
             "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
         }
         expanded.warnings.insert(0, "NUMERIC_SPELLOUT:CLDR-RBNF-lo")
+        for item in expanded.syllables:
+            item.rules.insert(0, "NUMERIC_SPELLOUT:CLDR-RBNF-lo")
+        return expanded
+
+    expanded_text, numeric_tokens = expand_numeric_tokens(normalized)
+    if expanded_text != normalized:
+        expanded = analyze(expanded_text, ipa_profile=ipa_profile)
+        expanded.input = text
+        expanded.normalized = normalized
+        context_required = any(item["status"] != "EXPANDED" for item in numeric_tokens)
+        expanded.numeric_expansion = {
+            "status": "PARTIAL" if context_required else "EXPANDED",
+            "source": normalized, "expanded_text": expanded_text,
+            "tokens": numeric_tokens, "ruleset": "CLDR-RBNF-lo",
+            "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+        }
+        expanded.warnings.insert(0, "NUMERIC_SPELLOUT:CLDR-RBNF-lo")
+        if context_required:
+            expanded.status = "PARTIAL"
+            expanded.warnings.append("NUMERIC_CONTEXT_REQUIRED")
         for item in expanded.syllables:
             item.rules.insert(0, "NUMERIC_SPELLOUT:CLDR-RBNF-lo")
         return expanded
@@ -319,4 +339,14 @@ def analyze(text: str, *, ipa_profile: str = DEFAULT_ENGINE_PROFILE) -> Analysis
         if syllables and all(s.status in {"ESTABLISHED", "PASSTHROUGH"} for s in syllables)
         else "PARTIAL"
     )
-    return Analysis(text, normalized, syllables, overall, warnings + analysis_warnings)
+    result = Analysis(text, normalized, syllables, overall, warnings + analysis_warnings)
+    if numeric_tokens:
+        result.numeric_expansion = {
+            "status": "CONTEXT_REQUIRED",
+            "source": normalized, "tokens": numeric_tokens,
+            "ruleset": "CLDR-RBNF-lo",
+            "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+        }
+        result.status = "PARTIAL"
+        result.warnings.append("NUMERIC_CONTEXT_REQUIRED")
+    return result
