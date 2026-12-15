@@ -804,7 +804,7 @@ export function analyze(text, options = {}) {
     : numeric.tokens.some((item) => item.status !== "EXPANDED") ? "PARTIAL" : "EXPANDED";
   if (numeric.text !== normalized) {
     const expanded = analyze(numeric.text, { ipaProfile });
-    return { ...expanded, input, normalized, numericExpansion: {
+    return { ...expanded, input, normalized, status: numericStatus === "PARTIAL" ? "PARTIAL" : expanded.status, numericExpansion: {
       status: numericStatus, source: normalized, expandedText: numeric.text,
       tokens: numeric.tokens, ruleset: "CLDR-RBNF-lo",
       cldrRevision: "dcd3a6bf709b98824148aac44e2417e3fc12ce94"
