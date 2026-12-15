@@ -858,7 +858,7 @@ test("browser engine preserves Lao native digits as non-IPA passthrough", () => 
 test("browser numeric spellout sends Lao digits through the same IPA-first engine", () => {
   const native = analyzeDefault("໑໑");
   const ascii = analyzeDefault("11");
-  assert.equal(native.numericExpansion.spokenForm, "ສິບ\u200bເອັດ");
+  assert.equal(native.numericExpansion.tokens[0].spoken_form, "ສິບ\u200bເອັດ");
   assert.equal(ascii.numericExpansion.tokens[0].spoken_form, native.numericExpansion.tokens[0].spoken_form);
   assert.equal(analyzeDefault("31").numericExpansion.tokens[0].spoken_form, "ສາມ​ສິບ​ເອັດ");
   assert.equal(native.input, "໑໑");
