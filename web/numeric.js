@@ -1,21 +1,21 @@
 const ZWSP = "\u200b";
 const ONES = ["ສູນ", "ໜຶ່ງ", "ສອງ", "ສາມ", "ສີ່", "ຫ້າ", "ຫົກ", "ເຈັດ", "ແປດ", "ເກົ້າ"];
-const SCALES = [[1000000,"ລ້ານ"],[100000,"ແສນ"],[10000,"ໝື່ນ"],[1000,"ພັນ"],[100,"ຮ້ອຍ"]];
+const SCALES = [[1000000n,"ລ້ານ"],[100000n,"ແສນ"],[10000n,"ໝື່ນ"],[1000n,"ພັນ"],[100n,"ຮ້ອຍ"]];
 
 export class NumericContextRequired extends Error {
   constructor(message) { super(message); this.name = "NumericContextRequired"; this.code = "NUMERIC_CONTEXT_REQUIRED"; }
 }
 
 function cardinal(value) {
-  if (value < 10) return ONES[value];
-  if (value === 10) return "ສິບ";
-  if (value === 20) return "ຊາວ";
-  if (value < 20) return "ສິບ" + ZWSP + (value - 10 === 1 ? "ເອັດ" : cardinal(value - 10));
-  if (value < 30) return "ຊາວ" + ZWSP + (value - 20 === 1 ? "ເອັດ" : cardinal(value - 20));
-  if (value < 100) return cardinal(Math.floor(value / 10)) + "ສິບ" + (value % 10 ? ZWSP + (value % 10 === 1 ? "ເອັດ" : cardinal(value % 10)) : "");
+  if (value < 10n) return ONES[Number(value)];
+  if (value === 10n) return "ສິບ";
+  if (value === 20n) return "ຊາວ";
+  if (value < 20n) return "ສິບ" + ZWSP + (value - 10n === 1n ? "ເອັດ" : cardinal(value - 10n));
+  if (value < 30n) return "ຊາວ" + ZWSP + (value - 20n === 1n ? "ເອັດ" : cardinal(value - 20n));
+  if (value < 100n) return cardinal(value / 10n) + "ສິບ" + (value % 10n ? ZWSP + (value % 10n === 1n ? "ເອັດ" : cardinal(value % 10n)) : "");
   for (const [scale, word] of SCALES) {
     if (value >= scale) {
-      const quotient = Math.floor(value / scale), remainder = value % scale;
+      const quotient = value / scale, remainder = value % scale;
       return cardinal(quotient) + ZWSP + word + (remainder ? ZWSP + cardinal(remainder) : "");
     }
   }
@@ -47,8 +47,9 @@ export function spelloutLaoCardinal(token) {
   }
   const [integerPart, fraction] = value.split(".");
   const integer = integerPart.replace(/,/gu, "");
-  const number = Number(integer);
-  if (!Number.isSafeInteger(number) || number >= 1e18) throw new NumericContextRequired("number exceeds safe exact-integer range");
+  let number;
+  try { number = BigInt(integer); } catch { throw new NumericContextRequired("invalid cardinal integer"); }
+  if (number >= 1000000000000000000n) throw new NumericContextRequired("number exceeds the pinned Lao CLDR spellout range");
   let result = cardinal(number);
   if (fraction !== undefined) result += ZWSP + "ຈຸດ" + ZWSP + [...fraction].map((digit) => ONES[Number(digit)]).join(ZWSP);
   return (negative ? "ລົບ" + ZWSP : "") + result;
