@@ -4,7 +4,7 @@
 
 ## Supported behavior
 
-`lao_ukrainian.spellout_cardinal()` expands a single unambiguous cardinal token written with Lao digits U+0ED0–U+0ED9 or ASCII digits. It supports integers, decimal fractions (fractional digits read individually), negative values, and correctly grouped thousands. `lao_ukrainian.analyze()` routes a numeric-only input through this expansion and then through the ordinary Lao structural analysis → phonology → typed IPA → Ukrainian adapter. The returned `Analysis.numeric_expansion` preserves the original token, spoken Lao form, ruleset and pinned source revision.
+`lao_ukrainian.spellout_cardinal()` expands unambiguous standalone cardinal tokens, including tokens embedded in mixed text when separated from letters by punctuation or whitespace written with Lao digits U+0ED0–U+0ED9 or ASCII digits. It supports integers, decimal fractions (fractional digits read individually), negative values, and correctly grouped thousands. `lao_ukrainian.analyze()` routes numeric-only and mixed-text numeric tokens through this expansion and then through the ordinary Lao structural analysis → phonology → typed IPA → Ukrainian adapter. The returned `Analysis.numeric_expansion` preserves original tokens, source spans, spoken Lao forms, ruleset and pinned source revision. The browser runtime uses the same rules; its source offsets are marked as UTF-16 code units.
 
 ## Evidence and data provenance
 
@@ -12,7 +12,7 @@ The number-spelling rules are taken from Unicode CLDR Rule-Based Number Formatti
 
 ## Deliberate non-guesses
 
-Date/time/range/identifier-like forms (for example `2026-12-15`) are marked `CONTEXT_REQUIRED` rather than read as a cardinal. Currency, percentages, ordinals, telephone numbers, years in special reading contexts, and mixed text containing numbers are not yet normalized automatically. Punctuation is structural input, not a segment to invent an IPA value for.
+Date/time/range/identifier-like forms (for example `2026-12-15`) are marked `CONTEXT_REQUIRED` rather than read as a cardinal. Currency, percentages, ordinals, telephone numbers, years in special reading contexts, and alphanumeric identifiers or numbers attached to words (for example `ABC-123` or `word123`) are not expanded automatically. Punctuation is structural input, not a segment to invent an IPA value for.
 
 ## IPA limitations
 
@@ -20,7 +20,7 @@ Spellout produces Lao orthography, not IPA. The spoken form then enters the exis
 
 ## Next acceptance work
 
-- Expand numeric tokens embedded in ordinary Lao phrases without changing the original source offsets.
+- Add explicit modes for dates, times, currency, percentages, ordinals, and digit-by-digit identifiers; align Python code-point offsets with browser UTF-16 offsets.
 - Add explicit date, time, currency, percentage, ordinal and digit-by-digit identifier modes.
 - Exhaustively test all 10 digit graphemes, all supported digit-string lengths, decimal/grouping/sign boundaries and malformed forms.
 - Keep grapheme/orthographic-combination coverage separate from the number-spellout layer.
