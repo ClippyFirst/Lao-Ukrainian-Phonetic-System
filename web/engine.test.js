@@ -860,6 +860,7 @@ test("browser numeric spellout sends Lao digits through the same IPA-first engin
   const ascii = analyzeDefault("11");
   assert.equal(native.numericExpansion.spokenForm, "ສິບ\u200bເອັດ");
   assert.equal(ascii.numericExpansion.spokenForm, native.numericExpansion.spokenForm);
+  assert.equal(analyzeDefault("31").numericExpansion.spokenForm, "ສາມ\\u200bສິບ\\u200bເອັດ");
   assert.equal(native.input, "໑໑");
   assert.notEqual(native.output, "໑໑");
 });
