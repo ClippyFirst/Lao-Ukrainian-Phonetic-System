@@ -193,3 +193,19 @@ The full-text extraction was checked against exact printed/PDF page locators. It
 - **Numeric acceptance status:** cardinal spellout and the tested protected contexts are implemented; explicit date/time/year/currency/percentage/ordinal/phone reading modes remain TODO rather than being guessed. Python source spans are Unicode code-point offsets; browser source spans are UTF-16 code-unit offsets and carry an explicit unit label. This runtime-specific contract remains documented; no false parity claim is made.
 - **Remaining phonological work:** existing profile-specific structural/context matrices remain PARTIAL/TODO and should be advanced from already available source-located evidence. Do not promote dictionary/model agreement, CLDR spellout, or parser coverage into pronunciation evidence. Preserve unresolved/provisional statuses and source provenance.
 - **Local verification:** not run in this connector-only environment (the prior local clone attempt failed because github.com DNS was unavailable). Hosted exact-head CI above is the verification evidence; it does not replace unrun local commands or establish linguistic accuracy.
+
+
+## Owner-directed scope correction — 2026-12-15
+
+This section supersedes the earlier gold-corpus status and any next-step wording that treated independent audio adjudication as a current prerequisite.
+
+| Work item | Current status | In-scope acceptance |
+|---|---|---|
+| Independent Vientiane broad/narrow IPA gold | **DEFERRED / OUT OF SCOPE** | No audio collection, annotator recruitment or independent adjudication in this continuation. Do not report its absence as a blocker. |
+| Lexical inventory and live/checked tone conditioning | PARTIAL | Extend only from already registered, rights-checked source claims and existing deterministic tests; preserve dialect/profile scope. |
+| 25 ordered adjacent-tone contexts | TODO / evidence-limited | Keep the lexical five-tone inventory distinct from surface F0. Add a contextual schema or deterministic behavior only where the cited source supplies exact, applicable values; do not fabricate trajectories. |
+| Stress, foot, clitic and minor-syllable handling | PARTIAL | Continue orthographic/structural parsing and regression coverage supported by existing sources; unsupported prosodic realization remains typed unresolved. |
+| Reported onset/coda allophones | TODO / evidence-limited | Implement only exact, source-located environments already established in the cited literature. Do not generalize single-speaker observations or invent narrow variants. |
+| PR #145 neural-first integration | BLOCKED / separate architecture task | Keep its existing integration and Pages constraints separate from phonological coverage; no wholesale merge. |
+
+**Current execution focus:** complete deterministic structural and lexical-rule tests using the existing Vientiane profile and registered sources; preserve phonemic tone labels separately from contextual F0 and narrow phonetics. No audio acquisition or independent IPA gold is part of the acceptance gate.
