@@ -5703,3 +5703,10 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Inspected the J-STAGE PDF page images for printed pp.107–108 and extracted nine lexical examples: five plain-rhyme examples instantiate all five basic tone labels; two long-checked examples instantiate falling tones; two short-checked examples instantiate high-rising and high-mid.
 - Added `data/lao/ueda-1994-lexical-tone-rhyme-probes.json`, strict JSON Schema and tests. The register preserves source romanization, tone labels, rhyme shape, quantity, coda, numeric contour and exact page locator. Project IPA and Ukrainian adaptation remain null.
 - This is a bounded lexical evidence addition, not a complete tone × vowel × length × coda matrix or a surface-contour model. No runtime rule changed. Exact-head Verify is required before merge; local tests are unavailable in this connector-only session.
+
+
+## Erickson Lao source bibliography correction — 2026-12-16
+
+- Corrected the earlier erroneous 1996 date to **2001** and reclassified the item as a conference-proceedings chapter, pp. 135–148, in Adams & Hudak (eds.), *Papers from the Sixth Annual Meeting of the Southeast Asian Linguistic Society*.
+- Updated the canonical source ID to `SRC-ERICKSON-LAO-2001`, switched to the verified SEALang `pdf4` record, and updated dependent policy/matrix/schema/tests.
+- Bibliographic verification: SEALang proceedings record and Glottolog reference 100856. This is metadata correction only; it does not settle Ueda/Erickson phonological scope or enable a Ukrainian /Cʷ/ mapping.
