@@ -1112,3 +1112,10 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - **DONE_VERIFIED (implementation guard):** PR [#312](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/312), merge SHA `aff67c65a2d4604e2fdfd55e0cb3ef532d41106d`. Unknown, unregistered, or IPA-unclassified codas now produce an unresolved rhyme class instead of falling through to an open/live class. Regression coverage verifies that no lexical tone is selected.
 - Exact PR-head Verify [49805446551 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49805446551) and deterministic rule-profile benchmark [49805446644 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49805446644).
 - **No status promotion:** LAO-PHON-001 remains PARTIAL. The guard does not fill any missing lexical tone × rhyme cells or resolve the minor-syllable, connected-speech, dialect or labialization questions. No IPA gold was added.
+
+
+## 2026-12-16 — unresolved-rhyme wildcard fallback guard
+
+- **DONE_VERIFIED (selector guard):** PR [#314](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/314), merge SHA `aa508199c78d54621be64b1be26e619eac35b567`. `determine_tone` now returns the analysis-dependent fallback before trying any wildcard tone row when rhyme classification is `None`.
+- Regression test injects a synthetic high-class wildcard rule and proves it cannot resolve either an unknown coda or a short open monophthong. Exact PR-head Verify [49806208359 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49806208359); deterministic rule-profile benchmark [49806208556 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49806208556).
+- **No status promotion:** full lexical tone × rhyme coverage and contextual realization remain PARTIAL; independent IPA gold remains DEFERRED / OUT OF SCOPE.
