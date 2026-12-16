@@ -1177,3 +1177,11 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - PR-head Verify for Ueda probes [49835565206 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49835565206); PR-head Verify for Erickson bibliographic correction [49836676661 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836676661); documentation closeout PR [49838050613 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49838050613).
 - Post-merge Pages deployment [49836940961 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836940961) and pinned MekongPhon three-engine benchmark [49836941019 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836941019).
 - This supersedes the earlier pending status for main Verify run 49836941535. The final-main run 49838298080 passed. No remaining CI blocker for these evidence/documentation changes.
+
+
+## 2026-12-16 current-main continuation reconciliation
+
+- Repository engineering gate: DONE_VERIFIED on main `7d51fc10a7f3c6b15f998fcafdcacde4268a9bd5`, push Verify run [49838931169 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49838931169).
+- `LAO-CONNECTED-TONE-EVIDENCE-001`: DONE_VERIFIED for the bounded Yanagimura 25 ordered tone-pair register. `LAO-LEXICAL-TONE-RHYME-001`: PARTIAL — Cole's four probes and Ueda's nine examples are source-backed but not a balanced tone × vowel × quantity × coda corpus. `LAO-SURFACE-TONE-001`: PARTIAL — no deterministic contextual contour selector.
+- `LAO-LABIALIZATION-UKR-001`: PARTIAL / specialist-adjudication required; do not guess a general Ukrainian /Cʷ/ mapping. `LAO-IPA-GOLD-001`: DEFERRED / no independently adjudicated gold. Orthographic source-role derivation remains PARTIAL/BLOCKED where exact segmentation evidence is missing.
+- PR #145 remains open and intentionally untouched pending owner-level resolution of its neural-first CLI-default conflict with the adopted deterministic-default contract.
