@@ -1,0 +1,56 @@
+{
+  "schema": "lao-ukrainian-labialization-policy/v1",
+  "status": "EVIDENCE_LIMITED_NO_AUTOMATIC_TARGET_MAPPING",
+  "profile_scope": "Do not collapse central Vientiane Ueda analysis and Erickson's unit-labialized-phoneme analysis into one universal Lao phonology.",
+  "source_analyses": [
+    {
+      "source_id": "SRC-ERICKSON-LAO-1996",
+      "source_locator": "§§2.2–3, pp.136–139",
+      "analysis": "Labialized consonants are analyzed as unit phonemes rather than consonant + /w/ sequences. The source reports restricted distribution, no labialized consonants before round vowels, most examples before /a/, some before /e/ and two before /i/ in Kerr (1972).",
+      "scope": "Erickson's descriptive/historical analysis; the proposed historical CuV > CʷV pathway is explicitly tentative."
+    },
+    {
+      "source_id": "SRC-UEDA",
+      "source_locator": "§2.3, pp.100–101",
+      "analysis": "The described Vientiane variety has no phonological consonant clusters despite some written consonant-letter sequences; cited written C-w forms may correspond to a rhyme glide /-ua-/ or deletion of /w/.",
+      "scope": "One central Vientiane informant; does not establish every Lao variety or every written C-w sequence."
+    }
+  ],
+  "ukrainian_target_policy": [
+    {
+      "input_type": "independent IPA /w/ glide or coda",
+      "status": "MAPPED_BY_EXISTING_SEGMENT_POLICY",
+      "policy": "Use the existing Ukrainian /w/ → «в» correspondence only when /w/ is independently present as a segment in the typed IPA result.",
+      "prohibition": "Do not derive /w/ from a labialization diacritic or from Lao spelling alone."
+    },
+    {
+      "input_type": "unit labialized consonant /Cʷ/",
+      "status": "NOT_ADJUDICATED",
+      "policy": "Preserve the unit-segment feature in IPA/provenance; Ukrainian output remains withheld pending specialist target-policy review.",
+      "prohibition": "Do not automatically rewrite /Cʷ/ as «Cв» or another two-letter cluster; this changes segment count."
+    },
+    {
+      "input_type": "phonological sequence /Cw/",
+      "status": "CONTEXT_AND_LEXEME_REQUIRED",
+      "policy": "A Ukrainian sequence such as «кв» may be considered only when the source/profile establishes two phonological segments /C/ + /w/.",
+      "prohibition": "Do not infer a sequence from the visual spelling of a Lao consonant plus ວ."
+    },
+    {
+      "input_type": "written C + ວ sequence without resolved phonological analysis",
+      "status": "WITHHELD",
+      "policy": "Keep onset-labialization, rhyme-glide and deletion analyses as alternatives; no Ukrainian output.",
+      "prohibition": "No direct orthography-to-Ukrainian shortcut."
+    }
+  ],
+  "non_goals": [
+    "No universal Lao labialization rule is asserted.",
+    "No Ukrainian grapheme is selected for unit /Cʷ/.",
+    "No change to runtime phonology or generated IPA is authorized by this evidence register."
+  ],
+  "acceptance_criteria": [
+    "Qualified Lao specialist reconciles Ueda and Erickson by dialect and lexical item.",
+    "Every candidate identifies whether /w/ is a segment, a coda/offglide, a unit labialization feature, or absent.",
+    "Ukrainian target spellings are reviewed for segment-count preservation and readability.",
+    "Python/browser parity tests cover each approved typed IPA category before any mapping is enabled."
+  ]
+}

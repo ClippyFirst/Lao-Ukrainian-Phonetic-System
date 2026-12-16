@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/blob/main/schemas/lao-ukrainian-labialization-policy.schema.json",
+  "title": "Lao-to-Ukrainian labialization evidence and abstention policy",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "profile_scope",
+    "source_analyses",
+    "ukrainian_target_policy",
+    "non_goals",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lao-ukrainian-labialization-policy/v1"
+    },
+    "status": {
+      "const": "EVIDENCE_LIMITED_NO_AUTOMATIC_TARGET_MAPPING"
+    },
+    "profile_scope": {
+      "type": "string"
+    },
+    "source_analyses": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "source_locator",
+          "analysis",
+          "scope"
+        ],
+        "properties": {
+          "source_id": {
+            "enum": [
+              "SRC-UEDA",
+              "SRC-ERICKSON-LAO-1996"
+            ]
+          },
+          "source_locator": {
+            "type": "string"
+          },
+          "analysis": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ukrainian_target_policy": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "input_type",
+          "status",
+          "policy",
+          "prohibition"
+        ],
+        "properties": {
+          "input_type": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "MAPPED_BY_EXISTING_SEGMENT_POLICY",
+              "NOT_ADJUDICATED",
+              "CONTEXT_AND_LEXEME_REQUIRED",
+              "WITHHELD"
+            ]
+          },
+          "policy": {
+            "type": "string"
+          },
+          "prohibition": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "non_goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

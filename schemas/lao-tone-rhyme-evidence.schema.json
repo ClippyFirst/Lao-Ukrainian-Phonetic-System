@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/blob/main/schemas/lao-tone-rhyme-evidence.schema.json",
+  "title": "Lao tone-rhyme distributional evidence",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "profile_scope",
+    "evidence_layers",
+    "phonotactic_constraints",
+    "interpretation_boundary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lao-tone-rhyme-evidence/v1"
+    },
+    "status": {
+      "const": "SOURCE_SCOPED_DISTRIBUTIONAL_MATRIX_NOT_LEXICAL_GOLD"
+    },
+    "profile_scope": {
+      "type": "string"
+    },
+    "evidence_layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source_id",
+          "source_locator",
+          "profile",
+          "rhyme_class",
+          "vowel_quantity",
+          "coda_classes",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source_id": {
+            "enum": [
+              "SRC-UEDA",
+              "SRC-ERICKSON-LAO-1996"
+            ]
+          },
+          "source_locator": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "rhyme_class": {
+            "enum": [
+              "plain",
+              "checked",
+              "open"
+            ]
+          },
+          "vowel_quantity": {
+            "type": "string"
+          },
+          "coda_classes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tone_categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tone_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "enum": [
+              "SOURCE_REPORTED",
+              "SEPARATE_SOURCE_ANALYSIS"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "phonotactic_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source_id",
+          "source_locator",
+          "statement",
+          "runtime_consequence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source_id": {
+            "enum": [
+              "SRC-UEDA",
+              "SRC-ERICKSON-LAO-1996"
+            ]
+          },
+          "source_locator": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "exception": {
+            "type": "string"
+          },
+          "runtime_consequence": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "interpretation_boundary": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

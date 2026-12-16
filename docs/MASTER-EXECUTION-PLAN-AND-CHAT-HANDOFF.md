@@ -5656,3 +5656,13 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - `determine_tone` now stops before wildcard lookup whenever rhyme classification is unresolved. A wildcard row may generalize only across an already classified live/dead rhyme; it cannot turn an unknown coda or short open monophthong into a tone-bearing known environment.
 - Regression test injects a synthetic class-wide wildcard rule and verifies both unresolved cases remain withheld. Exact PR-head Verify [49806208359 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49806208359); deterministic rule-profile benchmark [49806208556 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49806208556).
 - Together with PR #312, this closes the unknown-coda fail-open path and the wildcard fallback path. It does not add tone inventory, lexical coverage or IPA labels. LAO-PHON-001 remains PARTIAL.
+
+
+## Continuation — Lao tone × rhyme and labialization target policy (2026-12-16)
+
+- Starting main: `07e2d3146e82a8f0f9eb0e745032e9463fb5a968`; branch: `research/record-lao-tone-rhyme-and-labialization-policy-2026-12-16`.
+- Added `data/lao/tone_rhyme_evidence.json`: Ueda's five-tone plain/checked rhyme distributions, Erickson's separate six-tone rhyme-count analysis, and source-scoped short-vowel/glide-coda restrictions. Added schema and tests; no source analyses were merged.
+- Added `data/lao/ukrainian_labialization_policy.json`: independent IPA /w/ remains under the existing «в» segment mapping; unit /Cʷ/ is not expanded as «Cв»; /Cw/ is adapted only when a two-segment sequence is established; unresolved written C+ວ remains withheld. Added schema and tests.
+- This is a bounded evidence/abstention implementation, not the complete lexical tone × rhyme matrix or a final specialist-approved Ukrainian spelling system. No runtime phonology, IPA gold or generated artifact changed.
+- Local tests were not run in this connector-only environment; exact-head hosted CI is required.
+- Remaining: source-located lexical probes for each tone × vowel × length × coda cell; dialect/lexeme reconciliation of labialized onsets; qualified Ukrainian target review.
