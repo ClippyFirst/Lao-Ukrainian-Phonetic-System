@@ -244,3 +244,24 @@ The earlier source registry date 1996 was incorrect. The paper is Blaine Erickso
 - The erroneous Erickson 1996 bibliography is corrected to the 2001 SEALS proceedings chapter and source ID `SRC-ERICKSON-LAO-2001`; the test suite asserts year, publication type, page range and canonical URL. The five-tone Ueda and six-tone Erickson source analyses remain separate; unit /Cʷ/ Ukrainian adaptation remains unadjudicated.
 - Full lexical tone × vowel × length × coda coverage and contextual surface-contour prediction remain PARTIAL. The nine Ueda examples are one-informant lexical probes, not a balanced corpus or project IPA gold.
 - Post-merge main Verify run [49836941535](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836941535) was still running at the time this entry was written; the final result must be read from that run before closeout.
+
+
+## 2026-12-16 — additional-source search: Vientiane lexical and connected-speech coverage
+
+A focused literature search across Ueda (1994), Yanagimura (2011/2013), Osatananda (1997), Lao conversational corpora and recent Lao speech resources found no additional source that closes the target gap. The existing Ueda distributional rows are consistent with the full-text review:
+
+- **Live rhymes:** all five lexical tone categories are reported.
+- **Long checked rhymes:** low-falling and high-falling only.
+- **Short checked rhymes:** high-rising and high-mid only.
+- **Quantity/shape:** nine short–long monophthong pairs and three diphthongs are described; short vowels generally require a coda, with a restricted unstressed non-final open /a/ exception.
+
+These are source-level distributional statements from Ueda's one Haysok informant, not a balanced word-level dataset. The current `tone_rhyme_evidence.json` already represents these rhyme-class distributions, so no duplicate evidence rows or runtime rules were added.
+
+**Additional leads and why they do not fill the gap:**
+
+- Osatananda (1997), *Tone in Vientiane Lao*, has no inspectable full text or abstract in the searched record; no lexical cells can be extracted.
+- Enfield (2015), [“Other-initiated repair in Lao”](https://doi.org/10.2478/OPLI-2014-0006), analyzes video-recorded Lao conversation and phrase-final particles, but the available source description does not establish Vientiane speaker provenance or tone-aligned phonetic measurements.
+- MekongPhon (2026) reports 367,000 Lao orthography–IPA pairs and public release, but the available description does not establish Vientiane subset provenance, dialect labels, speaker/style metadata, audio availability, IPA tone/length conventions or the precise data license. It remains a discovery lead, not independent Vientiane IPA gold.
+- Recent Lao TTS/prosody papers describe synthesis or model outputs, not a source-located Vientiane natural-speech corpus with lexical token annotations.
+
+**Result:** no new source-backed lexical IPA, per-token F0 or Vientiane conversational contour values were added. The central acceptance criteria remain PARTIAL: balanced lexical tone × vowel × quantity × coda coverage; speaker-linked lexical acoustic contours; focus/particle intonation in Vientiane speech; and rights-cleared audio. Do not transfer Thai, other Lao dialects, or unlabeled large-corpus pairs into the Vientiane target profile.
