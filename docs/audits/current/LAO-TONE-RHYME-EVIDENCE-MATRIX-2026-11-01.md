@@ -18,6 +18,21 @@
 
 Primary reference: Reiko Ueda (1994), “The Phonology of the Vientiane Dialect of Lao,” Gengo Kenkyu 106:95–115, [J-STAGE record and DOI](https://doi.org/10.11435/gengo1939.1994.106_95).
 
+## Contextual tone realization: Yanagimura's controlled bitonal study
+
+Yanagimura (2011), *Contextual Tonal Variations in Vientiane Lao*, Journal of Mekong Societies 7(1), 1–16, studies all 25 ordered combinations of the five lexical tones. The stimuli are nonce /maalaa/ sequences: two long open /aa/ rhymes with /m/ and /l/ onsets, placed in a carrier sentence. Four native speakers, all born and raised in Vientiane (three women, one man), produced the materials. The study reports 600 recorded utterances and 568 analyzed after excluding incorrect or creaky-voice productions. F0 was measured in Praat; the analysis samples seven positions across the following/preceding syllable.
+
+| Finding | Reported result | Permitted inference |
+|---|---|---|
+| Carryover | Preceding-tone effects are significant at all seven measured positions; pooled F0 differences are 51 Hz at following-syllable onset, 29 Hz at vowel onset, 11 Hz at vowel midpoint and 4 Hz at vowel offset | A preceding tone can measurably shift the following tone's surface F0; the effect decays over the syllable |
+| Carryover direction | Generally assimilatory to the preceding tone's offset; Tone 3 and Tone 4 have relatively high offsets, Tone 2 and Tone 5 low offsets, Tone 1 intermediate | Contextual F0 must not be equated with a changed lexical tone category |
+| Anticipatory | Pooled F0 difference attributed to following tone is no more than 4 Hz at any reported position | Smaller than carryover in this experiment |
+| Anticipatory direction | Mostly dissimilatory; the following tone's F0 contour can lower or raise portions of the preceding tone depending on the following contour | Do not model context as a single uniform carryover shift |
+
+**Scope limit:** these 25 combinations are tonal-context combinations, not 25 lexical tone × rhyme cells. All stimuli use the same long-open /aa/ segmental template; the study does not test stop, glottal, nasal or glide codas, vowel-quality interactions, short/long contrasts, lexical items or a broad speaker population. It supplies aggregate acoustic evidence, not raw speaker-level contours or a deterministic rule for selecting a surface contour. It therefore strengthens the connected-speech evidence but does not close the lexical tone × rhyme matrix or justify changing runtime tone output.
+
+The article's numerical contour labels (e.g. Tone 3 [451], Tone 5 [215]) are retained as this study's own notation. Do not mechanically equate those labels with Ueda's [24], [34], [33], [21], [52] transcription; the project keeps the source analyses distinct unless a source-grounded crosswalk is established.
+
 ## Tone × rhyme matrix: established and missing cells
 
 | Rhyme dimension | Current evidence | Matrix state | Required next evidence |
