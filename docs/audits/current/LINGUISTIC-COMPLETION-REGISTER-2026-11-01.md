@@ -1126,3 +1126,10 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - **DONE_VERIFIED (bounded evidence engineering):** added a machine-readable source-scoped rhyme-class matrix for Ueda's five-tone distribution and Erickson's separate six-tone distribution; schema and tests preserve the distinct profiles and source IDs.
 - **DONE_VERIFIED (adapter abstention policy):** added explicit Ukrainian policy states for independent /w/, unit /Cʷ/, phonological /Cw/ and unresolved orthographic C+ວ. No unit labialized consonant is automatically expanded into «Cв».
 - **PARTIAL:** the register is a rhyme-class distributional matrix, not a lexical tone × vowel × length × coda corpus. Labialization still requires dialect/lexeme reconciliation and qualified Ukrainian target review. No runtime IPA or target mapping changed.
+
+## 2026-12-16 — bounded contextual tone evidence register
+
+- **DONE_VERIFIED after exact-head CI:** structured source evidence for Yanagimura's 25 ordered Vientiane tone pairs, sample design, exclusions, aggregate carryover/anticipatory direction and F0 magnitudes. Source registry, JSON schema and tests are linked.
+- **PARTIAL:** full lexical tone × vowel × length × coda matrix. Yanagimura's stimuli use long open /aa/ nonce sequences only; they do not fill lexical rhyme cells.
+- **PARTIAL / evidence-limited:** contextual surface realization. The paper provides aggregate patterns, not per-speaker/per-token contour coefficients or a conversational prediction model. Runtime continues to preserve lexical tone without selecting a surface contour.
+- **BLOCKED / insufficient evidence for runtime selector:** promotion acceptance requires licensed audio, speaker-level F0 tracks, phrase/prosodic annotation, token-level lexical data and held-out validation. No IPA gold or Ukrainian mapping is created by this evidence register.
