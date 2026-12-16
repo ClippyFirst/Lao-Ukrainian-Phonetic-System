@@ -189,3 +189,14 @@ A separate `data/lao/ukrainian_labialization_policy.json` records the conflictin
 - unresolved written C + ວ sequences remain withheld because they may represent labialization, a rhyme glide or deletion depending on the analysis.
 
 This is a fail-closed target policy, not a new pronunciation mapping. No Lao runtime output, IPA label, lexical item or generated artifact was changed. The full lexical matrix and specialist target-policy adjudication remain PARTIAL.
+
+## Structured connected-speech evidence — Yanagimura (2011) — 2026-12-16
+
+The existing contextual-tone research note is now backed by `data/lao/connected_speech_tone_evidence.json`, with a strict schema and regression tests. Yanagimura records all 25 ordered combinations of five lexical tones using nonce /maalaa/ sequences, produced by four speakers born and raised in Vientiane. The study collected 600 utterances and analyzed 568 after excluding 32 incorrect or creaky-voice productions.
+
+- **Carryover:** assimilatory; the following tone's F0 is raised after a high-offset tone and lowered after a low-offset tone. Pooled F0 differences due to preceding tone are 51 Hz at following-syllable onset, 29 Hz at vowel onset, 11 Hz at vowel midpoint and 4 Hz at vowel offset. The preceding-tone main effect is significant at all seven measured positions.
+- **Anticipation:** mostly dissimilatory and much smaller; the first-syllable F0 difference due to following tone is no more than 4 Hz at any measured position in this experiment.
+- **Boundary:** these are aggregate effects from one nonce carrier-sentence design, not per-pair lexical contours, a natural conversational corpus or a predictor. The 25 sequences all use long open /aa/ and therefore add no evidence to vowel-quality × length × coda lexical cells.
+- **Notation:** source labels T1–T5 and numeric contour values are not normalized to Ueda's five categories. No contour selection or IPA/Ukrainian runtime mapping is authorized.
+
+Source: Yanagimura, *Contextual Tonal Variations in Vientiane Lao*, Journal of Mekong Societies 7(1), 1–16 (2011 issue; online record dated 2013), §§2–3, Tables 1–2, Figures 1–2.

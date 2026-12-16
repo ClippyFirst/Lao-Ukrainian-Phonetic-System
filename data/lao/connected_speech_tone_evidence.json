@@ -1,0 +1,241 @@
+{
+  "schema": "lao-connected-speech-tone-evidence/v1",
+  "status": "SOURCE_SCOPED_CONTEXTUAL_F0_EVIDENCE_NOT_SURFACE_CONTOUR_GOLD",
+  "source": {
+    "source_id": "SRC-YANAGIMURA-LAO-2011",
+    "citation": "Yu Yanagimura (2011 [published 2013 online]), Contextual Tonal Variations in Vientiane Lao, Journal of Mekong Societies 7(1), 1–16.",
+    "url": "https://so03.tci-thaijo.org/index.php/mekongjournal/article/view/6739",
+    "doi": null,
+    "locators": {
+      "tone_inventory": "Table 1, p. 4",
+      "materials_and_speakers": "§§2.1–2.2, pp. 5–6",
+      "measurements": "§2.3, p. 6",
+      "carryover": "§3.1, pp. 7–10; Figure 1 and Table 2",
+      "anticipation": "§3.2, pp. 10–12; Figure 2",
+      "interpretation": "§3.3, pp. 12–13"
+    },
+    "transcription": "Source tone labels T1–T5 and numeric contours retained as source notation; not converted into Ueda's five-category tone labels because the analyses' contour inventories differ.",
+    "rights": "The registry records factual methodological and statistical summaries only; it does not reproduce figures, recordings, or the article's tables."
+  },
+  "study_scope": {
+    "profile": "Vientiane Lao; four speakers born and raised in Vientiane city",
+    "speakers": 4,
+    "speaker_demographics": "Three female and one male; all in their twenties or thirties at recording",
+    "bitonal_sequences": 25,
+    "design": "All 5 × 5 ordered pairs of five lexical tone categories, elicited as nonsense /maalaa/ forms in a carrier sentence",
+    "repetitions_per_sequence_per_speaker": 6,
+    "utterances_collected": 600,
+    "utterances_analyzed": 568,
+    "excluded_utterances": 32,
+    "exclusion_reason": "Incorrect reading or creaky voice",
+    "analysis": "F0 measured through consonant and vowel time course; repeated-measures ANOVA at seven positions in the second syllable for carryover effects",
+    "limitation": "Nonsense disyllables in one carrier sentence; no lexical/rime cross-product, natural conversational corpus, or independent segmental/phonation annotation."
+  },
+  "pair_coverage": [
+    {
+      "preceding_tone": "T1",
+      "following_tone": "T1",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T1",
+      "following_tone": "T2",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T1",
+      "following_tone": "T3",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T1",
+      "following_tone": "T4",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T1",
+      "following_tone": "T5",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T2",
+      "following_tone": "T1",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T2",
+      "following_tone": "T2",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T2",
+      "following_tone": "T3",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T2",
+      "following_tone": "T4",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T2",
+      "following_tone": "T5",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T3",
+      "following_tone": "T1",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T3",
+      "following_tone": "T2",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T3",
+      "following_tone": "T3",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T3",
+      "following_tone": "T4",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T3",
+      "following_tone": "T5",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T4",
+      "following_tone": "T1",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T4",
+      "following_tone": "T2",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T4",
+      "following_tone": "T3",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T4",
+      "following_tone": "T4",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T4",
+      "following_tone": "T5",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T5",
+      "following_tone": "T1",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T5",
+      "following_tone": "T2",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T5",
+      "following_tone": "T3",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T5",
+      "following_tone": "T4",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    },
+    {
+      "preceding_tone": "T5",
+      "following_tone": "T5",
+      "status": "RECORDED_IN_5X5_DESIGN",
+      "numeric_contour": "NOT_REPRODUCED",
+      "token_level_estimates": "NOT_PUBLISHED_AS_PROJECT_DATA"
+    }
+  ],
+  "aggregate_findings": {
+    "carryover": {
+      "direction": "ASSIMILATORY",
+      "description": "The following tone's F0 onset is raised after a preceding tone with a high offset and lowered after one with a low offset.",
+      "pooled_f0_difference_hz": {
+        "second_syllable_onset": 51,
+        "vowel_onset": 29,
+        "vowel_midpoint": 11,
+        "vowel_offset": 4
+      },
+      "significance": "Preceding-tone main effect significant at all seven measured positions (p < 0.01); preceding-tone × target-tone interaction significant at all seven positions (p < 0.05 at vowel midpoint, p < 0.01 elsewhere).",
+      "scope": "Pooled across target tones and four speakers; aggregate contrasts, not per-pair prediction coefficients."
+    },
+    "anticipatory": {
+      "direction": "MOSTLY_DISSIMILATORY",
+      "description": "The first tone is slightly raised before a following tone containing a low F0 region, and lowered before a following tone containing a high F0 region.",
+      "pooled_f0_difference_hz_max": 4,
+      "significance": "Descriptive directionality reported; effects are much smaller than carryover in this experiment.",
+      "scope": "First-syllable F0 difference due to following tone was no more than 4 Hz at any measured location."
+    },
+    "contextual_interpretation": "Carryover is larger and extends farther into the following syllable than anticipatory influence; target-tone sensitivity differs by tone category."
+  },
+  "runtime_policy": {
+    "automatic_contour_selection": false,
+    "lexical_tone_reclassification": false,
+    "universal_sandhi_rule": false,
+    "allowed_use": "Source-scoped evidence for contextual F0 variation and test design only. Preserve lexical tone identity; do not synthesize a surface contour from preceding/following tone without profile-matched lexical and acoustic adjudication.",
+    "project_ipa_gold": false,
+    "ukrainian_mapping": false
+  }
+}

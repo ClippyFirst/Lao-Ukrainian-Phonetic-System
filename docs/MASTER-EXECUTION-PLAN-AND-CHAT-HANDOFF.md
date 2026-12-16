@@ -5666,3 +5666,12 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - This is a bounded evidence/abstention implementation, not the complete lexical tone × rhyme matrix or a final specialist-approved Ukrainian spelling system. No runtime phonology, IPA gold or generated artifact changed.
 - Local tests were not run in this connector-only environment; exact-head hosted CI is required.
 - Remaining: source-located lexical probes for each tone × vowel × length × coda cell; dialect/lexeme reconciliation of labialized onsets; qualified Ukrainian target review.
+
+## Structured contextual Vientiane tone evidence — Yanagimura (2011) — 2026-12-16
+
+- The existing research note described the 5 × 5 contextual-tone experiment; this change makes its source scope and aggregate results inspectable in `data/lao/connected_speech_tone_evidence.json`, with schema `schemas/lao-connected-speech-tone-evidence.schema.json` and regression tests.
+- The source records all 25 ordered tone pairs in nonce /maalaa/ sequences; four Vientiane-born speakers; 600 utterances collected, 568 analyzed after excluding 32 incorrect/creaky productions.
+- Carryover is assimilatory and larger than anticipation. Pooled carryover F0 differences across the second syllable are 51 Hz at syllable onset, 29 Hz at vowel onset, 11 Hz at vowel midpoint and 4 Hz at vowel offset; preceding-tone effects are significant at all seven measured positions. Anticipatory differences are no more than 4 Hz in the first syllable in this design.
+- Pair rows record coverage only. Per-pair numerical contours, speaker tracks and token estimates are explicitly not reproduced. Tone labels T1–T5 remain in Yanagimura's source convention and are not equated automatically with Ueda's five tone categories.
+- This improves contextual evidence bookkeeping only. No connected-speech surface contour selector, lexical tone reclassification, IPA gold or Ukrainian mapping is added. The 25 nonce pairs all use long open /aa/; they do not fill lexical tone × vowel × length × coda cells.
+- Local tests are unavailable in this connector-only environment; exact-head hosted CI is required. Remaining work: lexical/rime probes, licensed token-level audio/F0 tracks, prosodic annotations, held-out validation, and specialist reconciliation of dialect-specific labialization.
