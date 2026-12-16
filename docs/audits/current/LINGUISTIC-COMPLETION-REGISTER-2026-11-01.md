@@ -1202,3 +1202,14 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - **PRESERVED:** Ueda's live/checked tone distribution is already represented in `tone_rhyme_evidence.json`; no duplicate cells were added. Yanagimura's 25 nonce-tone sequences remain contextual aggregate evidence, not lexical tone × rhyme coverage.
 - **BLOCKED / PARTIAL:** no reusable Vientiane lexical audio/token corpus with speaker-linked F0, focus/particle contexts and verified license was identified. MekongPhon's dialect and data-rights metadata remain insufficient for this target profile.
 - Acceptance remains PARTIAL for lexical tone × vowel × quantity × coda, contextual surface contours, connected speech and labialized-onset Ukrainian adaptation. No runtime or IPA gold promotion.
+
+
+## LDC Babel Vientiane corpus candidate — 2026-12-17
+
+| Workstream | Status | Evidence / acceptance criterion |
+|---|---|---|
+| LAO-LDC-BABEL-METADATA-001 | DONE_VERIFIED (catalogue/LSP scope only) | Official LDC catalogue and LSP identify ~207 hours of Vientiane-region 2013 conversational and scripted telephone speech, native-speaker design, aggregate age/gender, audio formats, UTF-8 transcripts, word-level X-SAMPA phonemic transcription, and the LSP's six-tone analysis. Exact package manifest and per-speaker metadata are not yet inspected. |
+| LAO-LDC-BABEL-RIGHTS-001 | DONE_VERIFIED (non-member agreement terms only) | Exact non-member agreement located; non-commercial linguistic research only, limited excerpts, signed agreement required, no redistribution. This is not a blanket permission for repository data hosting. Other agreement types not reviewed. |
+| LAO-LDC-BABEL-ACOUSTIC-PILOT-001 | BLOCKED (data access) | Acceptance: obtain a suitable signed LDC agreement and corpus delivery; inspect manifest and speaker/transcript/audio linkage; annotate a stratified Vientiane pilot with speaker-, lexical-, rhyme-, tone- and context-linked F0/duration/voice-quality measurements; complete specialist review. No runtime rule or IPA gold until that evidence exists. |
+
+The six-tone LSP database analysis is retained separately from Ueda's five-tone account. No tone-system merger, lexical IPA inference, raw data copy, or runtime change is permitted by this source review.

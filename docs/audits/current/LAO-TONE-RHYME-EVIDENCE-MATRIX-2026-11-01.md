@@ -288,3 +288,22 @@ These are source-level distributional statements from Ueda's one Haysok informan
 - Recent Lao TTS/prosody papers describe synthesis or model outputs, not a source-located Vientiane natural-speech corpus with lexical token annotations.
 
 **Result:** no new source-backed lexical IPA, per-token F0 or Vientiane conversational contour values were added. Acceptance remains PARTIAL: balanced lexical tone × vowel × quantity × coda coverage; speaker-linked lexical acoustic contours; focus/particle intonation in Vientiane speech; and rights-cleared audio. Do not transfer Thai, other Lao dialects, or unlabeled large-corpus pairs into the Vientiane target profile.
+
+
+## Licensed Vientiane audio candidate: IARPA Babel Lao (LDC2017S08) — 2026-12-17
+
+The already-registered LDC2017S08 source is a meaningful candidate for future connected-speech acoustic work, but it does not close the lexical tone–rhyme matrix by itself.
+
+| Dimension | Verified catalogue/LSP evidence | Remaining limitation |
+|---|---|---|
+| Variety | LDC catalogue identifies the Vientiane dialect region; LSP §1 selects Vientiane and §2 specifies native-speaker recruitment | Per-speaker locality and individual dialect labels must be checked in the delivered package |
+| Speech style | Approximately 207 hours of conversational and scripted telephone speech recorded in 2013 | Telephone channel, task and recording conditions require stratification; not equivalent to controlled citation-form elicitation |
+| Speakers | Ages 16–60 and approximately equal gender distribution at catalogue level | Exact speaker count, per-speaker demographics and token distribution not yet inspected |
+| Audio/transcripts | 8 kHz/8-bit A-law SPHERE and 48 kHz/24-bit PCM WAV; UTF-8 transcripts | No token-level F0 or voice-quality annotation is specified in the public catalogue/LSP; audio must be acquired and measured |
+| Phonemic notation | LSP §7 says word phonemic transcriptions use X-SAMPA; §6 describes dictionary/POS-guided word segmentation | Presence, completeness and alignment of those files in the actual package must be verified; X-SAMPA is not the project's adjudicated IPA gold |
+| Tone analysis | LSP §§8.3 and 10 adopt a six-tone database analysis and discuss reduced/underspecified tone | Keep distinct from Ueda's five-tone account; no deterministic lexical tone rule follows from this document alone |
+| Rights | Separate LDC agreements exist; the non-member agreement is non-commercial and prohibits redistribution | Must obtain and sign the correct agreement; no data or bulk derivatives can be hosted in this repository under the non-member terms |
+
+**Permitted next research step:** after licensed acquisition, privately inspect the package manifest and speaker/demographics files, verify the X-SAMPA and orthographic transcript tiers, align a small balanced sample to audio, then measure F0 and duration by speaker, lexical item, rhyme/coda, tone and discourse position. Preserve raw files outside this public repository and publish only outputs explicitly allowed by the agreement.
+
+**Current matrix status remains PARTIAL:** the LDC corpus is an audio candidate with potentially useful word-level phonemic metadata, not a complete lexical tone × vowel length × coda × speaker × prosodic-position matrix and not an independently adjudicated IPA gold set.
