@@ -27,7 +27,11 @@
         "inspected_version",
         "profile",
         "transcription",
-        "rights"
+        "rights",
+        "speaker_count",
+        "speaker_age_years",
+        "speaker_sex",
+        "locality"
       ],
       "properties": {
         "source_id": {
@@ -51,6 +55,18 @@
         },
         "rights": {
           "type": "string"
+        },
+        "speaker_count": {
+          "const": 1
+        },
+        "speaker_age_years": {
+          "const": 46
+        },
+        "speaker_sex": {
+          "const": "female"
+        },
+        "locality": {
+          "const": "Haysok, central Vientiane"
         }
       },
       "additionalProperties": false
