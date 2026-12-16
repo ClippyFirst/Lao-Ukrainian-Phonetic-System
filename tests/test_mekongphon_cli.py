@@ -83,9 +83,6 @@ class MekongPhonCliTests(unittest.TestCase):
         ipa.assert_called_once()
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_to_ukrainian_flag_is_rejected_for_non_mekongphon_engines(self):
         for engine in ("rules", "hybrid-v2", "meta-hybrid-v3"):
             with self.subTest(engine=engine), patch.object(
@@ -94,4 +91,8 @@ if __name__ == "__main__":
                 with self.assertRaises(SystemExit) as raised:
                     main()
                 self.assertEqual(raised.exception.code, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
 
