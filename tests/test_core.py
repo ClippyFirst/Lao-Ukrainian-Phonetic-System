@@ -91,7 +91,7 @@ class TestCore(unittest.TestCase):
         syllable = analyze("ຄະ").syllables[0]
         self.assertIsNone(syllable.tone)
         self.assertIsNone(syllable.tone_contour)
-        self.assertEqual(syllable.status, "analysis-dependent")
+        self.assertEqual(syllable.status, "ANALYSIS DEPENDENT")
 
     def test_initial_open_short_a_without_major_weight_does_not_trigger_minor_candidate(self):
         result = analyze("ຄະຄະ")
