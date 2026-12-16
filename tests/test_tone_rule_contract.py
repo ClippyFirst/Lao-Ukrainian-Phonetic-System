@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from lao_ukrainian.data import load_registry
 from lao_ukrainian.parser import parse_syllable
-from lao_ukrainian.phonology import classify_syllable_type, connected_speech_tone_variants, phonologize
+from lao_ukrainian.phonology import classify_syllable_type, connected_speech_tone_variants, determine_tone, phonologize
 from lao_ukrainian.phonetic_result import from_phonology
 from lao_ukrainian.target import practical_from_ipa, rank_ukrainian_candidates
 from pathlib import Path
@@ -136,6 +136,28 @@ class ToneRuleContractTests(unittest.TestCase):
                                 len(winners), 1,
                                 "each supported combination must have one most-specific rule",
                             )
+
+    def test_unknown_or_unclassified_coda_does_not_inherit_open_rhyme_tone(self):
+        registry = load_registry()
+        vowel = {"length": "long", "ipa": "aː"}
+        for coda, custom_registry in (
+            ("?", registry),
+            ("ກ", {
+                **registry,
+                "consonants": {
+                    **registry["consonants"],
+                    "ກ": {**registry["consonants"]["ກ"], "ipa_final": ""},
+                },
+            }),
+        ):
+            with self.subTest(coda=coda):
+                self.assertIsNone(classify_syllable_type(vowel, coda, custom_registry))
+                tone, status, rules = determine_tone(
+                    "ຂ", vowel, coda, None, registry=custom_registry
+                )
+                self.assertIsNone(tone)
+                self.assertEqual(status, "ANALYSIS DEPENDENT")
+                self.assertEqual(rules, ["TONE-NOT-ESTABLISHED-FOR-COMBINATION"])
 
 
 if __name__ == "__main__":
