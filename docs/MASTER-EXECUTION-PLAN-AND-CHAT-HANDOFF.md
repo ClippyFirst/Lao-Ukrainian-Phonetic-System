@@ -5689,3 +5689,9 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - The register separately captures Cole's secondary report of Osatananda's tone availability by rhyme shape: CVV and CVSon allow five tones; CVVObs two contour tones; CVObs high/mid; CV only mid and non-final. This is explicitly secondary reporting, not direct inspection of Osatananda's dissertation text.
 - Source forms are retained verbatim. Project IPA and Ukrainian adaptation remain null; no runtime tone assignment is introduced. This is a small lexical probe set, not a full tone × vowel × length × coda matrix.
 - Local tests were not run in this connector-only environment; exact-head hosted CI is required.
+
+## Cole (2016) lexical tone/rhyme probes — merge verification — 2026-12-16
+
+- PR [#318](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/318) merged by squash as `7ed2980e386e9e7d9d2dc4f9eccca36764c661c6`.
+- Exact PR-head Verify [49823532871 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49823532871). The schema and regression suite passed; no runtime phonology or generated artifact changed.
+- This verifies four source-reported lexical probes and five secondary rhyme-shape distribution reports only. Direct Osatananda dissertation inspection and a balanced lexical tone × vowel × quantity × coda sample remain outstanding.
