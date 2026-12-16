@@ -50,7 +50,7 @@ Do not infer tone-by-coda restrictions from Lao orthographic tone marks alone. O
 
 ## Labialized onsets and Ukrainian adaptation
 
-Erickson (1996), [“On the Origins of Labialized Consonants in Lao”](https://sealang.net/sala/archives/pdf8/erickson2001origins.pdf), argues that labialized consonants pattern as unit phonemes rather than consonant–glide sequences. The paper reports restricted distribution, including absence before rounded vowels. Its six-tone discussion cites a different descriptive tradition; do not merge that account into Ueda's five-category central Vientiane profile without dialect reconciliation.
+Erickson (2001), [“On the Origins of Labialized Consonants in Lao”](https://sealang.net/sala/archives/pdf8/erickson2001origins.pdf), argues that labialized consonants pattern as unit phonemes rather than consonant–glide sequences. The paper reports restricted distribution, including absence before rounded vowels. Its six-tone discussion cites a different descriptive tradition; do not merge that account into Ueda's five-category central Vientiane profile without dialect reconciliation.
 
 | Analysis | Ukrainian adapter status | Decision |
 |---|---|---|
@@ -70,7 +70,7 @@ Erickson (1996), [“On the Origins of Labialized Consonants in Lao”](https://
 **Status:** PARTIAL. The inventory baseline is source-supported; tone × rhyme cells, acoustic contours and Ukrainian labialization policy remain unverified. Independent expert gold = 0. No IPA labels were created.
 
 
-## Separate six-tone/rhyme analysis in Erickson (1996)
+## Separate six-tone/rhyme analysis in Erickson (2001)
 
 Erickson's §2.4 (pp. 137–138) adopts six tones from Hoshino & Marcus (1981) and Morev et al. (1979), rather than Ueda's five-tone central Vientiane inventory. In that adopted analysis:
 
@@ -179,7 +179,7 @@ Together with PR #312, unknown/unclassified codas now fail closed both at rhyme 
 The source-reported rhyme distributions are now represented in `data/lao/tone_rhyme_evidence.json`, with a strict schema and regression tests.
 
 - **Ueda (1994), central Vientiane five-tone analysis:** plain rhymes (long vowel/diphthong or short vowel + sonorant/glide coda) allow all five categories; checked long-vowel/diphthong rhymes allow low-falling and high-falling; checked short-vowel rhymes allow high-rising and high-mid only.
-- **Erickson (1996), separate six-tone reference framework:** open syllables allow six tones, glottal-stop codas two, and other stop codas four. These counts are stored as a separate source analysis and are not merged with Ueda's five-tone profile.
+- **Erickson (2001), separate six-tone reference framework:** open syllables allow six tones, glottal-stop codas two, and other stop codas four. These counts are stored as a separate source analysis and are not merged with Ueda's five-tone profile.
 - The register also captures Ueda's short-open-vowel and front/back glide-coda restrictions. The rows are rhyme-class distributions, not lexical word examples, do not supply item-level IPA, and do not complete the lexical tone × vowel quality × length × coda matrix.
 
 A separate `data/lao/ukrainian_labialization_policy.json` records the conflicting source analyses and the adapter's conservative policy:
