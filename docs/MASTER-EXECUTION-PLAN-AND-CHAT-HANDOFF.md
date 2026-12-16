@@ -5682,3 +5682,10 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Exact PR-head Verify [49821116595 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49821116595). This validates the new JSON/schema/tests and repository verification; it does not validate a surface-contour predictor.
 - `LAO-CONNECTED-TONE-EVIDENCE-001`: DONE_VERIFIED for the bounded 25-pair source register. `LAO-PHON-001` remains PARTIAL: lexical tone × vowel × length × coda cells and contextual surface prediction are incomplete.
 - Current runtime remains unchanged. Local tests were not run in this connector-only environment. Open PR #145 remains intentionally untouched because its neural-first CLI default conflicts with the adopted deterministic-default contract and it is divergent.
+
+## Cole (2016) lexical tone/rhyme probes — 2026-12-16
+
+- Added `data/lao/lexical_tone_rhyme_probes.json`, its schema and tests. Four lexical probe pairs preserve Cole's own field-note forms: two vowel-quantity contrasts (`can`/`caːn`, `pʰɛ̄`/`pʰɛ̄ː`) and two tone contrasts (`pâː`/`pāː`, `kʰōp`/`kʰop`). The paper's note says unlabelled examples are Cole's field notes; items explicitly marked VO are from Osatananda (1997).
+- The register separately captures Cole's secondary report of Osatananda's tone availability by rhyme shape: CVV and CVSon allow five tones; CVVObs two contour tones; CVObs high/mid; CV only mid and non-final. This is explicitly secondary reporting, not direct inspection of Osatananda's dissertation text.
+- Source forms are retained verbatim. Project IPA and Ukrainian adaptation remain null; no runtime tone assignment is introduced. This is a small lexical probe set, not a full tone × vowel × length × coda matrix.
+- Local tests were not run in this connector-only environment; exact-head hosted CI is required.
