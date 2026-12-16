@@ -1193,3 +1193,12 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - **PRESERVED:** Ueda's live/checked tone distribution is already represented in `tone_rhyme_evidence.json`; no duplicate cells were added. Yanagimura's 25 nonce-tone sequences remain contextual aggregate evidence, not lexical tone × rhyme coverage.
 - **BLOCKED / PARTIAL:** no reusable Vientiane lexical audio/token corpus with speaker-linked F0, focus/particle contexts and verified license was identified. MekongPhon's dialect and data-rights metadata remain insufficient for this target profile.
 - Acceptance remains PARTIAL for lexical tone × vowel × quantity × coda, contextual surface contours, connected speech and labialized-onset Ukrainian adaptation. No runtime or IPA gold promotion.
+
+
+## 2026-12-16 — Vientiane Lao additional-source search and current-main status
+
+- **DONE_VERIFIED:** documentation PR #324 merged; current main `decac5ec31ae978d012548311437ed4a3eb7b00a` passed hosted Verify run [49904015654](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49904015654).
+- **DONE_VERIFIED (research gate):** focused source search completed across Vientiane tone, Lao conversation and recent Lao speech resources; no new source met the criteria for source-located Vientiane lexical/acoustic coverage.
+- **PRESERVED:** Ueda's live/checked tone distribution is already represented in `tone_rhyme_evidence.json`; no duplicate cells were added. Yanagimura's 25 nonce-tone sequences remain contextual aggregate evidence, not lexical tone × rhyme coverage.
+- **BLOCKED / PARTIAL:** no reusable Vientiane lexical audio/token corpus with speaker-linked F0, focus/particle contexts and verified license was identified. MekongPhon's dialect and data-rights metadata remain insufficient for this target profile.
+- Acceptance remains PARTIAL for lexical tone × vowel × quantity × coda, contextual surface contours, connected speech and labialized-onset Ukrainian adaptation. No runtime or IPA gold promotion.
