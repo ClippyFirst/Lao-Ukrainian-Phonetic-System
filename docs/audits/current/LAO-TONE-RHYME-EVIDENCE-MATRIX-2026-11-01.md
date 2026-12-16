@@ -172,3 +172,20 @@ Regression test: unknown coda and known grapheme with empty `ipa_final` both ret
 A second guard now runs in `determine_tone`: if the rhyme classifier returns `None`, selection stops before the class-wide wildcard fallback. This prevents a future generic row from accidentally assigning tone to an unknown coda or a short open monophthong. The test injects a synthetic wildcard row and checks both unresolved environments remain analysis-dependent. PR #314 merged as `aa508199c78d54621be64b1be26e619eac35b567`; Verify 49806208359 and deterministic profile benchmark 49806208556 passed.
 
 Together with PR #312, unknown/unclassified codas now fail closed both at rhyme classification and at tone selection. No linguistic inventory or IPA labels were expanded; the full tone × rhyme matrix remains PARTIAL.
+
+
+## 2026-12-16 — machine-readable tone × rhyme distribution and labialization target policy
+
+The source-reported rhyme distributions are now represented in `data/lao/tone_rhyme_evidence.json`, with a strict schema and regression tests.
+
+- **Ueda (1994), central Vientiane five-tone analysis:** plain rhymes (long vowel/diphthong or short vowel + sonorant/glide coda) allow all five categories; checked long-vowel/diphthong rhymes allow low-falling and high-falling; checked short-vowel rhymes allow high-rising and high-mid only.
+- **Erickson (1996), separate six-tone reference framework:** open syllables allow six tones, glottal-stop codas two, and other stop codas four. These counts are stored as a separate source analysis and are not merged with Ueda's five-tone profile.
+- The register also captures Ueda's short-open-vowel and front/back glide-coda restrictions. The rows are rhyme-class distributions, not lexical word examples, do not supply item-level IPA, and do not complete the lexical tone × vowel quality × length × coda matrix.
+
+A separate `data/lao/ukrainian_labialization_policy.json` records the conflicting source analyses and the adapter's conservative policy:
+- an independently present IPA /w/ continues to use the existing Ukrainian «в» correspondence;
+- a unit labialized consonant /Cʷ/ is not rewritten as «Cв»;
+- a true /Cw/ sequence may be adapted only when the source/profile establishes two segments;
+- unresolved written C + ວ sequences remain withheld because they may represent labialization, a rhyme glide or deletion depending on the analysis.
+
+This is a fail-closed target policy, not a new pronunciation mapping. No Lao runtime output, IPA label, lexical item or generated artifact was changed. The full lexical matrix and specialist target-policy adjudication remain PARTIAL.
