@@ -1119,3 +1119,10 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - **DONE_VERIFIED (selector guard):** PR [#314](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/314), merge SHA `aa508199c78d54621be64b1be26e619eac35b567`. `determine_tone` now returns the analysis-dependent fallback before trying any wildcard tone row when rhyme classification is `None`.
 - Regression test injects a synthetic high-class wildcard rule and proves it cannot resolve either an unknown coda or a short open monophthong. Exact PR-head Verify [49806208359 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49806208359); deterministic rule-profile benchmark [49806208556 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49806208556).
 - **No status promotion:** full lexical tone × rhyme coverage and contextual realization remain PARTIAL; independent IPA gold remains DEFERRED / OUT OF SCOPE.
+
+
+## 2026-12-16 — Lao tone-rhyme and Ukrainian labialization evidence registers
+
+- **DONE_VERIFIED (bounded evidence engineering):** added a machine-readable source-scoped rhyme-class matrix for Ueda's five-tone distribution and Erickson's separate six-tone distribution; schema and tests preserve the distinct profiles and source IDs.
+- **DONE_VERIFIED (adapter abstention policy):** added explicit Ukrainian policy states for independent /w/, unit /Cʷ/, phonological /Cw/ and unresolved orthographic C+ວ. No unit labialized consonant is automatically expanded into «Cв».
+- **PARTIAL:** the register is a rhyme-class distributional matrix, not a lexical tone × vowel × length × coda corpus. Labialization still requires dialect/lexeme reconciliation and qualified Ukrainian target review. No runtime IPA or target mapping changed.
