@@ -5728,3 +5728,20 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - PR-head Verify for Ueda probes [49835565206 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49835565206); PR-head Verify for Erickson bibliographic correction [49836676661 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836676661); documentation closeout PR [49838050613 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49838050613).
 - Post-merge Pages deployment [49836940961 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836940961) and pinned MekongPhon three-engine benchmark [49836941019 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836941019).
 - This supersedes the earlier pending status for main Verify run 49836941535. The final-main run 49838298080 passed. No remaining CI blocker for these evidence/documentation changes.
+
+
+## Exact-current-main reconciliation — 2026-12-16 (continuation)
+
+- Re-read the default-branch tree: current `main` is `7d51fc10a7f3c6b15f998fcafdcacde4268a9bd5`. Exact-main push workflow `verify` run [49838931169 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49838931169).
+- Open PR inventory: PR [#145](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/145) remains open and non-mergeable. It proposes changing the deterministic CLI/Python default to neural-first and is materially divergent; leave it untouched pending an explicit architecture decision. The typed stage-one IPA API previously selected from that work remains preserved on main.
+- Evidence state: Yanagimura's 25 ordered tone-pair contextual register, Cole's four lexical probes, Ueda's nine lexical examples and Erickson (2001) bibliographic correction are integrated. They remain bounded source evidence, not a complete lexical tone × vowel × quantity × coda matrix or a surface-contour predictor. Project IPA and Ukrainian outputs remain withheld for these evidence rows.
+- Remaining acceptance: balanced, rights-cleared lexical coverage by rhyme/quantity/coda; source-specific dialect reconciliation; validated connected-speech contour prediction; specialist-adjudicated Ukrainian labialized-onset policy; independent IPA/audio gold; and exact orthographic source-role derivation. Local tests were not run in this connector-only environment; the hosted main workflow is the available verification evidence.
+- Readiness: engineering-verified partial research prototype, not a linguistically validated/release-ready transcription system.
+
+
+## Vientiane Lao additional-source search closeout — 2026-12-16
+
+- A focused search of Ueda (1994), Yanagimura (2011/2013), Osatananda (1997), Enfield's Lao conversation corpus and recent Lao speech resources found no additional source-located, rights-cleared Vientiane lexical/audio corpus that fills the remaining acceptance criteria.
+- Ueda's live/checked distribution is already represented in `tone_rhyme_evidence.json`: live rhymes permit all five tones; long checked rhymes two falling tones; short checked rhymes high-rising and high-mid. This is one Haysok informant's source analysis, not a complete lexical inventory.
+- Enfield (2015) provides conversational repair/particle context but not confirmed Vientiane provenance or tone-aligned phonetic measures. MekongPhon (2026) has 367k Lao orthography–IPA pairs but dialect subset, speaker/style metadata, tone/length convention, audio and exact data license remain unverified from the available paper description. No new lexical IPA values were imported.
+- **Status unchanged:** lexical tone × vowel × quantity × coda PARTIAL; contextual surface contour predictor PARTIAL; Vientiane conversation/focus/particle phonetics PARTIAL; Ukrainian /Cʷ/ adaptation specialist review required; independent IPA gold DEFERRED. PR #145 remains untouched.

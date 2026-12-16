@@ -224,3 +224,18 @@ This section supersedes the earlier gold-corpus status and any next-step wording
 ## Hybrid v2 tone-association rerun — 2026-12-15
 
 **DONE_VERIFIED (engineering parseability only):** exact-main Hybrid v2 rerun [#49581893348](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893348) passed; artifact [#16902301053](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49581893348/artifacts/16902301053), JSON SHA-256 `449f87bf60b63f3e5b41b83c050045862b656aab95e1cbb2c556aa6397146554`. It produced 228/1,000 parseable tonal IPA rows (22.8%), 10 fully order-aligned tone rows and 4 partial rows; 920 rows remain unaligned. Neural tone predictions cover only 200/18,042 phonetic units (1.109%) and remain UNCERTAIN. This supports keeping per-syllable tone association PARTIAL; it does not establish contour accuracy or justify filling missing tone contexts. The corpus has no IPA gold.
+
+
+## Current phonology audit reconciliation — 2026-12-16
+
+- Current `main`: `7d51fc10a7f3c6b15f998fcafdcacde4268a9bd5`; exact-main Verify [49838931169 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49838931169). Documentation continuation PR [#324](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/324) exact-head Verify [49892682626 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49892682626).
+- Bounded source evidence now integrated: Yanagimura (2011) 25 ordered adjacent-tone pairs; Cole (2016) four lexical tone/quantity probes; Ueda (1994) nine lexical tone/rhyme probes. These support source-indexed evidence only. They do not constitute balanced lexical coverage or a deterministic connected-speech contour predictor.
+- Current classifications: contextual 25-pair register DONE_VERIFIED; lexical tone × rhyme coverage PARTIAL; surface-contour prediction PARTIAL; Ukrainian labialized-onset adaptation PARTIAL / specialist review required; independent IPA gold DEFERRED / OUT OF SCOPE; automatic orthographic source-role derivation PARTIAL/BLOCKED where evidence is missing.
+- PR #145 remains open and intentionally untouched because its neural-first CLI default conflicts with the adopted deterministic-default contract. No runtime phonological rule, IPA gold row or Ukrainian labialization mapping was introduced by this documentation continuation.
+
+
+## Additional Vientiane Lao evidence search — 2026-12-16
+
+The new targeted literature search did not identify an additional rights-cleared, source-located Vientiane lexical/acoustic dataset. Ueda's full-text rhyme-class distributions (live: five tones; long checked: two falling tones; short checked: high-rising and high-mid) are already represented in `data/lao/tone_rhyme_evidence.json`; they are one-informant source analysis, not a balanced lexical inventory. Yanagimura's 25-pair study uses one long-open nonce /maalaa/ template and aggregate F0, not lexical rime/token-level contours. Enfield's Lao conversation corpus does not establish Vientiane provenance or acoustic tone alignment. MekongPhon reports a large Lao orthography–IPA corpus, but dialect, source audio, tone/length convention and exact license are not established in the available description. No new runtime tone, lexical IPA or Ukrainian mapping is justified.
+
+Current acceptance remains PARTIAL: lexical tone × vowel × quantity × coda coverage, speaker-linked contextual contours, connected-speech/focus/particle intonation, and rights-cleared Vientiane audio. The neural-first CLI PR #145 remains untouched under the existing deterministic-default decision.
