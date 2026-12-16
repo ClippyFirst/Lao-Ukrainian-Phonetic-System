@@ -1,3 +1,13 @@
+## Research continuation — contextual Vientiane tone evidence (2026-12-16)
+
+- Starting `main`: `0437b78c796db09ff8a8386a01ba3b93f91dc2b2`; work branch: `research/record-yanagimura-contextual-tone-evidence-2026-12-16`.
+- Inspected the primary journal PDF for Yanagimura (2011), *Contextual Tonal Variations in Vientiane Lao*, Journal of Mekong Societies 7(1), pp. 1–16. The article records all 25 ordered pairs of five tones using nonce /maalaa/ long-open-/aa/ sequences; four native speakers born and raised in Vientiane; 600 recordings, 568 analyzed; F0 sampled at seven positions.
+- Recorded bounded results: preceding-tone carryover is significant at all seven positions, with pooled differences 51/29/11/4 Hz from following-syllable onset to vowel offset; anticipatory effects are smaller (pooled maximum 4 Hz) and mostly dissimilatory. These are contextual F0 effects, not lexical-tone category changes.
+- Updated the existing Yanagimura source row to the journal landing page and expanded the existing contextual-tone claim. Expanded the tone–rhyme matrix and completion register with method, scope, limitations and acceptance criteria. No duplicate source or claim IDs.
+- No runtime rule, IPA gold, lexical rhyme cell, benchmark score or generated artifact was added: the study uses only long open /aa/ nonce sequences and cannot support coda/rime or vowel cross-product claims. It does not provide deterministic per-word surface-contour selection.
+- Exact PR-head and post-merge CI are pending. Local checkout/tests remain unavailable in this environment (GitHub DNS resolution failed); do not report local test success.
+- Remaining Lao work: source-backed lexical tone × vowel-length × coda cells and lexical examples; Ueda/Erickson dialect reconciliation; qualified review of labialized onset Ukrainian rendering; independent IPA/audio gold; full lexical/contextual tone implementation.
+
 ## Documentation closeout checkpoint — 2026-11-17
 
 - Latest fully verified main before this final status-only documentation sync: `7b480dc22c82d21d57eff63513aac336cd42b087`; exact-main Verify #4649 / [run 44088320092 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/44088320092). Test totals: 359 Python, 205 browser-engine, 30 Chromium UI; all configured schema/evidence, external-G2P, build, reproducibility and built-page checks passed.
