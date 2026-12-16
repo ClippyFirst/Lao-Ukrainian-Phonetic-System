@@ -30,11 +30,16 @@ def test_tone_rhyme_evidence_keeps_five_and_six_tone_sources_separate():
 def test_tone_rhyme_rows_resolve_to_registered_primary_sources():
     matrix = json.loads(TONE.read_text(encoding="utf-8"))
     with (ROOT / "data" / "evidence" / "sources.csv").open(encoding="utf-8", newline="") as f:
-        source_ids = {row["source_id"] for row in csv.DictReader(f)}
+        sources = {row["source_id"]: row for row in csv.DictReader(f)}
     used = {row["source_id"] for row in matrix["evidence_layers"]}
     used.update(row["source_id"] for row in matrix["phonotactic_constraints"])
     assert used == {"SRC-UEDA", "SRC-ERICKSON-LAO-2001"}
-    assert used <= source_ids
+    assert used <= set(sources)
+    erickson = sources["SRC-ERICKSON-LAO-2001"]
+    assert erickson["year"] == "2001"
+    assert erickson["type"] == "conference_proceedings_chapter"
+    assert erickson["url"].endswith("/pdf4/erickson2001origins.pdf")
+    assert "pp. 135–148" in erickson["scope"]
 
 
 def test_labialization_policy_preserves_segment_count_and_withholds_unit_targets():
