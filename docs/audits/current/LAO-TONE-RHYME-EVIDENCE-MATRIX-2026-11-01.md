@@ -135,3 +135,11 @@ The 2017 Lao Script Generation Panel proposal for the ICANN Lao Root Zone LGR pr
 Interpretation: this is independent support for keeping ຢ out of the coda mapping. It is not a reason to replace the project's nine-item modern orthographic profile with 14 entries: the ICANN document is a DNS root-zone label specification, has a broader orthographic repertoire that includes ຊ ທ ຟ ສ ລ, and acknowledges simplified/unenforced language spelling restrictions. Preserve separate modern-orthography, DNS-label and historical/loanword profiles. No runtime or inventory changes are authorized by this source alone.
 
 Evidence registry: SRC-ICANN-LAO-PROPOSAL-2017 scope expanded; CLM-LAO-ICANN-CODA-ROLE-SCOPE added; CLM-LAO-ISHIDA-CODA-CHART-CONFLICT now records the independent cross-check.
+
+## Runtime reconciliation — open short rhymes and connected low-rising tone (2026-12-16)
+
+Ueda (1994, pp. 96, 104–110) states that only long vowels and diphthongs form open syllables in the Vientiane profile; short vowels normally require a coda. The runtime previously allowed a short open monophthong to fall through to the generic short/dead classification. It now returns an unresolved syllable type for this environment, so a dead-short tone rule cannot be selected accidentally. The non-final unstressed /a/ minor-syllable exception remains unresolved/context-dependent rather than receiving an invented lexical tone.
+
+For connected speech, connected_speech_tone_variants exposes the source-reported [24], [23] and [22] alternatives only when the caller explicitly supplies non_final_connected=True and the lexical tone is low-rising. It does not select one contour, change the five-category lexical inventory, or infer connected context from orthography.
+
+Acceptance still requires lexical probes and consented acoustic evidence for exact tone × rhyme cells, as well as dialect/lexeme reconciliation for labialized onsets.

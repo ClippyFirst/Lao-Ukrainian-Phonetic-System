@@ -102,9 +102,10 @@ class TestToneRuleRegistry(unittest.TestCase):
         for row in self.rules:
             length = row["length"] if row["length"] != "*" else "long"
             syllable_type = row["syllable_type"]
-            coda = "ກ" if syllable_type == "dead" and length == "long" else None
-            if syllable_type == "dead" and length == "short":
-                coda = None
+            # A checked/dead rhyme requires an actual stop/glottal coda
+            # for both short and long nuclei; open short monophthongs are
+            # intentionally unresolved in the Vientiane profile.
+            coda = "ກ" if syllable_type == "dead" else None
             vowel = {"length": length, "ipa": "aː" if length == "long" else "a"}
             tone, status, matched_rules = determine_tone(
                 "ກ",
@@ -139,7 +140,7 @@ class TestToneRuleRegistry(unittest.TestCase):
                     coda = None
                     if syllable_type == "live" and length == "short":
                         coda = "ງ"
-                    elif syllable_type == "dead" and length == "long":
+                    elif syllable_type == "dead":
                         coda = "ກ"
                     vowel = {"length": length, "ipa": "aː" if length == "long" else "a"}
                     for mark_name, mark_grapheme in mark_graphemes.items():

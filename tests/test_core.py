@@ -65,9 +65,11 @@ class TestCore(unittest.TestCase):
         self.assertEqual(analyze("ຂົງ").syllables[0].tone, "low-rising")
         self.assertEqual(analyze("ຂູງ").syllables[0].tone, "low-rising")
 
-        # Low-class short open/dead syllables and live mai-ek syllables
-        # are high-mid; do not retune these from conflicting dictionary rows.
-        self.assertEqual(analyze("ຄະ").syllables[0].tone, "high-mid")
+        # A short open monophthong is not a checked/dead rhyme; withhold
+        # tone unless the explicitly recognized non-final minor /a/ context
+        # applies. A short checked rhyme still selects the dead-short row.
+        self.assertIsNone(analyze("ຄະ").syllables[0].tone)
+        self.assertEqual(analyze("ຄັກ").syllables[0].tone, "high-mid")
         self.assertEqual(analyze("ຄີ່").syllables[0].tone, "high-mid")
 
     def test_initial_open_short_a_potential_minor_syllable_withholds_tone(self):
@@ -85,18 +87,21 @@ class TestCore(unittest.TestCase):
         self.assertNotIn("VNT-L-DEAD-SHORT-NONE", first.phonetic_result.provenance)
         self.assertEqual(second.tone, "high-rising")
 
-    def test_monosyllabic_open_short_a_keeps_its_lexical_tone(self):
-        self.assertEqual(analyze("ຄະ").syllables[0].tone, "high-mid")
+    def test_monosyllabic_open_short_a_withholds_unsupported_tone(self):
+        syllable = analyze("ຄະ").syllables[0]
+        self.assertIsNone(syllable.tone)
+        self.assertIsNone(syllable.tone_contour)
+        self.assertEqual(syllable.status, "ANALYSIS DEPENDENT")
 
     def test_initial_open_short_a_without_major_weight_does_not_trigger_minor_candidate(self):
         result = analyze("ຄະຄະ")
         self.assertEqual(len(result.syllables), 2)
-        self.assertEqual(result.syllables[0].tone, "high-mid")
+        self.assertIsNone(result.syllables[0].tone)
 
     def test_potential_minor_selector_does_not_cross_explicit_space(self):
         result = analyze("ຄະ ຄາ")
         self.assertEqual(len(result.syllables), 2)
-        self.assertEqual(result.syllables[0].tone, "high-mid")
+        self.assertIsNone(result.syllables[0].tone)
         self.assertNotIn(
             "VNT-POTENTIAL-MINOR-OPEN-A-UNRESOLVED",
             result.syllables[0].rules,
@@ -106,7 +111,7 @@ class TestCore(unittest.TestCase):
         result = analyze("ຄະ\u200bຄາ")
         self.assertNotEqual(result.status, "INVALID")
         self.assertEqual(len(result.syllables), 2)
-        self.assertEqual(result.syllables[0].tone, "high-mid")
+        self.assertIsNone(result.syllables[0].tone)
         self.assertNotIn("VNT-POTENTIAL-MINOR-OPEN-A-UNRESOLVED", result.syllables[0].rules)
 
     def test_potential_minor_selector_does_not_override_uncertain_onset(self):

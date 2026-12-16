@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from lao_ukrainian.data import load_registry
 from lao_ukrainian.parser import parse_syllable
-from lao_ukrainian.phonology import classify_syllable_type, phonologize
+from lao_ukrainian.phonology import classify_syllable_type, connected_speech_tone_variants, phonologize
 from lao_ukrainian.phonetic_result import from_phonology
 from lao_ukrainian.target import practical_from_ipa, rank_ukrainian_candidates
 from pathlib import Path
@@ -52,6 +52,35 @@ class ToneRuleContractTests(unittest.TestCase):
                 }
                 self.assertTrue(source_ids, row["evidence_id"])
                 self.assertLessEqual(source_ids, self.sources)
+
+    def test_short_open_monophthong_is_not_misclassified_as_checked(self):
+        registry = load_registry()
+        parsed = parse_syllable("ກະ", registry)
+        self.assertIsNotNone(parsed["vowel"])
+        self.assertEqual(parsed["vowel"]["length"], "short")
+        self.assertIsNone(classify_syllable_type(parsed["vowel"], None, registry))
+        _ipa, rules, status, tone = phonologize(parsed, registry)
+        self.assertIsNone(tone)
+        self.assertEqual(status, "ANALYSIS DEPENDENT")
+        self.assertEqual(rules, ["TONE-NOT-ESTABLISHED-FOR-COMBINATION"])
+
+    def test_long_open_and_short_checked_rhymes_keep_their_distinct_classes(self):
+        registry = load_registry()
+        long_open = parse_syllable("ກາ", registry)
+        short_checked = parse_syllable("ກັກ", registry)
+        self.assertEqual(classify_syllable_type(long_open["vowel"], None, registry), "live")
+        self.assertEqual(classify_syllable_type(short_checked["vowel"], short_checked["coda"], registry), "dead")
+
+    def test_connected_speech_variants_preserve_lexical_tone_category(self):
+        self.assertEqual(
+            connected_speech_tone_variants("low-rising", non_final_connected=True),
+            ("˨˦", "˨˧", "˨˨"),
+        )
+        self.assertEqual(connected_speech_tone_variants("low-rising"), ())
+        self.assertEqual(
+            connected_speech_tone_variants("high-rising", non_final_connected=True),
+            (),
+        )
 
     def test_phonology_reuses_supplied_registry_without_reloading_csv(self):
         registry = load_registry()
