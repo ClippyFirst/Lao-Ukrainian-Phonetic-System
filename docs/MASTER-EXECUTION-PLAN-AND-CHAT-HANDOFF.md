@@ -5737,3 +5737,11 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Evidence state: Yanagimura's 25 ordered tone-pair contextual register, Cole's four lexical probes, Ueda's nine lexical examples and Erickson (2001) bibliographic correction are integrated. They remain bounded source evidence, not a complete lexical tone × vowel × quantity × coda matrix or a surface-contour predictor. Project IPA and Ukrainian outputs remain withheld for these evidence rows.
 - Remaining acceptance: balanced, rights-cleared lexical coverage by rhyme/quantity/coda; source-specific dialect reconciliation; validated connected-speech contour prediction; specialist-adjudicated Ukrainian labialized-onset policy; independent IPA/audio gold; and exact orthographic source-role derivation. Local tests were not run in this connector-only environment; the hosted main workflow is the available verification evidence.
 - Readiness: engineering-verified partial research prototype, not a linguistically validated/release-ready transcription system.
+
+
+## Vientiane Lao additional-source search closeout — 2026-12-16
+
+- A focused search of Ueda (1994), Yanagimura (2011/2013), Osatananda (1997), Enfield's Lao conversation corpus and recent Lao speech resources found no additional source-located, rights-cleared Vientiane lexical/audio corpus that fills the remaining acceptance criteria.
+- Ueda's live/checked distribution is already represented in `tone_rhyme_evidence.json`: live rhymes permit all five tones; long checked rhymes two falling tones; short checked rhymes high-rising and high-mid. This is one Haysok informant's source analysis, not a complete lexical inventory.
+- Enfield (2015) provides conversational repair/particle context but not confirmed Vientiane provenance or tone-aligned phonetic measures. MekongPhon (2026) has 367k Lao orthography–IPA pairs but dialect subset, speaker/style metadata, tone/length convention, audio and exact data license remain unverified from the available paper description. No new lexical IPA values were imported.
+- **Status unchanged:** lexical tone × vowel × quantity × coda PARTIAL; contextual surface contour predictor PARTIAL; Vientiane conversation/focus/particle phonetics PARTIAL; Ukrainian /Cʷ/ adaptation specialist review required; independent IPA gold DEFERRED. PR #145 remains untouched.
