@@ -5639,3 +5639,12 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Corrected `tests/test_mekongphon_cli.py`: the existing `--to-ukrainian` rejection test had been indented beneath the `if __name__ == "__main__": unittest.main()` guard, after the runner invocation, so pytest did not collect it. The test now belongs to `MekongPhonCliTests` and covers rejection for `rules`, `hybrid-v2` and `meta-hybrid-v3`.
 - Exact PR-head Verify [49748592300 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49748592300) on `157d830c728e902ac446e8c2ee27e512a4e018b4`; Python tests, repository/evidence audit, external-G2P CLI validation, browser-engine tests, build, generated-data reproducibility, Chromium UI and built-page/asset checks all passed.
 - Runtime behavior and architecture unchanged: deterministic `rules` remains the default; MekongPhon stage-one IPA remains explicit; no neural-first CLI default or browser inference contract change.
+
+
+## Unknown-coda tone withholding — 2026-12-16
+
+- Starting main: `719cec16ad43140561bd88e2bf41eb9d9f99bcc9`; implementation PR [#312](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/312) merged as `aff67c65a2d4604e2fdfd55e0cb3ef532d41106d`.
+- `classify_syllable_type` now returns unresolved when a written coda is absent from the consonant registry, has no IPA final, or has a final outside the explicitly modeled stop/glottal and sonorant sets. It no longer falls through and treats such an input as an open rhyme.
+- Regression test covers an unknown coda and a registry coda whose final is unclassified; both must yield no tone and `TONE-NOT-ESTABLISHED-FOR-COMBINATION`.
+- Exact PR-head Verify run [49805446551 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49805446551); deterministic rule-profile benchmark [49805446644 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49805446644). No phonological rule or IPA value was added.
+- This closes the implementation fail-open defect only. Full lexical tone × rhyme coverage, contextual contour prediction and Ukrainian labialization policy remain PARTIAL / evidence-limited. Independent IPA gold/audio adjudication remains DEFERRED / OUT OF SCOPE.
