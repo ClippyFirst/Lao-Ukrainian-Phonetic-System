@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/blob/main/schemas/lao-ueda-lexical-tone-rhyme-probes.schema.json",
+  "title": "Ueda (1994) Lao lexical tone-rhyme probes",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "source",
+    "examples",
+    "coverage",
+    "runtime_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lao-ueda-lexical-tone-rhyme-probes/v1"
+    },
+    "status": {
+      "const": "SOURCE_REPORTED_LEXICAL_EXAMPLES_NOT_PROJECT_IPA_GOLD"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "citation",
+        "url",
+        "inspected_version",
+        "profile",
+        "transcription",
+        "rights",
+        "speaker_count",
+        "speaker_age_years",
+        "speaker_sex",
+        "locality"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "SRC-UEDA"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "inspected_version": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "transcription": {
+          "type": "string"
+        },
+        "rights": {
+          "type": "string"
+        },
+        "speaker_count": {
+          "const": 1
+        },
+        "speaker_age_years": {
+          "const": 46
+        },
+        "speaker_sex": {
+          "const": "female"
+        },
+        "locality": {
+          "const": "Haysok, central Vientiane"
+        }
+      },
+      "additionalProperties": false
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source_form",
+          "gloss",
+          "onset",
+          "nucleus",
+          "quantity",
+          "coda",
+          "rhyme_shape",
+          "rhyme_class",
+          "tone_category",
+          "source_contour",
+          "source_locator",
+          "project_ipa",
+          "ukrainian_adaptation",
+          "runtime_eligible"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source_form": {
+            "type": "string"
+          },
+          "gloss": {
+            "type": "string"
+          },
+          "onset": {
+            "type": "string"
+          },
+          "nucleus": {
+            "type": "string"
+          },
+          "quantity": {
+            "enum": [
+              "short",
+              "long"
+            ]
+          },
+          "coda": {
+            "type": "string"
+          },
+          "rhyme_shape": {
+            "enum": [
+              "CVV",
+              "CVVN",
+              "CVVC",
+              "CVC"
+            ]
+          },
+          "rhyme_class": {
+            "enum": [
+              "plain",
+              "checked"
+            ]
+          },
+          "tone_category": {
+            "enum": [
+              "low-rising",
+              "high-rising",
+              "high-mid",
+              "low-falling",
+              "high-falling"
+            ]
+          },
+          "source_contour": {
+            "enum": [
+              "[24]",
+              "[34]",
+              "[33]",
+              "[21]",
+              "[52]"
+            ]
+          },
+          "source_locator": {
+            "type": "string"
+          },
+          "project_ipa": {
+            "type": "null"
+          },
+          "ukrainian_adaptation": {
+            "type": "null"
+          },
+          "runtime_eligible": {
+            "const": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "tone_categories",
+        "plain_rhyme_examples",
+        "checked_long_examples",
+        "checked_short_examples",
+        "interpretation"
+      ],
+      "properties": {
+        "tone_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "plain_rhyme_examples": {
+          "const": 5
+        },
+        "checked_long_examples": {
+          "const": 2
+        },
+        "checked_short_examples": {
+          "const": 2
+        },
+        "interpretation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtime_policy": {
+      "type": "object",
+      "required": [
+        "automatic_tone_assignment",
+        "automatic_surface_contour_selection",
+        "project_ipa_gold",
+        "ukrainian_mapping",
+        "allowed_use"
+      ],
+      "properties": {
+        "automatic_tone_assignment": {
+          "const": false
+        },
+        "automatic_surface_contour_selection": {
+          "const": false
+        },
+        "project_ipa_gold": {
+          "const": false
+        },
+        "ukrainian_mapping": {
+          "const": false
+        },
+        "allowed_use": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

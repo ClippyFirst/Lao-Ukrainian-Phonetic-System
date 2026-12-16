@@ -1152,3 +1152,10 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - **DONE_VERIFIED:** PR #318 merged as `7ed2980e386e9e7d9d2dc4f9eccca36764c661c6`; exact-head Verify [49823532871 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49823532871).
 - **PARTIAL:** four source-located pairs do not create a complete lexical tone × vowel × quantity × coda matrix. Five Osatananda distribution statements remain secondary reports via Cole; direct dissertation inspection is still required.
 - No IPA gold, runtime tone rule or Ukrainian mapping was introduced.
+
+
+## 2026-12-16 — Ueda (1994) lexical tone-rhyme probe extraction
+
+- **DONE_VERIFIED (bounded source extraction):** nine lexical examples from printed pp.107–108 are recorded with tone category, rhyme class, quantity, coda, source contour and page locator; JSON Schema and tests validate the register and source linkage.
+- **PARTIAL:** the examples instantiate all five basic Ueda tone labels and include long/short checked rhymes, but they do not balance vowel quality × quantity × coda × tone or represent a multi-speaker sample.
+- **No runtime promotion:** project IPA, Ukrainian adaptation and automatic tone/surface-contour selection remain null/false. The complete lexical matrix remains TODO/evidence-limited.
