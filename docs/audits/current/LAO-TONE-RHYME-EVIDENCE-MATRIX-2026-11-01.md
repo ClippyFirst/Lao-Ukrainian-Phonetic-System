@@ -200,3 +200,7 @@ The existing contextual-tone research note is now backed by `data/lao/connected_
 - **Notation:** source labels T1–T5 and numeric contour values are not normalized to Ueda's five categories. No contour selection or IPA/Ukrainian runtime mapping is authorized.
 
 Source: Yanagimura, *Contextual Tonal Variations in Vientiane Lao*, Journal of Mekong Societies 7(1), 1–16 (2011 issue; online record dated 2013), §§2–3, Tables 1–2, Figures 1–2.
+
+## 2026-12-16 — Yanagimura contextual-tone evidence merge
+
+PR [#317](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/317) merged as `4312ba55eb113dbd6fc14f8947aea13de9b9d9a2`; exact-head Verify [49821116595](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49821116595) passed. The 25 ordered-pair source register, 4-speaker/600-collected/568-analyzed sample metadata and aggregate carryover/anticipatory findings are now machine-readable and tested. This closes source-evidence engineering only. No per-pair contour predictor, lexical/rime cells, runtime tone selector or Ukrainian mapping was added. The complete lexical tone × vowel × length × coda matrix remains PARTIAL.
