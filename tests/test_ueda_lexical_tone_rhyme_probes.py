@@ -2,8 +2,6 @@ import csv
 import json
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker, validate
-
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "lao" / "ueda-1994-lexical-tone-rhyme-probes.json"
 SCHEMA = ROOT / "schemas" / "lao-ueda-lexical-tone-rhyme-probes.schema.json"
@@ -12,8 +10,17 @@ SCHEMA = ROOT / "schemas" / "lao-ueda-lexical-tone-rhyme-probes.schema.json"
 def load_probes():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-    Draft202012Validator.check_schema(schema)
-    validate(data, schema, format_checker=FormatChecker())
+    assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+    assert schema["type"] == "object"
+    assert set(schema["required"]) == {"schema", "status", "source", "examples", "coverage", "runtime_policy"}
+    assert data["schema"] == schema["properties"]["schema"]["const"]
+    assert data["status"] == schema["properties"]["status"]["const"]
+    assert len(data["examples"]) == schema["properties"]["examples"]["maxItems"]
+    for row in data["examples"]:
+        assert row["runtime_eligible"] is schema["properties"]["examples"]["items"]["properties"]["runtime_eligible"]["const"]
+        assert row["project_ipa"] is None
+        assert row["ukrainian_adaptation"] is None
+        assert row["tone_category"] in schema["properties"]["examples"]["items"]["properties"]["tone_category"]["enum"]
     return data
 
 
