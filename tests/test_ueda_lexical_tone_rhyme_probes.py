@@ -1,0 +1,52 @@
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker, validate
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "lao" / "ueda-1994-lexical-tone-rhyme-probes.json"
+SCHEMA = ROOT / "schemas" / "lao-ueda-lexical-tone-rhyme-probes.schema.json"
+
+
+def load_probes():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validate(data, schema, format_checker=FormatChecker())
+    return data
+
+
+def test_ueda_lexical_probes_cover_all_five_tone_labels_and_rhyme_classes():
+    data = load_probes()
+    rows = data["examples"]
+    assert len(rows) == 9
+    assert {row["tone_category"] for row in rows} == {
+        "low-rising", "high-rising", "high-mid", "low-falling", "high-falling"
+    }
+    assert sum(row["rhyme_class"] == "plain" for row in rows) == 5
+    assert sum(row["rhyme_class"] == "checked" and row["quantity"] == "long" for row in rows) == 2
+    assert sum(row["rhyme_class"] == "checked" and row["quantity"] == "short" for row in rows) == 2
+    assert len({row["id"] for row in rows}) == 9
+    assert all(row["source_id"] if "source_id" in row else True for row in rows)
+    assert all(row["project_ipa"] is None for row in rows)
+    assert all(row["ukrainian_adaptation"] is None for row in rows)
+    assert all(row["runtime_eligible"] is False for row in rows)
+
+
+def test_ueda_examples_preserve_profile_and_source_locators():
+    data = load_probes()
+    assert data["source"]["source_id"] == "SRC-UEDA"
+    assert "one 46-year-old Haysok" in data["source"]["profile"]
+    assert all("printed p.10" not in row["source_locator"] for row in data["examples"])
+    assert all("printed p.107" in row["source_locator"] or "printed p.108" in row["source_locator"] for row in data["examples"])
+    assert data["coverage"]["tone_categories"] == [
+        "low-rising", "high-rising", "high-mid", "low-falling", "high-falling"
+    ]
+
+
+def test_ueda_probes_do_not_promote_a_runtime_tone_or_surface_contour_rule():
+    policy = load_probes()["runtime_policy"]
+    assert policy["automatic_tone_assignment"] is False
+    assert policy["automatic_surface_contour_selection"] is False
+    assert policy["project_ipa_gold"] is False
+    assert policy["ukrainian_mapping"] is False
