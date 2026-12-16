@@ -6,9 +6,13 @@
     "citation": "Reiko Ueda (1994), The Phonology of the Vientiane Dialect of Lao, Gengo Kenkyu 106, 95–115.",
     "url": "https://doi.org/10.11435/gengo1939.1994.106_95",
     "inspected_version": "J-STAGE full PDF; printed pp.106–108 inspected as page images",
-    "profile": "One 46-year-old Haysok, central Vientiane informant; Ueda's five-tone basic system.",
+    "profile": "One 46-year-old female informant from Haysok, central Vientiane.",
     "transcription": "Source romanized lexical forms and source tone labels are retained. Numeric contours are Ueda's five-level notation, not normalized into project IPA.",
-    "rights": "Factual lexical examples and brief glosses are recorded with citation and page locators; source page images, recordings and tables are not redistributed."
+    "rights": "Factual lexical examples and brief glosses are recorded with citation and page locators; source page images, recordings and tables are not redistributed.",
+    "speaker_count": 1,
+    "speaker_age_years": 46,
+    "speaker_sex": "female",
+    "locality": "Haysok, central Vientiane"
   },
   "examples": [
     {
