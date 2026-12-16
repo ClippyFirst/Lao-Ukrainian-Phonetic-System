@@ -50,7 +50,7 @@ Do not infer tone-by-coda restrictions from Lao orthographic tone marks alone. O
 
 ## Labialized onsets and Ukrainian adaptation
 
-Erickson (2001), [“On the Origins of Labialized Consonants in Lao”](https://sealang.net/sala/archives/pdf8/erickson2001origins.pdf), argues that labialized consonants pattern as unit phonemes rather than consonant–glide sequences. The paper reports restricted distribution, including absence before rounded vowels. Its six-tone discussion cites a different descriptive tradition; do not merge that account into Ueda's five-category central Vientiane profile without dialect reconciliation.
+Erickson (2001), [“On the Origins of Labialized Consonants in Lao”](https://sealang.net/sala/archives/pdf4/erickson2001origins.pdf), argues that labialized consonants pattern as unit phonemes rather than consonant–glide sequences. The paper reports restricted distribution, including absence before rounded vowels. Its six-tone discussion cites a different descriptive tradition; do not merge that account into Ueda's five-category central Vientiane profile without dialect reconciliation.
 
 | Analysis | Ukrainian adapter status | Decision |
 |---|---|---|
@@ -230,3 +230,8 @@ The J-STAGE full PDF was inspected as page images for printed pp.107–108. Nine
 - Short checked rhymes: high-rising /hét/ and high-mid /hèt/.
 
 The register preserves Ueda's source romanization, tone labels and numeric five-level contours. It does not normalize the source's bracketed phonetic forms into project IPA. The sample remains one 46-year-old Haysok informant and nine examples, not a balanced lexical tone × vowel × length × coda inventory. No runtime tone assignment, connected-speech contour selection or Ukrainian adaptation is enabled. The remaining lexical matrix requires more source-located words for each vowel and coda combination, with dialect/speaker metadata and independent adjudication.
+
+
+## 2026-12-16 — Erickson (2001) bibliographic correction
+
+The earlier source registry date 1996 was incorrect. The paper is Blaine Erickson (2001), “On the Origins of Labialized Consonants in Lao,” in *Papers from the Sixth Annual Meeting of the Southeast Asian Linguistic Society*, edited by Karen L. Adams and Thomas John Hudak, pp. 135–148 (Arizona State University, Program for Southeast Asian Studies). The SEALang proceedings record and Glottolog reference 100856 agree on 2001. The source ID is now `SRC-ERICKSON-LAO-2001`, and the canonical SEALang PDF URL is used. This changes bibliographic metadata only; the unit-labialized-phoneme analysis remains source-scoped and in conflict with Ueda's treatment of the examined written C+w forms. No Ukrainian mapping is promoted.
