@@ -9,14 +9,21 @@ def classify_syllable_type(vowel, coda, registry=None):
     In the Vientiane-oriented model, stop/glottal finals and short
     monophthongs are dead. Long monophthongs, diphthong rhymes and
     sonorant-final rhymes are live; vowel length alone is not enough to
-    classify an open diphthong or a nasal-final AM rhyme.
+    classify an open diphthong or a nasal-final AM rhyme. An unclassified
+    written coda is not treated as an open syllable.
     """
     r=registry if registry is not None else load_registry()
     if coda:
-        cr=r["consonants"].get(coda,{})
-        final=cr.get("ipa_final")
+        cr=r["consonants"].get(coda)
+        # A present but unclassified coda is not evidence for either the
+        # live or checked rhyme class. Do not fall through to open-rhyme
+        # classification, which could otherwise select a lexical tone rule.
+        if not cr or not cr.get("ipa_final"):
+            return None
+        final=cr["ipa_final"]
         if final in {"p","t","k","ʔ"}: return "dead"
         if final in {"m","n","ŋ","w","j","l","r"}: return "live"
+        return None
     if vowel:
         # A diphthong is a VV rhyme and can form an open/live syllable even
         # when its registry length label is "short". AM already contains a
