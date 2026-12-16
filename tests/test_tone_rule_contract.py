@@ -159,6 +159,34 @@ class ToneRuleContractTests(unittest.TestCase):
                 self.assertEqual(status, "ANALYSIS DEPENDENT")
                 self.assertEqual(rules, ["TONE-NOT-ESTABLISHED-FOR-COMBINATION"])
 
+    def test_unresolved_rhyme_cannot_match_a_wildcard_tone_rule(self):
+        registry = load_registry()
+        wildcard_rule = {
+            "rule_id": "TEST-UNSAFE-WILDCARD",
+            "class": "high",
+            "syllable_type": "*",
+            "length": "*",
+            "tone_mark": "none",
+            "tone": "low-rising",
+            "status": "well-supported",
+        }
+        custom_registry = {
+            **registry,
+            "tone_rules": [*registry["tone_rules"], wildcard_rule],
+        }
+        unresolved_cases = (
+            ({"length": "long", "ipa": "aː"}, "?"),
+            ({"length": "short", "ipa": "a"}, None),
+        )
+        for vowel, coda in unresolved_cases:
+            with self.subTest(vowel=vowel, coda=coda):
+                tone, status, rules = determine_tone(
+                    "ຂ", vowel, coda, None, registry=custom_registry
+                )
+                self.assertIsNone(tone)
+                self.assertEqual(status, "ANALYSIS DEPENDENT")
+                self.assertEqual(rules, ["TONE-NOT-ESTABLISHED-FOR-COMBINATION"])
+
 
 if __name__ == "__main__":
     unittest.main()
