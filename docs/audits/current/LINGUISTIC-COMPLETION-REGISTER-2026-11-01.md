@@ -1213,3 +1213,13 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 | LAO-LDC-BABEL-ACOUSTIC-PILOT-001 | BLOCKED (data access) | Acceptance: obtain a suitable signed LDC agreement and corpus delivery; inspect manifest and speaker/transcript/audio linkage; annotate a stratified Vientiane pilot with speaker-, lexical-, rhyme-, tone- and context-linked F0/duration/voice-quality measurements; complete specialist review. No runtime rule or IPA gold until that evidence exists. |
 
 The six-tone LSP database analysis is retained separately from Ueda's five-tone account. No tone-system merger, lexical IPA inference, raw data copy, or runtime change is permitted by this source review.
+
+
+## LDC2017S08 evidence registry verification — 2026-12-17
+
+| Checkpoint | Status | Evidence |
+|---|---|---|
+| LAO-LDC-BABEL-REGISTRY-TESTS-001 | DONE_VERIFIED | Evidence/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53`; Verify [49925067625 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49925067625). Registry audit, Python tests, generated-data checks, browser-engine tests and Chromium UI tests passed. |
+| LAO-LDC-BABEL-LOCAL-TEST-001 | BLOCKED | Local clone and pytest command could not start because DNS resolution for github.com failed; hosted CI is the available verification. |
+
+Final PR branch head after the documentation-only handoff note: `f39df5deb69d7f083f53da6d6a5af13a36742282`. No runtime code or test changes followed the passing evidence/test commit.

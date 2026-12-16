@@ -307,3 +307,6 @@ The already-registered LDC2017S08 source is a meaningful candidate for future co
 **Permitted next research step:** after licensed acquisition, privately inspect the package manifest and speaker/demographics files, verify the X-SAMPA and orthographic transcript tiers, align a small balanced sample to audio, then measure F0 and duration by speaker, lexical item, rhyme/coda, tone and discourse position. Preserve raw files outside this public repository and publish only outputs explicitly allowed by the agreement.
 
 **Current matrix status remains PARTIAL:** the LDC corpus is an audio candidate with potentially useful word-level phonemic metadata, not a complete lexical tone × vowel length × coda × speaker × prosodic-position matrix and not an independently adjudicated IPA gold set.
+
+
+**Verification closeout:** LDC source/claim/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53` passed exact-head Verify [49925067625 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49925067625). Final branch head `f39df5deb69d7f083f53da6d6a5af13a36742282` contains only a subsequent handoff provenance note; no runtime or evidence/test content changed after the passing commit. Local pytest was blocked by DNS failure resolving github.com.
