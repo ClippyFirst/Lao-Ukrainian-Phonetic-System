@@ -158,3 +158,10 @@ Ueda (1994, pp. 96, 104–110) states that only long vowels and diphthongs form 
 For connected speech, connected_speech_tone_variants exposes the source-reported [24], [23] and [22] alternatives only when the caller explicitly supplies non_final_connected=True and the lexical tone is low-rising. It does not select one contour, change the five-category lexical inventory, or infer connected context from orthography.
 
 Acceptance still requires lexical probes and consented acoustic evidence for exact tone × rhyme cells, as well as dialect/lexeme reconciliation for labialized onsets.
+
+
+## 2026-12-16 — fail-closed handling of unknown codas
+
+The Lao tone selector now refuses to classify a syllable as open/live when a written coda is present but has no registered final realization, or when its final is outside the explicitly modeled stop/glottal and sonorant sets. Previously, such a coda could fall through to vowel-only classification and select an open-rhyme tone rule. The conservative result is now unresolved, with the existing `TONE-NOT-ESTABLISHED-FOR-COMBINATION` diagnostic.
+
+Regression test: unknown coda and known grapheme with empty `ipa_final` both return no syllable type and no lexical tone. This is a guard against unsupported inference, not a new Lao phonological claim. PR #312 merged as `aff67c65a2d4604e2fdfd55e0cb3ef532d41106d`; exact PR-head Verify 49805446551 and deterministic rule-profile benchmark 49805446644 passed.
