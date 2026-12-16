@@ -5613,3 +5613,10 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Added regressions for open short, open long, short checked, and connected low-rising alternatives. Exact PR-head CI: Verify run 49736618927 SUCCESS (Python test job) and MekongPhon deterministic profile benchmark run 49736618828 SUCCESS on b8e9deefbd9d293e5da35f2255be2983cc40ae81. The subsequent documentation sync is verification-only.
 - Still PARTIAL: no complete lexical tone × rhyme table, measured contour model, automatic connected-speech context selector, disputed onset/coda resolution, or Ukrainian policy for unit labialized consonants. Ueda's Vientiane five-tone analysis and Erickson's separate six-tone/labialized-unit analysis remain distinct.
 - No audio/IPA gold was fabricated. Readiness remains an engineering-verified partial research prototype.
+
+## Post-merge verification — 2026-12-16
+
+- PR #307 merged as 5118d8cd7b18861898b619a53e5d5ccd9563c88c. PR-head Verify 49736618927 and deterministic profile benchmark 49736618828 passed on the pre-closeout head; final PR-head Verify 49736802544 and deterministic profile benchmark 49736802638 also passed after the verification-note sync.
+- Exact merged-main Verify 49737021733 SUCCESS; MekongPhon deterministic rule-profile benchmark 49737021640 SUCCESS; MekongPhon three-engine benchmark 49737021670 SUCCESS; HVULao 1k three-engine stress benchmark 49737021731 SUCCESS; Hybrid v2 HVULao 1k stress benchmark 49737021715 SUCCESS.
+- Exact-head test evidence: 397 Python tests and 30 Chromium UI tests passed. All listed merged-main verification and benchmark jobs completed SUCCESS.
+- Final implementation merge SHA: 5118d8cd7b18861898b619a53e5d5ccd9563c88c. The only remaining open PR is #145, which remains divergent and proposes a neural-first CLI default that conflicts with the deterministic-default contract; it was intentionally left untouched.
