@@ -1,0 +1,135 @@
+{
+  "schema": "lao-tone-rhyme-evidence/v1",
+  "status": "SOURCE_SCOPED_DISTRIBUTIONAL_MATRIX_NOT_LEXICAL_GOLD",
+  "profile_scope": "Ueda (1994) central Vientiane analysis; one 46-year-old Haysok informant. Erickson (1996) is retained as a separate six-tone reference framework, not merged into the Ueda five-tone profile.",
+  "evidence_layers": [
+    {
+      "id": "UEDA-PLAIN-RHYMES-ALL-FIVE",
+      "source_id": "SRC-UEDA",
+      "source_locator": "§5, pp.106–108",
+      "profile": "central Vientiane; Ueda five-tone base",
+      "rhyme_class": "plain",
+      "vowel_quantity": "long vowel/diphthong OR short vowel + sonorant/glide coda",
+      "coda_classes": [
+        "none with long vowel/diphthong",
+        "/m/",
+        "/n/",
+        "/ŋ/",
+        "/j/",
+        "/w/"
+      ],
+      "tone_categories": [
+        "low-rising",
+        "high-rising",
+        "high-mid",
+        "low-falling",
+        "high-falling"
+      ],
+      "status": "SOURCE_REPORTED"
+    },
+    {
+      "id": "UEDA-CHECKED-LONG-ONLY-FALLING",
+      "source_id": "SRC-UEDA",
+      "source_locator": "§5, pp.106–107",
+      "profile": "central Vientiane; Ueda five-tone base",
+      "rhyme_class": "checked",
+      "vowel_quantity": "long vowel/diphthong + stop or glottal coda",
+      "coda_classes": [
+        "/p/",
+        "/t/",
+        "/k/",
+        "/ʔ/"
+      ],
+      "tone_categories": [
+        "low-falling",
+        "high-falling"
+      ],
+      "status": "SOURCE_REPORTED"
+    },
+    {
+      "id": "UEDA-CHECKED-SHORT-RISING-LEVEL",
+      "source_id": "SRC-UEDA",
+      "source_locator": "§5, pp.106–107",
+      "profile": "central Vientiane; Ueda five-tone base",
+      "rhyme_class": "checked",
+      "vowel_quantity": "short vowel + stop or glottal coda",
+      "coda_classes": [
+        "/p/",
+        "/t/",
+        "/k/",
+        "/ʔ/"
+      ],
+      "tone_categories": [
+        "high-rising",
+        "high-mid"
+      ],
+      "status": "SOURCE_REPORTED"
+    },
+    {
+      "id": "ERICKSON-SIX-TONE-OPEN",
+      "source_id": "SRC-ERICKSON-LAO-1996",
+      "source_locator": "§2.1, p.136; six-tone reference framework attributed to Morev et al. (1979)",
+      "profile": "Erickson's adopted six-tone reference framework; not Ueda's Vientiane five-tone profile",
+      "rhyme_class": "open",
+      "vowel_quantity": "long vowel/diphthong",
+      "coda_classes": [
+        "none"
+      ],
+      "tone_count": 6,
+      "status": "SEPARATE_SOURCE_ANALYSIS"
+    },
+    {
+      "id": "ERICKSON-SIX-TONE-GLOTTAL",
+      "source_id": "SRC-ERICKSON-LAO-1996",
+      "source_locator": "§2.1, p.136; Morev et al. (1979:20)",
+      "profile": "Erickson's adopted six-tone reference framework; not Ueda's Vientiane five-tone profile",
+      "rhyme_class": "checked",
+      "vowel_quantity": "glottal-stop coda /ʔ/",
+      "coda_classes": [
+        "/ʔ/"
+      ],
+      "tone_count": 2,
+      "status": "SEPARATE_SOURCE_ANALYSIS"
+    },
+    {
+      "id": "ERICKSON-SIX-TONE-OTHER-STOPS",
+      "source_id": "SRC-ERICKSON-LAO-1996",
+      "source_locator": "§2.1, p.136; Morev et al. (1979:20)",
+      "profile": "Erickson's adopted six-tone reference framework; not Ueda's Vientiane five-tone profile",
+      "rhyme_class": "checked",
+      "vowel_quantity": "oral stop coda",
+      "coda_classes": [
+        "/p/",
+        "/t/",
+        "/k/"
+      ],
+      "tone_count": 4,
+      "status": "SEPARATE_SOURCE_ANALYSIS"
+    }
+  ],
+  "phonotactic_constraints": [
+    {
+      "id": "SHORT-OPEN-MONOPHTHONG-WITHHELD",
+      "source_id": "SRC-UEDA",
+      "source_locator": "§1, p.96; §3.2, pp.103–104",
+      "statement": "Short vowels in principle require a coda; only long vowels and diphthongs form ordinary open syllables in this profile.",
+      "exception": "A restricted non-final open /a/ light syllable is separately described as unstressed and tone-neutral in ordinary speech.",
+      "runtime_consequence": "Do not classify a short open monophthong as a regular open/live rhyme."
+    },
+    {
+      "id": "FRONT-VOWEL-CODA-J-RESTRICTION",
+      "source_id": "SRC-UEDA",
+      "source_locator": "§3.2, pp.104–105",
+      "statement": "Front vowels do not occur with coda /j/ in the described Vientiane system.",
+      "runtime_consequence": "Do not synthesize missing vowel × /j/ combinations."
+    },
+    {
+      "id": "BACK-VOWEL-CODA-W-RESTRICTION",
+      "source_id": "SRC-UEDA",
+      "source_locator": "§3.2, pp.104–105",
+      "statement": "Back vowels do not occur with coda /w/ in the described Vientiane system.",
+      "runtime_consequence": "Do not synthesize missing vowel × /w/ combinations."
+    }
+  ],
+  "interpretation_boundary": "These are rhyme-class distributional cells, not lexical examples. They do not complete the lexical tone × vowel quality × length × coda matrix, and do not supply item-level IPA gold or deterministic phrase-level surface contours."
+}
