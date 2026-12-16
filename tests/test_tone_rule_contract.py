@@ -59,7 +59,7 @@ class ToneRuleContractTests(unittest.TestCase):
         self.assertIsNotNone(parsed["vowel"])
         self.assertEqual(parsed["vowel"]["length"], "short")
         self.assertIsNone(classify_syllable_type(parsed["vowel"], None, registry))
-        tone, status, rules = phonologize(parsed, registry)[1:]
+        _ipa, rules, status, tone = phonologize(parsed, registry)
         self.assertIsNone(tone)
         self.assertEqual(status, "ANALYSIS DEPENDENT")
         self.assertEqual(rules, ["TONE-NOT-ESTABLISHED-FOR-COMBINATION"])
