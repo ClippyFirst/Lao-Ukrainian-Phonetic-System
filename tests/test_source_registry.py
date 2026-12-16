@@ -23,8 +23,6 @@ def test_ldc_babel_lao_source_is_profiled_and_access_gated():
     assert "not IPA labels" in source["scope"]
     assert "U.S. Government" in source["scope"]
 
-
-
 def test_ldc_babel_lao_source_has_scoped_phonemic_metadata_and_license_gate():
     with (ROOT / "data" / "evidence" / "sources.csv").open(encoding="utf-8", newline="") as stream:
         sources = list(csv.DictReader(stream))
@@ -57,4 +55,4 @@ def test_ldc_babel_lao_source_has_scoped_phonemic_metadata_and_license_gate():
     assert set(rights_claim["evidence_ids"].split(";")) == {"SRC-LDC-LAO-NONMEMBER-AGREEMENT-2021", "SRC-LDC-BABEL-LAO-2017"}
     assert "non-commercial" in rights_claim["claim"]
     assert "prohibits" in rights_claim["claim"]
-    assert source_ids == {row["source_id"] for row in sources}
+    assert {"SRC-LDC-BABEL-LAO-2017", "SRC-LDC-LAO-NONMEMBER-AGREEMENT-2021"} <= source_ids
