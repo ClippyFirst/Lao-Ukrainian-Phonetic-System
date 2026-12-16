@@ -53,6 +53,24 @@ class ToneRuleContractTests(unittest.TestCase):
                 self.assertTrue(source_ids, row["evidence_id"])
                 self.assertLessEqual(source_ids, self.sources)
 
+    def test_short_open_monophthong_is_not_misclassified_as_checked(self):
+        registry = load_registry()
+        parsed = parse_syllable("ກະ", registry)
+        self.assertIsNotNone(parsed["vowel"])
+        self.assertEqual(parsed["vowel"]["length"], "short")
+        self.assertIsNone(classify_syllable_type(parsed["vowel"], None, registry))
+        tone, status, rules = phonologize(parsed, registry)[1:]
+        self.assertIsNone(tone)
+        self.assertEqual(status, "ANALYSIS DEPENDENT")
+        self.assertEqual(rules, ["TONE-NOT-ESTABLISHED-FOR-COMBINATION"])
+
+    def test_long_open_and_short_checked_rhymes_keep_their_distinct_classes(self):
+        registry = load_registry()
+        long_open = parse_syllable("ກາ", registry)
+        short_checked = parse_syllable("ກັກ", registry)
+        self.assertEqual(classify_syllable_type(long_open["vowel"], None, registry), "live")
+        self.assertEqual(classify_syllable_type(short_checked["vowel"], short_checked["coda"], registry), "dead")
+
     def test_phonology_reuses_supplied_registry_without_reloading_csv(self):
         registry = load_registry()
         parsed = parse_syllable("ຂາ", registry)
