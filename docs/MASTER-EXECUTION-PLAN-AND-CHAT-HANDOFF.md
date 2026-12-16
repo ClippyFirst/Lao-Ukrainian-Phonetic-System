@@ -5620,3 +5620,12 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Exact merged-main Verify 49737021733 SUCCESS; MekongPhon deterministic rule-profile benchmark 49737021640 SUCCESS; MekongPhon three-engine benchmark 49737021670 SUCCESS; HVULao 1k three-engine stress benchmark 49737021731 SUCCESS; Hybrid v2 HVULao 1k stress benchmark 49737021715 SUCCESS.
 - Exact-head test evidence: 397 Python tests and 30 Chromium UI tests passed. All listed merged-main verification and benchmark jobs completed SUCCESS.
 - Final implementation merge SHA: 5118d8cd7b18861898b619a53e5d5ccd9563c88c. The only remaining open PR is #145, which remains divergent and proposes a neural-first CLI default that conflicts with the deterministic-default contract; it was intentionally left untouched.
+
+
+## Test-discovery closeout — 2026-12-16 (PR #309)
+
+- Starting main: `1980229a595765489adb9f545fa710500139d611`.
+- PR [#309](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/309) merged by squash as `62cc7b69d5084bc010241adb4d7bb0cd8a91f9a7`.
+- Corrected `tests/test_mekongphon_cli.py`: the existing `--to-ukrainian` rejection test had been indented beneath the `if __name__ == "__main__": unittest.main()` guard, after the runner invocation, so pytest did not collect it. The test now belongs to `MekongPhonCliTests` and covers rejection for `rules`, `hybrid-v2` and `meta-hybrid-v3`.
+- Exact PR-head Verify [49748592300 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49748592300) on `157d830c728e902ac446e8c2ee27e512a4e018b4`; Python tests, repository/evidence audit, external-G2P CLI validation, browser-engine tests, build, generated-data reproducibility, Chromium UI and built-page/asset checks all passed.
+- Runtime behavior and architecture unchanged: deterministic `rules` remains the default; MekongPhon stage-one IPA remains explicit; no neural-first CLI default or browser inference contract change.
