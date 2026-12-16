@@ -237,7 +237,7 @@ Preserve `Lao orthography → structural analysis → Lao phonology → typed IP
 **Research evidence artifact:** [Lao tone–rhyme evidence matrix](LAO-TONE-RHYME-EVIDENCE-MATRIX-2026-11-01.md). It records Ueda's central Vientiane five-tone baseline and explicitly marks all unverified tone × rhyme cells; Erickson's labialized consonants remain separate from the Vientiane tone profile.
 
 
-**Source correction:** Erickson's paper is bibliographically 1996 (the SEA-language PDF filename says 2001). Its adopted six-tone/coda analysis is kept separate from Ueda's five-tone central Vientiane baseline. The proposed historical origin of labialized consonants remains tentative.
+**Bibliographic correction (2026-12-16):** Erickson's paper is a 2001 chapter in *Papers from the Sixth Annual Meeting of the Southeast Asian Linguistic Society*, pp. 135–148 (Adams & Hudak, eds.). The earlier 1996 date was incorrect. The year and chapter metadata are verified against the SEALang proceedings record and Glottolog reference 100856. Its adopted six-tone/coda analysis remains separate from Ueda's five-tone central Vientiane baseline; the proposed historical origin of labialized consonants remains tentative.
 
 
 **Full-text evidence update:** Ueda (1994) pp. 96, 100–108, 110–112 now provides a speaker-specific Vientiane tone × rhyme matrix: plain rhymes allow five tones; long checked rhymes allow [21]/[52]; short checked rhymes allow [34]/[33]. A restricted [22] variant overlaps with [24] in some onsets/connected contexts. Ueda's one-informant sample and its conflict with Erickson's labialized-phoneme analysis remain explicit limitations.

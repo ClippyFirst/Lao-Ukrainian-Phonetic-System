@@ -1,7 +1,7 @@
 {
   "schema": "lao-tone-rhyme-evidence/v1",
   "status": "SOURCE_SCOPED_DISTRIBUTIONAL_MATRIX_NOT_LEXICAL_GOLD",
-  "profile_scope": "Ueda (1994) central Vientiane analysis; one 46-year-old Haysok informant. Erickson (1996) is retained as a separate six-tone reference framework, not merged into the Ueda five-tone profile.",
+  "profile_scope": "Ueda (1994) central Vientiane analysis; one 46-year-old Haysok informant. Erickson (2001) is retained as a separate six-tone reference framework, not merged into the Ueda five-tone profile.",
   "evidence_layers": [
     {
       "id": "UEDA-PLAIN-RHYMES-ALL-FIVE",
@@ -67,7 +67,7 @@
     },
     {
       "id": "ERICKSON-SIX-TONE-OPEN",
-      "source_id": "SRC-ERICKSON-LAO-1996",
+      "source_id": "SRC-ERICKSON-LAO-2001",
       "source_locator": "§2.1, p.136; six-tone reference framework attributed to Morev et al. (1979)",
       "profile": "Erickson's adopted six-tone reference framework; not Ueda's Vientiane five-tone profile",
       "rhyme_class": "open",
@@ -80,7 +80,7 @@
     },
     {
       "id": "ERICKSON-SIX-TONE-GLOTTAL",
-      "source_id": "SRC-ERICKSON-LAO-1996",
+      "source_id": "SRC-ERICKSON-LAO-2001",
       "source_locator": "§2.1, p.136; Morev et al. (1979:20)",
       "profile": "Erickson's adopted six-tone reference framework; not Ueda's Vientiane five-tone profile",
       "rhyme_class": "checked",
@@ -93,7 +93,7 @@
     },
     {
       "id": "ERICKSON-SIX-TONE-OTHER-STOPS",
-      "source_id": "SRC-ERICKSON-LAO-1996",
+      "source_id": "SRC-ERICKSON-LAO-2001",
       "source_locator": "§2.1, p.136; Morev et al. (1979:20)",
       "profile": "Erickson's adopted six-tone reference framework; not Ueda's Vientiane five-tone profile",
       "rhyme_class": "checked",

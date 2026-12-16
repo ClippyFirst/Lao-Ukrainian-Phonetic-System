@@ -37,7 +37,7 @@
           "source_id": {
             "enum": [
               "SRC-UEDA",
-              "SRC-ERICKSON-LAO-1996"
+              "SRC-ERICKSON-LAO-2001"
             ]
           },
           "source_locator": {
