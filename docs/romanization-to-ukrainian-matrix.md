@@ -296,3 +296,12 @@ The code's X9 foreign-consonant set contains ສ but the actual regex admits X9 
 The pinned package source is now retrievable through the GitHub repository API at commit `c2b0f8a94de1bb78a4927086e644ef87b1572c98`; the earlier DNS failure blocked `git clone`, not source inspection through the connector. Direct static review of `Data.pm` confirms the exact pattern boundary: `x8` (ordinary end consonants) excludes ສ, while `x9` includes ສ only through `x9a10_3`, which requires U+0E4C LAO CANCELLATION MARK. The current 2012 Word-source form `ຄຼິສຕຽນ` has no U+0E4C. Thus the pinned regex does not provide an evidenced unmarked ສ coda role for this Note 10 case. `get_syllables()` silently drops non-syllable material; `get_fragments()` is the diagnostic API that preserves non-syllable fragments.
 
 The package was still not executed: the local Perl environment does not have `Lingua::LO::NLP::Syllabify` installed, and direct network retrieval from the container fails DNS. This is a runtime/dependency blocker, not a source-access blocker. No package code was copied, imported or run; no license compatibility determination was made. Candidate static review remains DONE_VERIFIED; runtime comparison remains BLOCKED; Note 10 automatic role derivation remains PARTIAL/BLOCKED.
+
+
+## Lao labialization and Ukrainian target policy — 2026-12-16
+
+- Independent IPA /w/ glide or coda: use the existing «в» segment correspondence only when /w/ is present in the typed IPA.
+- Unit labialized consonant /Cʷ/: **NOT_ADJUDICATED**; preserve the unit feature and withhold Ukrainian output. Do not expand to «Cв».
+- True phonological sequence /Cw/: **CONTEXT_AND_LEXEME_REQUIRED**; a Ukrainian cluster such as «кв» is considered only when the selected source/profile establishes two segments.
+- Written C + ວ without resolved phonological analysis: **WITHHELD**; source analyses may support unit labialization, a rhyme glide or deletion.
+- Sources remain separate: Erickson (1996) argues for unit labialized phonemes; Ueda (1994) reports no spoken consonant clusters in the described Vientiane variety and interprets certain written sequences as rhyme glide /-ua-/ or deletion. No universal mapping is asserted.
