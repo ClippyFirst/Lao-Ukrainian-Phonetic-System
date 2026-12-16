@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from lao_ukrainian.data import load_registry
 from lao_ukrainian.parser import parse_syllable
-from lao_ukrainian.phonology import classify_syllable_type, phonologize
+from lao_ukrainian.phonology import classify_syllable_type, connected_speech_tone_variants, phonologize
 from lao_ukrainian.phonetic_result import from_phonology
 from lao_ukrainian.target import practical_from_ipa, rank_ukrainian_candidates
 from pathlib import Path
@@ -70,6 +70,17 @@ class ToneRuleContractTests(unittest.TestCase):
         short_checked = parse_syllable("ກັກ", registry)
         self.assertEqual(classify_syllable_type(long_open["vowel"], None, registry), "live")
         self.assertEqual(classify_syllable_type(short_checked["vowel"], short_checked["coda"], registry), "dead")
+
+    def test_connected_speech_variants_preserve_lexical_tone_category(self):
+        self.assertEqual(
+            connected_speech_tone_variants("low-rising", non_final_connected=True),
+            ("˨˦", "˨˧", "˨˨"),
+        )
+        self.assertEqual(connected_speech_tone_variants("low-rising"), ())
+        self.assertEqual(
+            connected_speech_tone_variants("high-rising", non_final_connected=True),
+            (),
+        )
 
     def test_phonology_reuses_supplied_registry_without_reloading_csv(self):
         registry = load_registry()
