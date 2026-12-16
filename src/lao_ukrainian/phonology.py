@@ -44,6 +44,10 @@ def determine_tone(onset, vowel, coda, tone_mark, onset_class=None, registry=Non
     cr=r["consonants"].get(onset or "")
     if not cr or not vowel: return (None,"ANALYSIS DEPENDENT",[])
     st=classify_syllable_type(vowel,coda,r)
+    # Wildcard tone rows may generalize across known live/dead rhymes, but
+    # must never turn an unresolved rhyme into an established lexical tone.
+    if st is None:
+        return None,"ANALYSIS DEPENDENT",["TONE-NOT-ESTABLISHED-FOR-COMBINATION"]
     mark=MARKS.get(tone_mark,"unknown")
     cls=onset_class or cr["class"]
     key=(cls,st,vowel["length"],mark)
