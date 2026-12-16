@@ -5719,3 +5719,12 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - The erroneous Erickson 1996 bibliography is corrected to the 2001 SEALS proceedings chapter and source ID `SRC-ERICKSON-LAO-2001`; the test suite asserts year, publication type, page range and canonical URL. The five-tone Ueda and six-tone Erickson source analyses remain separate; unit /Cʷ/ Ukrainian adaptation remains unadjudicated.
 - Full lexical tone × vowel × length × coda coverage and contextual surface-contour prediction remain PARTIAL. The nine Ueda examples are one-informant lexical probes, not a balanced corpus or project IPA gold.
 - Post-merge main Verify run [49836941535](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836941535) was still running at the time this entry was written; the final result must be read from that run before closeout.
+
+
+## Final-main verification closeout — 2026-12-16
+
+- Final implementation main at this checkpoint: `1a45ab7011f13f72fc476f68ca0e288c8d1064b0` (Ueda lexical probes, Erickson 2001 bibliography correction and merge-verification handoff).
+- Exact final-main Verify [49838298080 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49838298080): independent IPA corpus structural check, repository evidence/data audit, Python tests, external-G2P harness syntax/CLI, Node/browser engine tests, generated browser data reproducibility, Chromium UI tests and built-page/relative-asset checks.
+- PR-head Verify for Ueda probes [49835565206 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49835565206); PR-head Verify for Erickson bibliographic correction [49836676661 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836676661); documentation closeout PR [49838050613 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49838050613).
+- Post-merge Pages deployment [49836940961 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836940961) and pinned MekongPhon three-engine benchmark [49836941019 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49836941019).
+- This supersedes the earlier pending status for main Verify run 49836941535. The final-main run 49838298080 passed. No remaining CI blocker for these evidence/documentation changes.
