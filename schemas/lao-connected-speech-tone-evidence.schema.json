@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/blob/main/schemas/lao-connected-speech-tone-evidence.schema.json",
+  "title": "Lao connected-speech tone evidence",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "source",
+    "study_scope",
+    "pair_coverage",
+    "aggregate_findings",
+    "runtime_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lao-connected-speech-tone-evidence/v1"
+    },
+    "status": {
+      "const": "SOURCE_SCOPED_CONTEXTUAL_F0_EVIDENCE_NOT_SURFACE_CONTOUR_GOLD"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "citation",
+        "url",
+        "locators",
+        "transcription",
+        "rights"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "SRC-YANAGIMURA-LAO-2011"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locators": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "transcription": {
+          "type": "string"
+        },
+        "rights": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "study_scope": {
+      "type": "object",
+      "required": [
+        "profile",
+        "speakers",
+        "bitonal_sequences",
+        "repetitions_per_sequence_per_speaker",
+        "utterances_collected",
+        "utterances_analyzed",
+        "excluded_utterances",
+        "limitation"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string"
+        },
+        "speakers": {
+          "const": 4
+        },
+        "speaker_demographics": {
+          "type": "string"
+        },
+        "bitonal_sequences": {
+          "const": 25
+        },
+        "design": {
+          "type": "string"
+        },
+        "repetitions_per_sequence_per_speaker": {
+          "const": 6
+        },
+        "utterances_collected": {
+          "const": 600
+        },
+        "utterances_analyzed": {
+          "const": 568
+        },
+        "excluded_utterances": {
+          "const": 32
+        },
+        "exclusion_reason": {
+          "type": "string"
+        },
+        "analysis": {
+          "type": "string"
+        },
+        "limitation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pair_coverage": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "required": [
+          "preceding_tone",
+          "following_tone",
+          "status",
+          "numeric_contour",
+          "token_level_estimates"
+        ],
+        "properties": {
+          "preceding_tone": {
+            "enum": [
+              "T1",
+              "T2",
+              "T3",
+              "T4",
+              "T5"
+            ]
+          },
+          "following_tone": {
+            "enum": [
+              "T1",
+              "T2",
+              "T3",
+              "T4",
+              "T5"
+            ]
+          },
+          "status": {
+            "const": "RECORDED_IN_5X5_DESIGN"
+          },
+          "numeric_contour": {
+            "const": "NOT_REPRODUCED"
+          },
+          "token_level_estimates": {
+            "const": "NOT_PUBLISHED_AS_PROJECT_DATA"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "aggregate_findings": {
+      "type": "object",
+      "required": [
+        "carryover",
+        "anticipatory",
+        "contextual_interpretation"
+      ],
+      "properties": {
+        "carryover": {
+          "type": "object",
+          "required": [
+            "direction",
+            "description",
+            "pooled_f0_difference_hz",
+            "significance",
+            "scope"
+          ],
+          "properties": {
+            "direction": {
+              "const": "ASSIMILATORY"
+            },
+            "description": {
+              "type": "string"
+            },
+            "pooled_f0_difference_hz": {
+              "type": "object",
+              "required": [
+                "second_syllable_onset",
+                "vowel_onset",
+                "vowel_midpoint",
+                "vowel_offset"
+              ],
+              "properties": {
+                "second_syllable_onset": {
+                  "const": 51
+                },
+                "vowel_onset": {
+                  "const": 29
+                },
+                "vowel_midpoint": {
+                  "const": 11
+                },
+                "vowel_offset": {
+                  "const": 4
+                }
+              },
+              "additionalProperties": false
+            },
+            "significance": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "anticipatory": {
+          "type": "object",
+          "required": [
+            "direction",
+            "description",
+            "pooled_f0_difference_hz_max",
+            "significance",
+            "scope"
+          ],
+          "properties": {
+            "direction": {
+              "const": "MOSTLY_DISSIMILATORY"
+            },
+            "description": {
+              "type": "string"
+            },
+            "pooled_f0_difference_hz_max": {
+              "const": 4
+            },
+            "significance": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "contextual_interpretation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtime_policy": {
+      "type": "object",
+      "required": [
+        "automatic_contour_selection",
+        "lexical_tone_reclassification",
+        "universal_sandhi_rule",
+        "allowed_use",
+        "project_ipa_gold",
+        "ukrainian_mapping"
+      ],
+      "properties": {
+        "automatic_contour_selection": {
+          "const": false
+        },
+        "lexical_tone_reclassification": {
+          "const": false
+        },
+        "universal_sandhi_rule": {
+          "const": false
+        },
+        "allowed_use": {
+          "type": "string"
+        },
+        "project_ipa_gold": {
+          "const": false
+        },
+        "ukrainian_mapping": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
