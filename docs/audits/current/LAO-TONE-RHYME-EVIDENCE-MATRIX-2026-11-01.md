@@ -204,3 +204,14 @@ Source: Yanagimura, *Contextual Tonal Variations in Vientiane Lao*, Journal of M
 ## 2026-12-16 — Yanagimura contextual-tone evidence merge
 
 PR [#317](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/317) merged as `4312ba55eb113dbd6fc14f8947aea13de9b9d9a2`; exact-head Verify [49821116595](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49821116595) passed. The 25 ordered-pair source register, 4-speaker/600-collected/568-analyzed sample metadata and aggregate carryover/anticipatory findings are now machine-readable and tested. This closes source-evidence engineering only. No per-pair contour predictor, lexical/rime cells, runtime tone selector or Ukrainian mapping was added. The complete lexical tone × vowel × length × coda matrix remains PARTIAL.
+
+## Lexical tone/rhyme probes — Cole (2016) — 2026-12-16
+
+`data/lao/lexical_tone_rhyme_probes.json` now records four exact lexical probe pairs from Cole's own field notes (Cole's §2 note says unlabeled examples are his field-note data):
+
+- Quantity: `can` ‘moon’ vs `caːn` ‘plate’; `pʰɛ̄` ‘goat’ vs `pʰɛ̄ː` ‘to spread/multiply’.
+- Tone: `pâː` ‘aunt’ vs `pāː` ‘forest’; `kʰōp` ‘meet’ vs `kʰop` ‘bite’.
+
+The same register keeps Cole's report of Osatananda (1997) tone distribution separate from Cole's own field-note examples: CVV/CVSon permit five categories; CVVObs permits mid-fall/high-fall; CVObs permits high/mid; non-final CV is reported as mid-only. These rows are marked `SECONDARY_REPORT_NOT_PRIMARY_TEXT`; the Osatananda dissertation itself has not been inspected directly in this pass.
+
+The lexical forms and diacritics remain in source notation; `ipa` and Ukrainian adaptation are null. These examples add source-located probes but do not fill lexical tone × vowel quality × quantity × coda cells or justify runtime tone assignment. The full matrix remains PARTIAL.
