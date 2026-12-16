@@ -31,7 +31,7 @@ def test_ldc_babel_lao_source_has_scoped_phonemic_metadata_and_license_gate():
 
     source_ids = {row["source_id"] for row in sources}
     source = next(row for row in sources if row["source_id"] == "SRC-LDC-BABEL-LAO-2017")
-    agreement = next(row for row in sources if row["source_id"] == "SRC-LDC-LAO-NONMEMBER-AGREEMENT-2021")
+    agreement = next(row for row in sources if row["source_id"] == "SRC-LDC-LAO-NONMEMBER-AGREEMENT")
     claim_map = {row["claim_id"]: row for row in claims}
     corpus_claim = claim_map["CLM-LAO-LDC-BABEL-2017-CORPUS-SCOPE"]
     rights_claim = claim_map["CLM-LAO-LDC-BABEL-2017-NONMEMBER-RIGHTS"]
@@ -41,6 +41,7 @@ def test_ldc_babel_lao_source_has_scoped_phonemic_metadata_and_license_gate():
     assert "LDC access agreement" in source["scope"]
     assert "not IPA labels" in source["scope"]
     assert "U.S. Government" in source["scope"]
+    assert agreement["year"] == "undated"
     assert agreement["url"] == "https://catalog.ldc.upenn.edu/license/iarpa-babel-lao-agreement-non-member.pdf"
     assert "non-commercial" in agreement["scope"]
     assert "redistributed" in agreement["scope"]
@@ -52,7 +53,7 @@ def test_ldc_babel_lao_source_has_scoped_phonemic_metadata_and_license_gate():
     assert "not" in corpus_claim["claim"].lower() and "F0" in corpus_claim["claim"]
 
     assert rights_claim["status"] == "established_scoped"
-    assert set(rights_claim["evidence_ids"].split(";")) == {"SRC-LDC-LAO-NONMEMBER-AGREEMENT-2021", "SRC-LDC-BABEL-LAO-2017"}
+    assert set(rights_claim["evidence_ids"].split(";")) == {"SRC-LDC-LAO-NONMEMBER-AGREEMENT", "SRC-LDC-BABEL-LAO-2017"}
     assert "non-commercial" in rights_claim["claim"]
     assert "prohibits" in rights_claim["claim"]
-    assert {"SRC-LDC-BABEL-LAO-2017", "SRC-LDC-LAO-NONMEMBER-AGREEMENT-2021"} <= source_ids
+    assert {"SRC-LDC-BABEL-LAO-2017", "SRC-LDC-LAO-NONMEMBER-AGREEMENT"} <= source_ids
