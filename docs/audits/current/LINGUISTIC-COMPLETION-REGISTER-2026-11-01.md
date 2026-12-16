@@ -1105,3 +1105,10 @@ PR #307 merged as 5118d8cd7b18861898b619a53e5d5ccd9563c88c. Exact merged-main Ve
 | Runtime connected-speech contour prediction | BLOCKED / insufficient data | Published aggregate curves and summary statistics do not define a deterministic per-speaker/per-token surface contour selector. Preserve lexical tone and do not alter runtime IPA. Acceptance requires suitable licensed audio, speaker-level F0 tracks, explicit prosodic annotations and held-out evaluation. |
 
 No phonological rule, IPA gold label, benchmark score or generated artifact was added from this source. This is a research-evidence expansion only.
+
+
+## 2026-12-16 — unknown Lao coda fail-closed regression
+
+- **DONE_VERIFIED (implementation guard):** PR [#312](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/312), merge SHA `aff67c65a2d4604e2fdfd55e0cb3ef532d41106d`. Unknown, unregistered, or IPA-unclassified codas now produce an unresolved rhyme class instead of falling through to an open/live class. Regression coverage verifies that no lexical tone is selected.
+- Exact PR-head Verify [49805446551 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49805446551) and deterministic rule-profile benchmark [49805446644 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49805446644).
+- **No status promotion:** LAO-PHON-001 remains PARTIAL. The guard does not fill any missing lexical tone × rhyme cells or resolve the minor-syllable, connected-speech, dialect or labialization questions. No IPA gold was added.
