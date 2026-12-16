@@ -1093,3 +1093,15 @@ Sources: https://mirrors.edge.kernel.org/CPAN/modules/by-module/Lingua/MBETHKE/ 
 ## Post-merge verification — 2026-12-16
 
 PR #307 merged as 5118d8cd7b18861898b619a53e5d5ccd9563c88c. Exact merged-main Verify, MekongPhon deterministic rule-profile benchmark, MekongPhon three-engine benchmark, HVULao 1k three-engine stress benchmark and Hybrid v2 HVULao 1k stress benchmark all completed SUCCESS. Exact-head tests: 397 Python + 30 Chromium UI passed. Engineering verification does not upgrade the evidence-limited tone × rhyme cells or approve a Ukrainian labialization policy. Open PR #145 remains intentionally untouched (24 ahead / 445 behind; divergent neural-first default proposal).
+
+
+## Contextual tone evidence — Yanagimura (2011) inspected (2026-12-16)
+
+| Workstream | Status | Evidence / acceptance |
+|---|---|---|
+| Five-tone bitonal context inventory | DONE_VERIFIED (source extraction only) | The primary journal article documents all 25 ordered tone pairs in controlled /maalaa/ nonce sequences and four Vientiane-born speakers; 600 utterances were recorded and 568 analyzed. The source record now points to the journal landing page rather than a secondary index. |
+| Carryover/anticipatory acoustic effects | DONE_VERIFIED (bounded source findings) | Significant carryover at all seven measured positions; pooled differences 51/29/11/4 Hz from following-syllable onset through vowel offset. Anticipatory effects were smaller (pooled maximum 4 Hz) and mostly dissimilatory. |
+| Lexical tone × rhyme extension | PARTIAL / NOT ESTABLISHED BY THIS STUDY | All stimuli use long open /aa/ in nonce /maalaa/ sequences. No coda, vowel-quality, vowel-length, lexical-word or broad population cross-product is tested. Do not fill lexical rhyme cells from this source. |
+| Runtime connected-speech contour prediction | BLOCKED / insufficient data | Published aggregate curves and summary statistics do not define a deterministic per-speaker/per-token surface contour selector. Preserve lexical tone and do not alter runtime IPA. Acceptance requires suitable licensed audio, speaker-level F0 tracks, explicit prosodic annotations and held-out evaluation. |
+
+No phonological rule, IPA gold label, benchmark score or generated artifact was added from this source. This is a research-evidence expansion only.
