@@ -23,7 +23,13 @@ def classify_syllable_type(vowel, coda, registry=None):
         # nasal coda, represented by coda_class in the canonical vowel row.
         if vowel.get("nucleus_type") == "diphthong" or vowel.get("coda_class") == "nasal":
             return "live"
-        return "live" if vowel["length"]=="long" else "dead"
+        # Ueda's Vientiane analysis permits open syllables only with long
+        # vowels or diphthongs. A short open monophthong is not a checked
+        # syllable: it is either a minor-syllable/context case or unresolved.
+        # Do not feed it into the dead-short tone rows.
+        if vowel.get("length") == "short":
+            return None
+        return "live"
     return None
 
 def determine_tone(onset, vowel, coda, tone_mark, onset_class=None, registry=None):
