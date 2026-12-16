@@ -1139,3 +1139,10 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - **DONE_VERIFIED:** PR #317 merged as `4312ba55eb113dbd6fc14f8947aea13de9b9d9a2`; exact-head Verify [49821116595 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49821116595). The bounded 25-pair source register, sample scope, aggregate F0 effects, source link, schema and regression tests are verified.
 - **PARTIAL:** lexical tone × vowel × length × coda matrix; source pair coverage is based on long-open nonce /aa/ stimuli only. Contextual surface-contour prediction remains unimplemented and unsupported by aggregate data alone.
 - No runtime output, IPA gold, tone reclassification or Ukrainian mapping changed. Independent IPA gold/audio adjudication remains DEFERRED / OUT OF SCOPE.
+
+## 2026-12-16 — bounded Lao lexical tone/rhyme probes
+
+- **DONE_VERIFIED after exact-head CI:** four source-reported lexical probe pairs from Cole's own field notes are registered with exact forms, glosses, source locators, schema and tests. Two are quantity contrasts and two are lexical tone contrasts.
+- **DONE_VERIFIED (secondary report only):** five tone-availability statements by rhyme shape are captured as Cole's report of Osatananda (1997), not misrepresented as direct primary-text extraction.
+- **PARTIAL:** the probe set is sparse and not balanced across vowel quality, length, coda identity, tone category and lexical item. Direct Osatananda dissertation page inspection and a larger source-located lexical sample remain acceptance gaps.
+- No IPA gold, Ukrainian mapping or runtime tone rule is added.
