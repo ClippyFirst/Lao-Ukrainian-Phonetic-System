@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/blob/main/schemas/lao-lexical-tone-rhyme-probes.schema.json",
+  "title": "Lao lexical tone-rhyme probes",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "purpose",
+    "source",
+    "lexical_probes",
+    "secondary_distribution_reports",
+    "interpretation_boundary",
+    "runtime_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lao-lexical-tone-rhyme-probes/v1"
+    },
+    "status": {
+      "const": "SOURCE_REPORTED_LEXICAL_PROBES_NOT_IPA_GOLD"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "citation",
+        "url",
+        "source_convention",
+        "provenance",
+        "limitation"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "SRC-COLE-LAO-PROSODY-2016"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_convention": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "limitation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lexical_probes": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "pair_type",
+          "members",
+          "shared_segmental_frame",
+          "rhyme_context",
+          "tone_status",
+          "source_locator",
+          "evidence_status",
+          "ipa",
+          "ukrainian_adaptation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pair_type": {
+            "enum": [
+              "VOWEL_QUANTITY_CONTRAST",
+              "LEXICAL_TONE_CONTRAST"
+            ]
+          },
+          "members": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "source_form",
+                "gloss"
+              ],
+              "properties": {
+                "source_form": {
+                  "type": "string"
+                },
+                "gloss": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "shared_segmental_frame": {
+            "type": "string"
+          },
+          "rhyme_context": {
+            "type": "string"
+          },
+          "tone_status": {
+            "type": "string"
+          },
+          "source_locator": {
+            "type": "string"
+          },
+          "evidence_status": {
+            "const": "AUTHOR_FIELD_NOTES_SOURCE_REPORTED"
+          },
+          "ipa": {
+            "type": "null"
+          },
+          "ukrainian_adaptation": {
+            "type": "null"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "secondary_distribution_reports": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rhyme_shape",
+          "tone_categories",
+          "source_id",
+          "reported_by",
+          "source_locator",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rhyme_shape": {
+            "enum": [
+              "CVV",
+              "CVSon",
+              "CVVObs",
+              "CVObs",
+              "CV"
+            ]
+          },
+          "tone_categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_id": {
+            "const": "SRC-OSATANANDA-1997"
+          },
+          "reported_by": {
+            "const": "SRC-COLE-LAO-PROSODY-2016"
+          },
+          "source_locator": {
+            "type": "string"
+          },
+          "status": {
+            "const": "SECONDARY_REPORT_NOT_PRIMARY_TEXT"
+          },
+          "context": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "interpretation_boundary": {
+      "type": "string"
+    },
+    "runtime_policy": {
+      "type": "object",
+      "required": [
+        "automatic_tone_assignment",
+        "ipa_gold",
+        "ukrainian_mapping"
+      ],
+      "properties": {
+        "automatic_tone_assignment": {
+          "const": false
+        },
+        "ipa_gold": {
+          "const": false
+        },
+        "ukrainian_mapping": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
