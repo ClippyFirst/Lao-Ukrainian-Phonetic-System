@@ -5695,3 +5695,11 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - PR [#318](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/318) merged by squash as `7ed2980e386e9e7d9d2dc4f9eccca36764c661c6`.
 - Exact PR-head Verify [49823532871 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49823532871). The schema and regression suite passed; no runtime phonology or generated artifact changed.
 - This verifies four source-reported lexical probes and five secondary rhyme-shape distribution reports only. Direct Osatananda dissertation inspection and a balanced lexical tone × vowel × quantity × coda sample remain outstanding.
+
+
+## Ueda (1994) lexical tone × rhyme probes — 2026-12-16
+
+- Starting main: `96e7e7b0e7bc50c60f027c5fc0d7b16728cc56bb`; branch: `research/ueda-1994-lexical-tone-rhyme-probes-2026-12-16`.
+- Inspected the J-STAGE PDF page images for printed pp.107–108 and extracted nine lexical examples: five plain-rhyme examples instantiate all five basic tone labels; two long-checked examples instantiate falling tones; two short-checked examples instantiate high-rising and high-mid.
+- Added `data/lao/ueda-1994-lexical-tone-rhyme-probes.json`, strict JSON Schema and tests. The register preserves source romanization, tone labels, rhyme shape, quantity, coda, numeric contour and exact page locator. Project IPA and Ukrainian adaptation remain null.
+- This is a bounded lexical evidence addition, not a complete tone × vowel × length × coda matrix or a surface-contour model. No runtime rule changed. Exact-head Verify is required before merge; local tests are unavailable in this connector-only session.
