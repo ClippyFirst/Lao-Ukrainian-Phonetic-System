@@ -165,3 +165,10 @@ Acceptance still requires lexical probes and consented acoustic evidence for exa
 The Lao tone selector now refuses to classify a syllable as open/live when a written coda is present but has no registered final realization, or when its final is outside the explicitly modeled stop/glottal and sonorant sets. Previously, such a coda could fall through to vowel-only classification and select an open-rhyme tone rule. The conservative result is now unresolved, with the existing `TONE-NOT-ESTABLISHED-FOR-COMBINATION` diagnostic.
 
 Regression test: unknown coda and known grapheme with empty `ipa_final` both return no syllable type and no lexical tone. This is a guard against unsupported inference, not a new Lao phonological claim. PR #312 merged as `aff67c65a2d4604e2fdfd55e0cb3ef532d41106d`; exact PR-head Verify 49805446551 and deterministic rule-profile benchmark 49805446644 passed.
+
+
+## 2026-12-16 — unresolved rhyme must not match wildcard tone rules
+
+A second guard now runs in `determine_tone`: if the rhyme classifier returns `None`, selection stops before the class-wide wildcard fallback. This prevents a future generic row from accidentally assigning tone to an unknown coda or a short open monophthong. The test injects a synthetic wildcard row and checks both unresolved environments remain analysis-dependent. PR #314 merged as `aa508199c78d54621be64b1be26e619eac35b567`; Verify 49806208359 and deterministic profile benchmark 49806208556 passed.
+
+Together with PR #312, unknown/unclassified codas now fail closed both at rhyme classification and at tone selection. No linguistic inventory or IPA labels were expanded; the full tone × rhyme matrix remains PARTIAL.
