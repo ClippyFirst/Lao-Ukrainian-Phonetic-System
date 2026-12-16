@@ -5604,3 +5604,12 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - `LAO-PHON-001` remains PARTIAL: the source-scoped Vientiane five-tone and plain/checked-rhyme × length resolver are implemented and tested, but complete lexical/contextual coverage and connected-speech realization are not.
 - Independent IPA gold/audio adjudication and the neural-first CLI default decision remain DEFERRED / OUT OF SCOPE; no accuracy or universal-converter claim.
 - Readiness: engineering-verified partial research prototype, not linguistically release-ready.
+
+## Continuation — evidence-gated tone/rhyme and connected-speech work (2026-12-16)
+
+- Starting main: f558de65b6ec1b24bff5b5ab3d6a3494b27bd741; branch: research/phonology-coverage-2026-12-16.
+- Implemented Ueda (1994, pp. 96, 104–110) open-rhyme restriction: a short open monophthong is no longer mislabeled as a dead/checked syllable and cannot select a dead-short tone row. Long open vowels and source-recognized diphthongs remain live; short checked rhymes remain dead.
+- Added connected_speech_tone_variants: only for explicitly supplied non-final connected context and lexical low-rising tone, it exposes Ueda's reported [24]/[23]/[22] surface alternatives. This is not a deterministic selector or a sixth lexical tone.
+- Added regressions for open short, open long, short checked, and connected low-rising alternatives. Exact-head CI pending PR creation.
+- Still PARTIAL: no complete lexical tone × rhyme table, measured contour model, automatic connected-speech context selector, disputed onset/coda resolution, or Ukrainian policy for unit labialized consonants. Ueda's Vientiane five-tone analysis and Erickson's separate six-tone/labialized-unit analysis remain distinct.
+- No audio/IPA gold was fabricated. Readiness remains an engineering-verified partial research prototype.
