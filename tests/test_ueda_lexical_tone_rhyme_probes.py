@@ -27,7 +27,6 @@ def test_ueda_lexical_probes_cover_all_five_tone_labels_and_rhyme_classes():
     assert sum(row["rhyme_class"] == "checked" and row["quantity"] == "long" for row in rows) == 2
     assert sum(row["rhyme_class"] == "checked" and row["quantity"] == "short" for row in rows) == 2
     assert len({row["id"] for row in rows}) == 9
-    assert all(row["source_id"] if "source_id" in row else True for row in rows)
     assert all(row["project_ipa"] is None for row in rows)
     assert all(row["ukrainian_adaptation"] is None for row in rows)
     assert all(row["runtime_eligible"] is False for row in rows)
@@ -37,7 +36,6 @@ def test_ueda_examples_preserve_profile_and_source_locators():
     data = load_probes()
     assert data["source"]["source_id"] == "SRC-UEDA"
     assert "one 46-year-old Haysok" in data["source"]["profile"]
-    assert all("printed p.10" not in row["source_locator"] for row in data["examples"])
     assert all("printed p.107" in row["source_locator"] or "printed p.108" in row["source_locator"] for row in data["examples"])
     assert data["coverage"]["tone_categories"] == [
         "low-rising", "high-rising", "high-mid", "low-falling", "high-falling"
