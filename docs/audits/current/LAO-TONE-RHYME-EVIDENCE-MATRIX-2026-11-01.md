@@ -215,3 +215,7 @@ PR [#317](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/317)
 The same register keeps Cole's report of Osatananda (1997) tone distribution separate from Cole's own field-note examples: CVV/CVSon permit five categories; CVVObs permits mid-fall/high-fall; CVObs permits high/mid; non-final CV is reported as mid-only. These rows are marked `SECONDARY_REPORT_NOT_PRIMARY_TEXT`; the Osatananda dissertation itself has not been inspected directly in this pass.
 
 The lexical forms and diacritics remain in source notation; `ipa` and Ukrainian adaptation are null. These examples add source-located probes but do not fill lexical tone × vowel quality × quantity × coda cells or justify runtime tone assignment. The full matrix remains PARTIAL.
+
+## Cole lexical-probe merge verification — 2026-12-16
+
+PR [#318](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/318) merged as `7ed2980e386e9e7d9d2dc4f9eccca36764c661c6`; exact-head Verify [49823532871 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49823532871). Four Cole field-note pairs and five secondary Osatananda distribution statements are now schema-validated. This adds sparse source-located probes only; it does not complete lexical cell coverage or authorize runtime tone selection.
