@@ -29,7 +29,7 @@ def test_tone_rhyme_evidence_keeps_five_and_six_tone_sources_separate():
 
 def test_tone_rhyme_rows_resolve_to_registered_primary_sources():
     matrix = json.loads(TONE.read_text(encoding="utf-8"))
-    with (DATA / "evidence" / "sources.csv").open(encoding="utf-8", newline="") as f:
+    with (ROOT / "data" / "evidence" / "sources.csv").open(encoding="utf-8", newline="") as f:
         source_ids = {row["source_id"] for row in csv.DictReader(f)}
     used = {row["source_id"] for row in matrix["evidence_layers"]}
     used.update(row["source_id"] for row in matrix["phonotactic_constraints"])
