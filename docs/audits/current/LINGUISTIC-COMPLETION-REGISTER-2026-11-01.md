@@ -1146,3 +1146,9 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - **DONE_VERIFIED (secondary report only):** five tone-availability statements by rhyme shape are captured as Cole's report of Osatananda (1997), not misrepresented as direct primary-text extraction.
 - **PARTIAL:** the probe set is sparse and not balanced across vowel quality, length, coda identity, tone category and lexical item. Direct Osatananda dissertation page inspection and a larger source-located lexical sample remain acceptance gaps.
 - No IPA gold, Ukrainian mapping or runtime tone rule is added.
+
+## 2026-12-16 — Cole lexical tone/rhyme probe verification
+
+- **DONE_VERIFIED:** PR #318 merged as `7ed2980e386e9e7d9d2dc4f9eccca36764c661c6`; exact-head Verify [49823532871 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49823532871).
+- **PARTIAL:** four source-located pairs do not create a complete lexical tone × vowel × quantity × coda matrix. Five Osatananda distribution statements remain secondary reports via Cole; direct dissertation inspection is still required.
+- No IPA gold, runtime tone rule or Ukrainian mapping was introduced.
