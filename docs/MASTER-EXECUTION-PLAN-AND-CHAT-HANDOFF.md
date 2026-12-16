@@ -5675,3 +5675,10 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Pair rows record coverage only. Per-pair numerical contours, speaker tracks and token estimates are explicitly not reproduced. Tone labels T1–T5 remain in Yanagimura's source convention and are not equated automatically with Ueda's five tone categories.
 - This improves contextual evidence bookkeeping only. No connected-speech surface contour selector, lexical tone reclassification, IPA gold or Ukrainian mapping is added. The 25 nonce pairs all use long open /aa/; they do not fill lexical tone × vowel × length × coda cells.
 - Local tests are unavailable in this connector-only environment; exact-head hosted CI is required. Remaining work: lexical/rime probes, licensed token-level audio/F0 tracks, prosodic annotations, held-out validation, and specialist reconciliation of dialect-specific labialization.
+
+## Merge verification — Yanagimura contextual tone evidence — 2026-12-16
+
+- PR [#317](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/317) merged by squash as `4312ba55eb113dbd6fc14f8947aea13de9b9d9a2`.
+- Exact PR-head Verify [49821116595 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49821116595). This validates the new JSON/schema/tests and repository verification; it does not validate a surface-contour predictor.
+- `LAO-CONNECTED-TONE-EVIDENCE-001`: DONE_VERIFIED for the bounded 25-pair source register. `LAO-PHON-001` remains PARTIAL: lexical tone × vowel × length × coda cells and contextual surface prediction are incomplete.
+- Current runtime remains unchanged. Local tests were not run in this connector-only environment. Open PR #145 remains intentionally untouched because its neural-first CLI default conflicts with the adopted deterministic-default contract and it is divergent.
