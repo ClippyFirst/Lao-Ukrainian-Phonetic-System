@@ -137,6 +137,30 @@ class ToneRuleContractTests(unittest.TestCase):
                                 "each supported combination must have one most-specific rule",
                             )
 
+    def test_unknown_or_unclassified_coda_does_not_inherit_open_rhyme_tone(self):
+        registry = load_registry()
+        vowel = {"length": "long", "ipa": "aː"}
+        for coda, custom_registry in (
+            ("?", registry),
+            ("ກ", {
+                **registry,
+                "consonants": {
+                    **registry["consonants"],
+                    "ກ": {**registry["consonants"]["ກ"], "ipa_final": ""},
+                },
+            }),
+        ):
+            with self.subTest(coda=coda):
+                self.assertIsNone(classify_syllable_type(vowel, coda, custom_registry))
+                tone, status, rules = __import__(
+                    "lao_ukrainian.phonology", fromlist=["determine_tone"]
+                ).determine_tone(
+                    "ຂ", vowel, coda, None, registry=custom_registry
+                )
+                self.assertIsNone(tone)
+                self.assertEqual(status, "ANALYSIS DEPENDENT")
+                self.assertEqual(rules, ["TONE-NOT-ESTABLISHED-FOR-COMBINATION"])
+
 
 if __name__ == "__main__":
     unittest.main()
