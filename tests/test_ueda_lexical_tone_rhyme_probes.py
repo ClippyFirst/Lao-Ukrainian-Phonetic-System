@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 
@@ -48,3 +49,11 @@ def test_ueda_probes_do_not_promote_a_runtime_tone_or_surface_contour_rule():
     assert policy["automatic_surface_contour_selection"] is False
     assert policy["project_ipa_gold"] is False
     assert policy["ukrainian_mapping"] is False
+
+
+def test_ueda_source_is_registered_and_examples_are_lexically_unique():
+    data = load_probes()
+    with (ROOT / "data" / "evidence" / "sources.csv").open(encoding="utf-8", newline="") as handle:
+        source_ids = {row["source_id"] for row in csv.DictReader(handle)}
+    assert data["source"]["source_id"] in source_ids
+    assert len({row["source_form"] for row in data["examples"]}) == 9
