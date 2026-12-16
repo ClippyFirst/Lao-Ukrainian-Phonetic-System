@@ -1,0 +1,173 @@
+{
+  "schema": "lao-lexical-tone-rhyme-probes/v1",
+  "status": "SOURCE_REPORTED_LEXICAL_PROBES_NOT_IPA_GOLD",
+  "purpose": "A small source-scoped set of lexical tone/quantity contrasts and secondary reports about tone availability by rhyme shape. It is not a complete lexical tone × vowel × length × coda matrix.",
+  "source": {
+    "source_id": "SRC-COLE-LAO-PROSODY-2016",
+    "citation": "Douglas Cole (2016), Rhythm and Prosody in Lao: an OT analysis, working paper.",
+    "url": "https://www.academia.edu/25091607/Rhythm_and_Prosody_in_Lao",
+    "source_convention": "The author states that the segmental transcription is standard IPA. Source diacritics and lexical spellings are retained verbatim; no independent audio or project IPA adjudication was performed.",
+    "provenance": "Section 2 mixes the author's own field notes with examples explicitly labeled VO (from Osatananda 1997). The lexical probes below are unlabeled examples and therefore belong to Cole's own field-note data, not Osatananda's dataset.",
+    "limitation": "The paper does not report a full lexical inventory, balanced rime sampling, speaker-by-speaker annotations or acoustic measurements for these examples. The source metadata identifies recordings from several Lao speakers in Iowa but does not provide an item-level speaker map."
+  },
+  "lexical_probes": [
+    {
+      "id": "COLE-LAO-LEN-001",
+      "pair_type": "VOWEL_QUANTITY_CONTRAST",
+      "members": [
+        {
+          "source_form": "can",
+          "gloss": "moon"
+        },
+        {
+          "source_form": "caːn",
+          "gloss": "plate"
+        }
+      ],
+      "shared_segmental_frame": "/ca_n/",
+      "rhyme_context": "/a/ short vs long before nasal /n/",
+      "tone_status": "NOT_MARKED_IN_SOURCE_EXAMPLE",
+      "source_locator": "§2, example (1a)",
+      "evidence_status": "AUTHOR_FIELD_NOTES_SOURCE_REPORTED",
+      "ipa": null,
+      "ukrainian_adaptation": null
+    },
+    {
+      "id": "COLE-LAO-LEN-002",
+      "pair_type": "VOWEL_QUANTITY_CONTRAST",
+      "members": [
+        {
+          "source_form": "pʰɛ̄",
+          "gloss": "goat"
+        },
+        {
+          "source_form": "pʰɛ̄ː",
+          "gloss": "to spread; multiply"
+        }
+      ],
+      "shared_segmental_frame": "/pʰɛ/",
+      "rhyme_context": "/ɛ/ short vs long in open syllable",
+      "tone_status": "SAME_SOURCE_MARKING_ON_BOTH_FORMS",
+      "source_locator": "§2, example (1c)",
+      "evidence_status": "AUTHOR_FIELD_NOTES_SOURCE_REPORTED",
+      "ipa": null,
+      "ukrainian_adaptation": null
+    },
+    {
+      "id": "COLE-LAO-TONE-001",
+      "pair_type": "LEXICAL_TONE_CONTRAST",
+      "members": [
+        {
+          "source_form": "pâː",
+          "gloss": "aunt"
+        },
+        {
+          "source_form": "pāː",
+          "gloss": "forest"
+        }
+      ],
+      "shared_segmental_frame": "/paː/",
+      "rhyme_context": "long open /aː/ rhyme",
+      "tone_status": "CIRCUMFLEX_VS_MACRON_SOURCE_MARKING",
+      "source_locator": "§2, example (2a)",
+      "evidence_status": "AUTHOR_FIELD_NOTES_SOURCE_REPORTED",
+      "ipa": null,
+      "ukrainian_adaptation": null
+    },
+    {
+      "id": "COLE-LAO-TONE-002",
+      "pair_type": "LEXICAL_TONE_CONTRAST",
+      "members": [
+        {
+          "source_form": "kʰōp",
+          "gloss": "meet"
+        },
+        {
+          "source_form": "kʰop",
+          "gloss": "bite"
+        }
+      ],
+      "shared_segmental_frame": "/kʰop/",
+      "rhyme_context": "short checked rhyme with oral stop coda /p/",
+      "tone_status": "MACRON_VS_UNMARKED_SOURCE_MARKING; UNMARKED_VALUE_NOT_NORMALIZED",
+      "source_locator": "§2, example (2b)",
+      "evidence_status": "AUTHOR_FIELD_NOTES_SOURCE_REPORTED",
+      "ipa": null,
+      "ukrainian_adaptation": null
+    }
+  ],
+  "secondary_distribution_reports": [
+    {
+      "id": "OSATANANDA-CV-VV-ALL-FIVE",
+      "rhyme_shape": "CVV",
+      "tone_categories": [
+        "low",
+        "mid",
+        "high",
+        "mid-fall",
+        "high-fall"
+      ],
+      "source_id": "SRC-OSATANANDA-1997",
+      "reported_by": "SRC-COLE-LAO-PROSODY-2016",
+      "source_locator": "Cole 2016 §2, p.2; explicitly attributed to Osatananda (1997)",
+      "status": "SECONDARY_REPORT_NOT_PRIMARY_TEXT"
+    },
+    {
+      "id": "OSATANANDA-CV-SON-ALL-FIVE",
+      "rhyme_shape": "CVSon",
+      "tone_categories": [
+        "low",
+        "mid",
+        "high",
+        "mid-fall",
+        "high-fall"
+      ],
+      "source_id": "SRC-OSATANANDA-1997",
+      "reported_by": "SRC-COLE-LAO-PROSODY-2016",
+      "source_locator": "Cole 2016 §2, p.2; explicitly attributed to Osatananda (1997)",
+      "status": "SECONDARY_REPORT_NOT_PRIMARY_TEXT"
+    },
+    {
+      "id": "OSATANANDA-CVV-OBSTRUENT-TWO",
+      "rhyme_shape": "CVVObs",
+      "tone_categories": [
+        "mid-fall",
+        "high-fall"
+      ],
+      "source_id": "SRC-OSATANANDA-1997",
+      "reported_by": "SRC-COLE-LAO-PROSODY-2016",
+      "source_locator": "Cole 2016 §2, p.2; explicitly attributed to Osatananda (1997)",
+      "status": "SECONDARY_REPORT_NOT_PRIMARY_TEXT"
+    },
+    {
+      "id": "OSATANANDA-CV-OBSTRUENT-TWO",
+      "rhyme_shape": "CVObs",
+      "tone_categories": [
+        "high",
+        "mid"
+      ],
+      "source_id": "SRC-OSATANANDA-1997",
+      "reported_by": "SRC-COLE-LAO-PROSODY-2016",
+      "source_locator": "Cole 2016 §2, p.2; explicitly attributed to Osatananda (1997)",
+      "status": "SECONDARY_REPORT_NOT_PRIMARY_TEXT"
+    },
+    {
+      "id": "OSATANANDA-CV-NONFINAL-MID",
+      "rhyme_shape": "CV",
+      "tone_categories": [
+        "mid"
+      ],
+      "source_id": "SRC-OSATANANDA-1997",
+      "reported_by": "SRC-COLE-LAO-PROSODY-2016",
+      "source_locator": "Cole 2016 §2, p.2; explicitly attributed to Osatananda (1997)",
+      "status": "SECONDARY_REPORT_NOT_PRIMARY_TEXT",
+      "context": "Only as part of a larger word; tone neutralization reported."
+    }
+  ],
+  "interpretation_boundary": "These probes are not a balanced tone × vowel × quantity × coda matrix. The Cole lexical items are author field-note examples, not independent lexical gold; Osatananda distribution statements are secondary reports pending direct dissertation-page inspection. Do not infer missing cells or runtime tone rules.",
+  "runtime_policy": {
+    "automatic_tone_assignment": false,
+    "ipa_gold": false,
+    "ukrainian_mapping": false
+  }
+}
