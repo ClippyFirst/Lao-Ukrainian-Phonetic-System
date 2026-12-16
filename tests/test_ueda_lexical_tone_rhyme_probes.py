@@ -43,7 +43,10 @@ def test_ueda_lexical_probes_cover_all_five_tone_labels_and_rhyme_classes():
 def test_ueda_examples_preserve_profile_and_source_locators():
     data = load_probes()
     assert data["source"]["source_id"] == "SRC-UEDA"
-    assert "one 46-year-old Haysok" in data["source"]["profile"]
+    assert data["source"]["speaker_count"] == 1
+    assert data["source"]["speaker_age_years"] == 46
+    assert data["source"]["speaker_sex"] == "female"
+    assert data["source"]["locality"] == "Haysok, central Vientiane"
     assert all("printed p.107" in row["source_locator"] or "printed p.108" in row["source_locator"] for row in data["examples"])
     assert data["coverage"]["tone_categories"] == [
         "low-rising", "high-rising", "high-mid", "low-falling", "high-falling"
