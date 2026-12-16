@@ -219,3 +219,14 @@ The lexical forms and diacritics remain in source notation; `ipa` and Ukrainian 
 ## Cole lexical-probe merge verification — 2026-12-16
 
 PR [#318](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/318) merged as `7ed2980e386e9e7d9d2dc4f9eccca36764c661c6`; exact-head Verify [49823532871 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49823532871). Four Cole field-note pairs and five secondary Osatananda distribution statements are now schema-validated. This adds sparse source-located probes only; it does not complete lexical cell coverage or authorize runtime tone selection.
+
+
+## 2026-12-16 — Ueda (1994) source-located lexical tone × rhyme probes
+
+The J-STAGE full PDF was inspected as page images for printed pp.107–108. Nine lexical examples have been registered in `data/lao/ueda-1994-lexical-tone-rhyme-probes.json`, with a strict schema and regression tests. The examples include all five labels in Ueda's basic central-Vientiane tone system, plus the source's long-checked and short-checked examples:
+
+- Plain long rhymes: low-rising /pàa/ ‘fish’ [24]; high-rising /múu/ ‘hand’ [34]; high-mid /paa/ ‘forest’ [33]; low-falling /nàa/ ‘face’ [21]; high-falling /bâan/ ‘village’ [52].
+- Long checked rhymes: low-falling /hàak/ and high-falling /hâak/.
+- Short checked rhymes: high-rising /hét/ and high-mid /hèt/.
+
+The register preserves Ueda's source romanization, tone labels and numeric five-level contours. It does not normalize the source's bracketed phonetic forms into project IPA. The sample remains one 46-year-old Haysok informant and nine examples, not a balanced lexical tone × vowel × length × coda inventory. No runtime tone assignment, connected-speech contour selection or Ukrainian adaptation is enabled. The remaining lexical matrix requires more source-located words for each vowel and coda combination, with dialect/speaker metadata and independent adjudication.
