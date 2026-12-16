@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from lao_ukrainian.data import load_registry
 from lao_ukrainian.parser import parse_syllable
-from lao_ukrainian.phonology import classify_syllable_type, connected_speech_tone_variants, phonologize
+from lao_ukrainian.phonology import classify_syllable_type, connected_speech_tone_variants, determine_tone, phonologize
 from lao_ukrainian.phonetic_result import from_phonology
 from lao_ukrainian.target import practical_from_ipa, rank_ukrainian_candidates
 from pathlib import Path
@@ -152,9 +152,7 @@ class ToneRuleContractTests(unittest.TestCase):
         ):
             with self.subTest(coda=coda):
                 self.assertIsNone(classify_syllable_type(vowel, coda, custom_registry))
-                tone, status, rules = __import__(
-                    "lao_ukrainian.phonology", fromlist=["determine_tone"]
-                ).determine_tone(
+                tone, status, rules = determine_tone(
                     "ຂ", vowel, coda, None, registry=custom_registry
                 )
                 self.assertIsNone(tone)
