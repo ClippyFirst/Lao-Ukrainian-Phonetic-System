@@ -66,3 +66,17 @@ def phonologize(parsed, registry=None, ipa_profile=DEFAULT_ENGINE_PROFILE):
     )
     ipa=onset_ipa+vowel_ipa+coda_ipa
     return ipa,rules+profile_rules+([f"TONE:{tone}"] if tone else []),status,tone
+
+
+
+def connected_speech_tone_variants(tone: str | None, *, non_final_connected: bool = False) -> tuple[str, ...]:
+    """Return source-reported Vientiane surface-contour alternatives, not a prediction.
+
+    Ueda (1994, pp. 106–110) reports [24], [23] and [22] variation for the
+    low-rising category in non-final/connected contexts. The five-category
+    lexical tone remains unchanged; the function exposes alternatives only
+    when the caller explicitly supplies that prosodic context.
+    """
+    if not non_final_connected or tone != "low-rising":
+        return ()
+    return ("˨˦", "˨˧", "˨˨")
