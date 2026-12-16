@@ -1185,3 +1185,11 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - `LAO-CONNECTED-TONE-EVIDENCE-001`: DONE_VERIFIED for the bounded Yanagimura 25 ordered tone-pair register. `LAO-LEXICAL-TONE-RHYME-001`: PARTIAL — Cole's four probes and Ueda's nine examples are source-backed but not a balanced tone × vowel × quantity × coda corpus. `LAO-SURFACE-TONE-001`: PARTIAL — no deterministic contextual contour selector.
 - `LAO-LABIALIZATION-UKR-001`: PARTIAL / specialist-adjudication required; do not guess a general Ukrainian /Cʷ/ mapping. `LAO-IPA-GOLD-001`: DEFERRED / no independently adjudicated gold. Orthographic source-role derivation remains PARTIAL/BLOCKED where exact segmentation evidence is missing.
 - PR #145 remains open and intentionally untouched pending owner-level resolution of its neural-first CLI-default conflict with the adopted deterministic-default contract.
+
+
+## 2026-12-16 — Vientiane Lao additional-source search
+
+- **DONE_VERIFIED (research gate):** focused source search completed across Vientiane tone, Lao conversation and recent Lao speech resources; no new source met the criteria for source-located Vientiane lexical/acoustic coverage.
+- **PRESERVED:** Ueda's live/checked tone distribution is already represented in `tone_rhyme_evidence.json`; no duplicate cells were added. Yanagimura's 25 nonce-tone sequences remain contextual aggregate evidence, not lexical tone × rhyme coverage.
+- **BLOCKED / PARTIAL:** no reusable Vientiane lexical audio/token corpus with speaker-linked F0, focus/particle contexts and verified license was identified. MekongPhon's dialect and data-rights metadata remain insufficient for this target profile.
+- Acceptance remains PARTIAL for lexical tone × vowel × quantity × coda, contextual surface contours, connected speech and labialized-onset Ukrainian adaptation. No runtime or IPA gold promotion.
