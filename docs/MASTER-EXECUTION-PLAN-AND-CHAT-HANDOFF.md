@@ -5648,3 +5648,11 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Regression test covers an unknown coda and a registry coda whose final is unclassified; both must yield no tone and `TONE-NOT-ESTABLISHED-FOR-COMBINATION`.
 - Exact PR-head Verify run [49805446551 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49805446551); deterministic rule-profile benchmark [49805446644 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49805446644). No phonological rule or IPA value was added.
 - This closes the implementation fail-open defect only. Full lexical tone × rhyme coverage, contextual contour prediction and Ukrainian labialization policy remain PARTIAL / evidence-limited. Independent IPA gold/audio adjudication remains DEFERRED / OUT OF SCOPE.
+
+
+## Wildcard-tone fallback guard — 2026-12-16
+
+- PR [#314](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/314) merged as `aa508199c78d54621be64b1be26e619eac35b567`.
+- `determine_tone` now stops before wildcard lookup whenever rhyme classification is unresolved. A wildcard row may generalize only across an already classified live/dead rhyme; it cannot turn an unknown coda or short open monophthong into a tone-bearing known environment.
+- Regression test injects a synthetic class-wide wildcard rule and verifies both unresolved cases remain withheld. Exact PR-head Verify [49806208359 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49806208359); deterministic rule-profile benchmark [49806208556 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49806208556).
+- Together with PR #312, this closes the unknown-coda fail-open path and the wildcard fallback path. It does not add tone inventory, lexical coverage or IPA labels. LAO-PHON-001 remains PARTIAL.
