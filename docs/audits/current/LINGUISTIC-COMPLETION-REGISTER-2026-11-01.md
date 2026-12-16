@@ -1085,7 +1085,7 @@ Sources: https://mirrors.edge.kernel.org/CPAN/modules/by-module/Lingua/MBETHKE/ 
 
 | Workstream | Status | Evidence / acceptance |
 |---|---|---|
-| Short open monophthong classification | DONE_VERIFIED (implementation + regression; CI pending) | Ueda (1994, pp. 96, 104–105) says only long vowels and diphthongs form open syllables; short vowels normally require a coda. Runtime now withholds tone selection for short open monophthongs instead of classifying them as dead/checked. The non-final minor /a/ remains context-dependent. |
+| Short open monophthong classification | DONE_VERIFIED (exact PR-head verification) | Ueda (1994, pp. 96, 104–105) says only long vowels and diphthongs form open syllables; short vowels normally require a coda. Runtime now withholds tone selection for short open monophthongs instead of classifying them as dead/checked. The non-final minor /a/ remains context-dependent. |
 | Connected low-rising surface variants | PARTIAL | New helper returns [24], [23], [22] only for explicitly supplied non-final connected context; lexical category remains low-rising. No deterministic variant selection or acoustic model. |
 | Complete lexical tone × rhyme distribution | PARTIAL | Ueda's basic five-tone inventory and rhyme classes are encoded; exact lexical cells and instrumental contours remain absent. |
 | Labialized onset → Ukrainian adaptation | BLOCKED / evidence-limited | Erickson's unit-phoneme analysis conflicts with Ueda's treatment of written C+w sequences as rhyme glide/deletion in examined examples. Acceptance: reconcile dialect and lexeme scope, then approve target representation; do not map all /Cʷ/ to «кв». |
