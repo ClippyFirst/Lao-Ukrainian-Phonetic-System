@@ -1193,3 +1193,51 @@ No phonological rule, IPA gold label, benchmark score or generated artifact was 
 - **PRESERVED:** Ueda's live/checked tone distribution is already represented in `tone_rhyme_evidence.json`; no duplicate cells were added. Yanagimura's 25 nonce-tone sequences remain contextual aggregate evidence, not lexical tone × rhyme coverage.
 - **BLOCKED / PARTIAL:** no reusable Vientiane lexical audio/token corpus with speaker-linked F0, focus/particle contexts and verified license was identified. MekongPhon's dialect and data-rights metadata remain insufficient for this target profile.
 - Acceptance remains PARTIAL for lexical tone × vowel × quantity × coda, contextual surface contours, connected speech and labialized-onset Ukrainian adaptation. No runtime or IPA gold promotion.
+
+
+## 2026-12-16 — Vientiane Lao additional-source search and current-main status
+
+- **DONE_VERIFIED:** documentation PR #324 merged; current main `decac5ec31ae978d012548311437ed4a3eb7b00a` passed hosted Verify run [49904015654](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49904015654).
+- **DONE_VERIFIED (research gate):** focused source search completed across Vientiane tone, Lao conversation and recent Lao speech resources; no new source met the criteria for source-located Vientiane lexical/acoustic coverage.
+- **PRESERVED:** Ueda's live/checked tone distribution is already represented in `tone_rhyme_evidence.json`; no duplicate cells were added. Yanagimura's 25 nonce-tone sequences remain contextual aggregate evidence, not lexical tone × rhyme coverage.
+- **BLOCKED / PARTIAL:** no reusable Vientiane lexical audio/token corpus with speaker-linked F0, focus/particle contexts and verified license was identified. MekongPhon's dialect and data-rights metadata remain insufficient for this target profile.
+- Acceptance remains PARTIAL for lexical tone × vowel × quantity × coda, contextual surface contours, connected speech and labialized-onset Ukrainian adaptation. No runtime or IPA gold promotion.
+
+
+## LDC Babel Vientiane corpus candidate — 2026-12-17
+
+| Workstream | Status | Evidence / acceptance criterion |
+|---|---|---|
+| LAO-LDC-BABEL-METADATA-001 | DONE_VERIFIED (catalogue/LSP scope only) | Official LDC catalogue and LSP identify ~207 hours of Vientiane-region 2013 conversational and scripted telephone speech, native-speaker design, aggregate age/gender, audio formats, UTF-8 transcripts, word-level X-SAMPA phonemic transcription, and the LSP's six-tone analysis. Exact package manifest and per-speaker metadata are not yet inspected. |
+| LAO-LDC-BABEL-RIGHTS-001 | DONE_VERIFIED (non-member agreement terms only) | Exact non-member agreement located; non-commercial linguistic research only, limited excerpts, signed agreement required, no redistribution. This is not a blanket permission for repository data hosting. Other agreement types not reviewed. |
+| LAO-LDC-BABEL-ACOUSTIC-PILOT-001 | BLOCKED (data access) | Acceptance: obtain a suitable signed LDC agreement and corpus delivery; inspect manifest and speaker/transcript/audio linkage; annotate a stratified Vientiane pilot with speaker-, lexical-, rhyme-, tone- and context-linked F0/duration/voice-quality measurements; complete specialist review. No runtime rule or IPA gold until that evidence exists. |
+
+The six-tone LSP database analysis is retained separately from Ueda's five-tone account. No tone-system merger, lexical IPA inference, raw data copy, or runtime change is permitted by this source review.
+
+
+## LDC2017S08 evidence registry verification — 2026-12-17
+
+| Checkpoint | Status | Evidence |
+|---|---|---|
+| LAO-LDC-BABEL-REGISTRY-TESTS-001 | DONE_VERIFIED | Evidence/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53`; Verify [49925067625 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49925067625). Registry audit, Python tests, generated-data checks, browser-engine tests and Chromium UI tests passed. |
+| LAO-LDC-BABEL-LOCAL-TEST-001 | BLOCKED | Local clone and pytest command could not start because DNS resolution for github.com failed; hosted CI is the available verification. |
+
+Evidence/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53` is the verified code/data checkpoint; subsequent commits only synchronized documentation. See current PR #325 for the latest documentation revision. No runtime code or test changes followed the passing evidence/test commit.
+
+
+## 2026-12-17 — Ueda (1994) live/checked tone licensing
+
+| Workstream | Status | Evidence / acceptance criterion |
+|---|---|---|
+| LAO-UEDA-TONE-RHYME-CLAIM-001 | DONE_VERIFIED after exact-head CI | Existing Ueda source scope and source-linked claim now encode live/checked rhyme tone licensing with printed-page locators. |
+| LAO-VIENTIANE-LEXICAL-ACOUSTIC-CROSSPRODUCT-001 | PARTIAL / EVIDENCE-LIMITED | Ueda is one informant and descriptive, not an acoustic corpus. Acceptance requires balanced lexical items across tone × vowel × quantity × coda, multiple speaker profiles, aligned audio and measured F0/duration/phonation, plus rights-cleared access. |
+
+No tone contour runtime expansion is authorized by this evidence.
+
+
+## Ueda (1994) tone-rhyme evidence verification closeout — 2026-12-17
+
+- Evidence/test head: 5f724c8dfe2129929bd52c5a9093e2f6897370df.
+- Exact Verify [49997026161 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49997026161): 400 Python tests, 211 Node/browser-engine tests, 30 Chromium UI tests, evidence/data audits, generated-data reproducibility and built-page/relative-asset checks.
+- This verifies the expanded SRC-UEDA source scope, linked claim and regression test. It does not provide multi-speaker lexical acoustic measurements or complete tone × vowel × quantity × coda coverage.
+- PR #325 remains open and unmerged; PR #145 remains untouched. No deployment was performed.

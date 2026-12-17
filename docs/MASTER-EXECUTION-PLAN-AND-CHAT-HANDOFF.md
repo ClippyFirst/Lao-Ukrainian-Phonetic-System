@@ -5745,3 +5745,46 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Ueda's live/checked distribution is already represented in `tone_rhyme_evidence.json`: live rhymes permit all five tones; long checked rhymes two falling tones; short checked rhymes high-rising and high-mid. This is one Haysok informant's source analysis, not a complete lexical inventory.
 - Enfield (2015) provides conversational repair/particle context but not confirmed Vientiane provenance or tone-aligned phonetic measures. MekongPhon (2026) has 367k Lao orthography–IPA pairs but dialect subset, speaker/style metadata, tone/length convention, audio and exact data license remain unverified from the available paper description. No new lexical IPA values were imported.
 - **Status unchanged:** lexical tone × vowel × quantity × coda PARTIAL; contextual surface contour predictor PARTIAL; Vientiane conversation/focus/particle phonetics PARTIAL; Ukrainian /Cʷ/ adaptation specialist review required; independent IPA gold DEFERRED. PR #145 remains untouched.
+
+
+## Current-main and Vientiane evidence-search closeout — 2026-12-16
+
+- Documentation PR [#324](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/324) merged; current `main` is `decac5ec31ae978d012548311437ed4a3eb7b00a`; hosted Verify [49904015654 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49904015654).
+- A focused search of Ueda (1994), Yanagimura (2011/2013), Osatananda (1997), Enfield's Lao conversation corpus and recent Lao speech resources found no additional source-located, rights-cleared Vientiane lexical/audio corpus that fills the remaining acceptance criteria.
+- Ueda's live/checked distribution is already represented in `tone_rhyme_evidence.json`: live rhymes permit all five tones; long checked rhymes two falling tones; short checked rhymes high-rising and high-mid. This is one Haysok informant's source analysis, not a complete lexical inventory.
+- Enfield (2015) provides conversational repair/particle context but not confirmed Vientiane provenance or tone-aligned phonetic measures. MekongPhon (2026) has 367k Lao orthography–IPA pairs but dialect subset, speaker/style metadata, tone/length convention, audio and exact data license remain unverified from the available paper description. No new lexical IPA values were imported.
+- **Status unchanged:** lexical tone × vowel × quantity × coda PARTIAL; contextual surface contour predictor PARTIAL; Vientiane conversation/focus/particle phonetics PARTIAL; Ukrainian /Cʷ/ adaptation specialist review required; independent IPA gold DEFERRED. PR #145 remains untouched.
+
+
+## LDC Babel Lao corpus candidate reconciled — 2026-12-17
+
+- Re-inspected the already-registered source `SRC-LDC-BABEL-LAO-2017` against the official LDC catalogue, the 17-page Lao Language Specific Peculiarities document, and the exact non-member user agreement. This is a refinement of an existing source record, not a duplicate corpus registration.
+- The LDC catalogue reports approximately 207 hours of 2013 conversational and scripted telephone speech for the Vientiane dialect region, native-speaker recording design, ages 16–60, approximately equal gender distribution, UTF-8 transcripts, 8 kHz/8-bit A-law SPHERE and 48 kHz/24-bit PCM WAV.
+- The companion LSP says its database's word-level phonemic transcriptions use X-SAMPA (pp. 7–8), its source-specific database analysis adopts six tones (pp. 12–15), and word segmentation uses POS/dictionary guidance. Keep this six-tone analysis distinct from Ueda's five-tone description; do not treat it as measured F0 or project IPA gold. The public sample does not expose token-level F0 measurements. The exact full-package speaker metadata, phonemic annotation files, and audio/transcript alignment remain uninspected.
+- Added the exact LDC non-member agreement as a separate rights source. The agreement PDF itself is undated (the 2017 date belongs to the corpus citation, not the agreement); it permits only non-commercial linguistic education/research/technology development, allows limited excerpts in reports, requires a signed agreement, and prohibits further publication, retransmission, disclosure, copying, reproduction or redistribution. No audio/transcripts or bulk derivatives may be committed to this public repository under that agreement. For-profit and not-for-profit member terms were not reviewed.
+- Updated the existing source row, added two source-scoped claims and regression coverage. No new runtime rule, lexical IPA, Ukrainian output, F0 value, gold label, or corpus artifact was added.
+- **Status:** source metadata and rights terms are DONE_VERIFIED; actual data access and analysis remain BLOCKED pending a suitable signed agreement and delivery. Acceptance requires package-manifest inspection, speaker/dialect and transcript/audio linkage audit, a bounded Vientiane lexical pilot with measured F0/duration/voice-quality values, and specialist review of the source-specific six-tone versus five-tone analysis.
+
+
+## Verification closeout for LDC2017S08 source reconciliation — 2026-12-17
+
+- Evidence/test commit: `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53`; exact hosted Verify run [49925067625 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49925067625), including source-registry audit, Python tests, generated-data checks, browser-engine tests and Chromium UI tests.
+- Evidence/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53` passed the exact hosted Verify run. Subsequent commits only synchronized provenance and verification documentation; no runtime, schema, evidence values or tests changed after the passing evidence/test commit. See PR #325 for the current documentation head.
+- Local verification attempt: `git clone --depth 1 --branch docs/lao-source-search-handoff-reconcile-2026-12-16 https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System.git /tmp/lao-repo && cd /tmp/lao-repo && python -m pytest -q tests/test_source_registry.py` — BLOCKED before checkout because this environment could not resolve `github.com`; no local test pass is claimed.
+- PR [#325](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/325) remains open and unmerged. PR #145 remains untouched and divergent.
+
+
+## Ueda (1994) live/checked rhyme-tone licensing — 2026-12-17
+
+- Expanded the existing SRC-UEDA source scope with full-text locators for the short/long vowel inventory, nine codas, live/checked rhyme definitions and tone licensing.
+- Added claim CLM-LAO-UEDA-LIVE-CHECKED-TONE-LICENSING to preserve the distinction: all five tones on live rhymes; [34]/[33] on short checked; [21]/[52] on long checked.
+- Contour numbers are the author's approximate pitch-level notation, not Hz or measured F0. Examples are phonemic lexical forms; the article supplies no audio, instrumented duration/formant/F0 dataset or multi-speaker statistics.
+- Keep this one-informant Vientiane evidence separate from LSP's six-tone database analysis. No runtime or Ukrainian mapping changed.
+
+
+## Ueda (1994) tone-rhyme evidence verification closeout — 2026-12-17
+
+- Evidence/test head: 5f724c8dfe2129929bd52c5a9093e2f6897370df.
+- Exact Verify [49997026161 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49997026161): 400 Python tests, 211 Node/browser-engine tests, 30 Chromium UI tests, evidence/data audits, generated-data reproducibility and built-page/relative-asset checks.
+- This verifies the expanded SRC-UEDA source scope, linked claim and regression test. It does not provide multi-speaker lexical acoustic measurements or complete tone × vowel × quantity × coda coverage.
+- PR #325 remains open and unmerged; PR #145 remains untouched. No deployment was performed.
