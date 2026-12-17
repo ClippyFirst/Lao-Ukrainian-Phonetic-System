@@ -289,12 +289,15 @@ Verify #4526 / [run 44035383672 — SUCCESS](https://github.com/ClippyFirst/Lao-
 Lao and ASCII decimal digits are expanded with the pinned CLDR Lao spellout rules before the IPA-first pipeline. Standalone and embedded cardinal tokens are supported; dates, times, ranges, currency, percentages, identifiers and other context-dependent forms are preserved with an explicit unresolved status rather than guessed. Details, provenance and limits: [numeric spellout and IPA](docs/numeric-spellout-and-ipa.md). This is orthographic number expansion, not an independent phonetic gold source.
 
 
-## Neural CLI stage boundary
+## CLI default: neural IPA-first stage
 
-The deterministic rules engine remains the default CLI engine. When a MekongPhon engine is selected explicitly, the CLI now stops after stage 1 (Lao → raw/typed IPA) by default. Add `--to-ukrainian` to invoke the separate IPA → Ukrainian adapter. This is a CLI contract only; it does not change the static GitHub Pages engine or claim neural inference in the browser.
+The Python CLI now defaults to the pinned MekongPhon tonal model for Lao orthography → raw/typed IPA. It stops after stage 1 by default. Add --to-ukrainian to invoke the separate typed-IPA → Ukrainian adapter. The deterministic rules and hybrid engines remain explicit alternatives; there is no silent fallback if optional neural dependencies are missing.
 
 ```bash
-lao-ua "ຂາ" --engine mekongphon-tonal             # IPA only
-lao-ua "ຂາ" --engine mekongphon-tonal --to-ukrainian  # IPA then Ukrainian
-lao-ua "ຂາ" --engine rules                        # deterministic rules remain default
+lao-ua "ຂາ"                                  # pinned MekongPhon tonal → IPA only
+lao-ua "ຂາ" --to-ukrainian                   # explicit IPA → Ukrainian stage 2
+lao-ua "ຂາ" --engine rules                   # explicit deterministic alternative
+lao-ua "ຂາ" --engine mekongphon-nontonal      # pinned non-tonal IPA alternative
 ```
+
+This change applies to the Python CLI. The public static GitHub Pages UI remains a browser-native deterministic engine; a separate inference backend is still required before the website can execute MekongPhon Neural. No deployment or browser-runtime claim is made.

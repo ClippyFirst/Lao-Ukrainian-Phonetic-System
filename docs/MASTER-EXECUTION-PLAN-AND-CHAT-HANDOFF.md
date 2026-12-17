@@ -5745,3 +5745,15 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Ueda's live/checked distribution is already represented in `tone_rhyme_evidence.json`: live rhymes permit all five tones; long checked rhymes two falling tones; short checked rhymes high-rising and high-mid. This is one Haysok informant's source analysis, not a complete lexical inventory.
 - Enfield (2015) provides conversational repair/particle context but not confirmed Vientiane provenance or tone-aligned phonetic measures. MekongPhon (2026) has 367k Lao orthography–IPA pairs but dialect subset, speaker/style metadata, tone/length convention, audio and exact data license remain unverified from the available paper description. No new lexical IPA values were imported.
 - **Status unchanged:** lexical tone × vowel × quantity × coda PARTIAL; contextual surface contour predictor PARTIAL; Vientiane conversation/focus/particle phonetics PARTIAL; Ukrainian /Cʷ/ adaptation specialist review required; independent IPA gold DEFERRED. PR #145 remains untouched.
+
+
+## Runtime engine continuation — neural-first CLI default (2026-12-17)
+
+- Current main base: decac5ec31ae9789f8a8c2df7d7d8d67bf326fc4 (the exact base SHA is decac5ec31ae9789f8a8c2df7d7d8d67bf326fc4); dedicated branch: engine/ipa-first-neural-default-2026-12-17; draft PR #326.
+- Ported the already-developed MekongPhon stage-1 contract onto current main rather than replaying stale PR #145 (24 commits ahead / 465 behind at inspection). Current-main model-weight SHA-256 integrity checks were preserved.
+- Python CLI default is now mekongphon-tonal; default execution returns inspectable typed IPA only. --to-ukrainian explicitly invokes stage 2. rules, hybrid-v2 and meta-hybrid-v3 remain explicit alternatives. Missing optional neural dependencies fail visibly; no silent rules fallback.
+- Existing tests that specifically exercise deterministic profile/preview behavior now pass --engine rules explicitly.
+- Exact tested head f62427f430bf13a0022843ae55e7f034787dbc26: Verify [50060444897 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/50060444897), including 400 Python tests, Node/browser-engine tests, build, generated-data reproducibility, Chromium UI and built-page asset checks. Earlier red run [50060154244] exposed four profile tests that implicitly relied on the former CLI default; those tests were corrected to select rules explicitly.
+- No phonological inventory, source IPA, Ukrainian correspondence, model weights, generated browser data, or gold corpus changed. Static GitHub Pages remains deterministic/browser-native; deploying neural inference requires a separate backend and is not part of this PR.
+- PR #145 remains open and unmerged for owner reconciliation; its branch is stale/diverged and is not the branch used for this current-main continuation. No merge or deployment was performed.
+- Scientific readiness remains unchanged: independent adjudicated Lao IPA gold is still zero; the CLI default change is an engineering pipeline decision, not empirical validation of MekongPhon output for every Lao variety.

@@ -584,3 +584,11 @@ The Wiktionary sample has been verified against exact raw source wikitext for al
 - The LaoNLP CSV audit utility is being made more precise: exact repeated headers are reported separately from malformed header-like rows, rather than labelling all `Type=Type` rows as exact repeats. Regression tests cover this distinction.
 - The raw MIT CSV remains excluded. A 34,937-entry filtered Lao-only derivative is already present under `data/lao/lexical-hints/`; it is consumed only when explicitly passed to the diagnostic matcher and emits `SOFT_HINT_ONLY` alternatives. This is a data/software artifact, not a validated segmenter or production G2P input.
 - Four Wiktionary entries have generated IPA provenance verified from exact raw source wikitext; their Lua module, template wrapper and docs revisions are pinned. Whole-corpus Kaikki provenance remains PARTIAL.
+
+
+## Runtime engine status — 2026-12-17
+
+- Draft PR #326 changes the Python CLI default to pinned MekongPhon tonal IPA-only stage 1; Ukrainian adaptation is explicit via --to-ukrainian. Deterministic rules/hybrid engines remain selectable alternatives; no silent fallback.
+- Exact tested head f62427f430bf13a0022843ae55e7f034787dbc26; Verify [50060444897 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/50060444897). All configured Python, Node, build, generated-data, Chromium and built-page checks passed.
+- Static Pages remains browser-native deterministic and has not been migrated to neural inference. This needs a separately deployed inference backend; no deployment was attempted.
+- No IPA/UA mapping or research evidence was added. Linguistic accuracy and independent gold status remain unchanged. PR #145 is stale/diverged and remains open pending owner reconciliation.
