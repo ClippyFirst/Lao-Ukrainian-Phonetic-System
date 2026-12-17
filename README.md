@@ -282,19 +282,22 @@ Verify #4525 / [run 44035119603 — SUCCESS](https://github.com/ClippyFirst/Lao-
 
 ## Exact-head verification — coda reconciliation and reporting sync (2026-11-17)
 
-Verify #4526 / [run 44035383672 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/44035383672) passed on exact PR head `843b7695afd983b4dddd573eb570af80a71cbea2`. All configured steps passed: IPA-gold schema, repository/data/evidence audit, Python tests, external-G2P syntax/CLI, locked browser dependencies, browser engine, build/canonical data generation, generated-data reproducibility, real Chromium UI, and built-page/relative-asset checks. This head contains the coda source-conflict claim, nine-item audit invariant, fail-closed ກາຢ regression, and canonical docs/README synchronization. Registry: 81 unique sources / 105 unique claims; no duplicates or missing claim-source references. Branch comparison at this checkpoint: 132 ahead / 0 behind main. PR #247 remains open and unmerged; PR #145 remains open and untouched (24 ahead / 374 behind main; neural-first default conflicts with deterministic-default contract).
+Verify #4526 / [run 44035383672 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/44035383672) passed on exact PR head `843b7695afd983b4dddd573eb570af80a71cbea2`. All configured steps passed: IPA-gold schema, repository/data/evidence audit, Python tests, external-G2P syntax/CLI, locked browser dependencies, browser engine, build/canonical data generation, generated-data reproducibility, real Chromium UI, and built-page/relative-asset checks. This head contains the coda source-conflict claim, nine-item audit invariant, fail-closed ກາຢ regression, and canonical docs/README synchronization. Registry: 81 unique sources / 105 unique claims; no duplicates or missing claim-source references. Branch comparison at this checkpoint: 132 ahead / 0 behind main. PR #247 remains open and unmerged; PR #145 remains open, unmerged and stale/diverged (24 ahead / 465 behind main); the current-main port is tracked in PR #326.
 
 ## Numeric input → Lao words → IPA
 
 Lao and ASCII decimal digits are expanded with the pinned CLDR Lao spellout rules before the IPA-first pipeline. Standalone and embedded cardinal tokens are supported; dates, times, ranges, currency, percentages, identifiers and other context-dependent forms are preserved with an explicit unresolved status rather than guessed. Details, provenance and limits: [numeric spellout and IPA](docs/numeric-spellout-and-ipa.md). This is orthographic number expansion, not an independent phonetic gold source.
 
 
-## Neural CLI stage boundary
+## CLI default: neural IPA-first stage
 
-The deterministic rules engine remains the default CLI engine. When a MekongPhon engine is selected explicitly, the CLI now stops after stage 1 (Lao → raw/typed IPA) by default. Add `--to-ukrainian` to invoke the separate IPA → Ukrainian adapter. This is a CLI contract only; it does not change the static GitHub Pages engine or claim neural inference in the browser.
+The Python CLI now defaults to the pinned MekongPhon tonal model for Lao orthography → raw/typed IPA. Install the optional neural dependencies first with `pip install -e '.[neural]'`. It stops after stage 1 by default. Add --to-ukrainian to invoke the separate typed-IPA → Ukrainian adapter. The deterministic rules and hybrid engines remain explicit alternatives; there is no silent fallback if optional neural dependencies are missing.
 
 ```bash
-lao-ua "ຂາ" --engine mekongphon-tonal             # IPA only
-lao-ua "ຂາ" --engine mekongphon-tonal --to-ukrainian  # IPA then Ukrainian
-lao-ua "ຂາ" --engine rules                        # deterministic rules remain default
+lao-ua "ຂາ"                                  # pinned MekongPhon tonal → IPA only
+lao-ua "ຂາ" --to-ukrainian                   # explicit IPA → Ukrainian stage 2
+lao-ua "ຂາ" --engine rules                   # explicit deterministic alternative
+lao-ua "ຂາ" --engine mekongphon-nontonal      # pinned non-tonal IPA alternative
 ```
+
+This change applies to the Python CLI. The public static GitHub Pages UI remains a browser-native deterministic engine; a separate inference backend is still required before the website can execute MekongPhon Neural. No deployment or browser-runtime claim is made.

@@ -87,7 +87,7 @@ class MekongPhonReferenceProfileTests(unittest.TestCase):
 
     def test_cli_defaults_to_hybrid_profile(self):
         output = StringIO()
-        with patch("sys.argv", ["lao-ua", "ດວງ", "--json"]), redirect_stdout(output):
+        with patch("sys.argv", ["lao-ua", "ດວງ", "--engine", "rules", "--json"]), redirect_stdout(output):
             cli_main()
         payload = json.loads(output.getvalue())
         self.assertEqual(payload["syllables"][0]["phonemic_ipa"], "duaːŋ")
@@ -97,7 +97,7 @@ class MekongPhonReferenceProfileTests(unittest.TestCase):
         output = StringIO()
         with patch(
             "sys.argv",
-            ["lao-ua", "ດວງ", "--ipa-profile", "mekongphon-reference", "--json"],
+            ["lao-ua", "ດວງ", "--engine", "rules", "--ipa-profile", "mekongphon-reference", "--json"],
         ), redirect_stdout(output):
             cli_main()
         payload = json.loads(output.getvalue())
@@ -144,7 +144,7 @@ class MekongPhonReferenceProfileTests(unittest.TestCase):
 
     def test_hybrid_cli_selects_profile_without_neural_engine(self):
         output = StringIO()
-        with patch("sys.argv", ["lao-ua", "ດວງ", "--ipa-profile", HYBRID_PROFILE, "--json"]), redirect_stdout(output):
+        with patch("sys.argv", ["lao-ua", "ດວງ", "--engine", "rules", "--ipa-profile", HYBRID_PROFILE, "--json"]), redirect_stdout(output):
             cli_main()
         payload = json.loads(output.getvalue())
         self.assertEqual(payload["syllables"][0]["phonemic_ipa"], "duaːŋ")

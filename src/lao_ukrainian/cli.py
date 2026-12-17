@@ -14,8 +14,8 @@ def main():
     ap.add_argument(
         "--engine",
         choices=("rules", "mekongphon-tonal", "mekongphon-nontonal", "hybrid-v2", "meta-hybrid-v3"),
-        default="rules",
-        help="rules is the default; MekongPhon downloads optional neural weights on first use",
+        default="mekongphon-tonal",
+        help="MekongPhon tonal is the default IPA stage; rules and hybrid engines are explicit alternatives",
     )
     ap.add_argument("--revision", help="Hugging Face model commit SHA (recommended for reproducibility)")
     ap.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
