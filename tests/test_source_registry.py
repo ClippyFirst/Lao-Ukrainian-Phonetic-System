@@ -57,3 +57,21 @@ def test_ldc_babel_lao_source_has_scoped_phonemic_metadata_and_license_gate():
     assert "non-commercial" in rights_claim["claim"]
     assert "prohibits" in rights_claim["claim"]
     assert {"SRC-LDC-BABEL-LAO-2017", "SRC-LDC-LAO-NONMEMBER-AGREEMENT"} <= source_ids
+
+
+def test_ueda_live_checked_tone_licensing_is_explicit_and_scoped():
+    with (ROOT / "data" / "evidence" / "sources.csv").open(encoding="utf-8", newline="") as stream:
+        sources = list(csv.DictReader(stream))
+    with (ROOT / "data" / "evidence" / "claims.csv").open(encoding="utf-8", newline="") as stream:
+        claims = list(csv.DictReader(stream))
+
+    ueda = next(row for row in sources if row["source_id"] == "SRC-UEDA")
+    claim = next(row for row in claims if row["claim_id"] == "CLM-LAO-UEDA-LIVE-CHECKED-TONE-LICENSING")
+
+    assert "nine vowel qualities" in ueda["scope"]
+    assert "/p,t,k,ʔ,m,n,ŋ,y,w/" in ueda["scope"]
+    assert "all five tones" in ueda["scope"]
+    assert "short checked" in ueda["scope"] and "long checked" in ueda["scope"]
+    assert claim["status"] == "established_scoped"
+    assert claim["evidence_ids"] == "SRC-UEDA"
+    assert "not measured F0 values" in claim["claim"]

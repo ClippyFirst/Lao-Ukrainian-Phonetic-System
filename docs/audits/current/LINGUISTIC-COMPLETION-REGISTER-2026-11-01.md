@@ -1223,3 +1223,13 @@ The six-tone LSP database analysis is retained separately from Ueda's five-tone 
 | LAO-LDC-BABEL-LOCAL-TEST-001 | BLOCKED | Local clone and pytest command could not start because DNS resolution for github.com failed; hosted CI is the available verification. |
 
 Evidence/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53` is the verified code/data checkpoint; subsequent commits only synchronized documentation. See current PR #325 for the latest documentation revision. No runtime code or test changes followed the passing evidence/test commit.
+
+
+## 2026-12-17 — Ueda (1994) live/checked tone licensing
+
+| Workstream | Status | Evidence / acceptance criterion |
+|---|---|---|
+| LAO-UEDA-TONE-RHYME-CLAIM-001 | DONE_VERIFIED after exact-head CI | Existing Ueda source scope and source-linked claim now encode live/checked rhyme tone licensing with printed-page locators. |
+| LAO-VIENTIANE-LEXICAL-ACOUSTIC-CROSSPRODUCT-001 | PARTIAL / EVIDENCE-LIMITED | Ueda is one informant and descriptive, not an acoustic corpus. Acceptance requires balanced lexical items across tone × vowel × quantity × coda, multiple speaker profiles, aligned audio and measured F0/duration/phonation, plus rights-cleared access. |
+
+No tone contour runtime expansion is authorized by this evidence.

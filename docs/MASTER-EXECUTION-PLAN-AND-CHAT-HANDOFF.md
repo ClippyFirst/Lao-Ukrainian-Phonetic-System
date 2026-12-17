@@ -5772,3 +5772,11 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Evidence/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53` passed the exact hosted Verify run. Subsequent commits only synchronized provenance and verification documentation; no runtime, schema, evidence values or tests changed after the passing evidence/test commit. See PR #325 for the current documentation head.
 - Local verification attempt: `git clone --depth 1 --branch docs/lao-source-search-handoff-reconcile-2026-12-16 https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System.git /tmp/lao-repo && cd /tmp/lao-repo && python -m pytest -q tests/test_source_registry.py` — BLOCKED before checkout because this environment could not resolve `github.com`; no local test pass is claimed.
 - PR [#325](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/pull/325) remains open and unmerged. PR #145 remains untouched and divergent.
+
+
+## Ueda (1994) live/checked rhyme-tone licensing — 2026-12-17
+
+- Expanded the existing SRC-UEDA source scope with full-text locators for the short/long vowel inventory, nine codas, live/checked rhyme definitions and tone licensing.
+- Added claim CLM-LAO-UEDA-LIVE-CHECKED-TONE-LICENSING to preserve the distinction: all five tones on live rhymes; [34]/[33] on short checked; [21]/[52] on long checked.
+- Contour numbers are the author's approximate pitch-level notation, not Hz or measured F0. Examples are phonemic lexical forms; the article supplies no audio, instrumented duration/formant/F0 dataset or multi-speaker statistics.
+- Keep this one-informant Vientiane evidence separate from LSP's six-tone database analysis. No runtime or Ukrainian mapping changed.

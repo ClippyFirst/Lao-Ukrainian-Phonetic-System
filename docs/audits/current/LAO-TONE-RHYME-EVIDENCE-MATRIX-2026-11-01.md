@@ -310,3 +310,18 @@ The already-registered LDC2017S08 source is a meaningful candidate for future co
 
 
 **Verification closeout:** LDC source/claim/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53` passed exact-head Verify [49925067625 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49925067625). The evidence/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53` is the verified code/data checkpoint; subsequent commits only synchronized documentation. See current PR #325 for the latest documentation revision. Local pytest was blocked by DNS failure resolving github.com.
+
+
+## Ueda (1994) — Vientiane Lao tone licensing by live/checked rhyme — 2026-12-17
+
+The existing SRC-UEDA source record now captures the full-text rhyme/tone restrictions rather than only the abstract-level inventory.
+
+| Rhyme type | Permitted tone categories in Ueda's five-tone base analysis |
+|---|---|
+| Live (open, nasal-coda or glide-coda) | All five: low-rising [24], high-rising [34], high-mid level [33], low-falling [21], high-falling [52] |
+| Short checked (/p, t, k, ʔ/) | High-rising [34] and high-mid level [33] |
+| Long checked (/p, t, k, ʔ/) | Low-falling [21] and high-falling [52] |
+
+Ueda's core inventory is nine vowel qualities with short/long pairs and three diphthongs /ia, ɯa, ua/. Long vowels and diphthongs may be open; short vowels ordinarily require a coda. The nine phonological codas are /p, t, k, ʔ, m, n, ŋ, y, w/. The paper gives lexical examples and contour descriptions, but they are not instrumental F0 measurements and no accompanying audio or token-level acoustic dataset is supplied.
+
+**Scope:** one 46-year-old Haysok informant, born and raised in central Vientiane. These constraints are source-scoped descriptive evidence, not a balanced lexical corpus or multi-speaker acoustic cross-product. Keep Ueda's five-tone account separate from the six-tone LSP database analysis and from other Lao varieties. No new runtime rule or IPA gold is introduced.
