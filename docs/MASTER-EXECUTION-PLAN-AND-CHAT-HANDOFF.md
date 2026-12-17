@@ -5780,3 +5780,11 @@ The remaining benchmark workflows on exact merge commit `a687a9c64243f73f74a7a7f
 - Added claim CLM-LAO-UEDA-LIVE-CHECKED-TONE-LICENSING to preserve the distinction: all five tones on live rhymes; [34]/[33] on short checked; [21]/[52] on long checked.
 - Contour numbers are the author's approximate pitch-level notation, not Hz or measured F0. Examples are phonemic lexical forms; the article supplies no audio, instrumented duration/formant/F0 dataset or multi-speaker statistics.
 - Keep this one-informant Vientiane evidence separate from LSP's six-tone database analysis. No runtime or Ukrainian mapping changed.
+
+
+## Ueda (1994) tone-rhyme evidence verification closeout — 2026-12-17
+
+- Evidence/test head: 5f724c8dfe2129929bd52c5a9093e2f6897370df.
+- Exact Verify [49997026161 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49997026161): 400 Python tests, 211 Node/browser-engine tests, 30 Chromium UI tests, evidence/data audits, generated-data reproducibility and built-page/relative-asset checks.
+- This verifies the expanded SRC-UEDA source scope, linked claim and regression test. It does not provide multi-speaker lexical acoustic measurements or complete tone × vowel × quantity × coda coverage.
+- PR #325 remains open and unmerged; PR #145 remains untouched. No deployment was performed.

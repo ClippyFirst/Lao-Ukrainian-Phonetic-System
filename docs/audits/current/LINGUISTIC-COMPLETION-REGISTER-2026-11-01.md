@@ -1233,3 +1233,11 @@ Evidence/test commit `17be501f99bf368ff23a9b1f4d39e40e9aa8ac53` is the verified 
 | LAO-VIENTIANE-LEXICAL-ACOUSTIC-CROSSPRODUCT-001 | PARTIAL / EVIDENCE-LIMITED | Ueda is one informant and descriptive, not an acoustic corpus. Acceptance requires balanced lexical items across tone × vowel × quantity × coda, multiple speaker profiles, aligned audio and measured F0/duration/phonation, plus rights-cleared access. |
 
 No tone contour runtime expansion is authorized by this evidence.
+
+
+## Ueda (1994) tone-rhyme evidence verification closeout — 2026-12-17
+
+- Evidence/test head: 5f724c8dfe2129929bd52c5a9093e2f6897370df.
+- Exact Verify [49997026161 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49997026161): 400 Python tests, 211 Node/browser-engine tests, 30 Chromium UI tests, evidence/data audits, generated-data reproducibility and built-page/relative-asset checks.
+- This verifies the expanded SRC-UEDA source scope, linked claim and regression test. It does not provide multi-speaker lexical acoustic measurements or complete tone × vowel × quantity × coda coverage.
+- PR #325 remains open and unmerged; PR #145 remains untouched. No deployment was performed.

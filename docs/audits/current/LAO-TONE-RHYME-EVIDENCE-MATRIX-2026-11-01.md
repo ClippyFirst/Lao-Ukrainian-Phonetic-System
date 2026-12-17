@@ -325,3 +325,11 @@ The existing SRC-UEDA source record now captures the full-text rhyme/tone restri
 Ueda's core inventory is nine vowel qualities with short/long pairs and three diphthongs /ia, ɯa, ua/. Long vowels and diphthongs may be open; short vowels ordinarily require a coda. The nine phonological codas are /p, t, k, ʔ, m, n, ŋ, y, w/. The paper gives lexical examples and contour descriptions, but they are not instrumental F0 measurements and no accompanying audio or token-level acoustic dataset is supplied.
 
 **Scope:** one 46-year-old Haysok informant, born and raised in central Vientiane. These constraints are source-scoped descriptive evidence, not a balanced lexical corpus or multi-speaker acoustic cross-product. Keep Ueda's five-tone account separate from the six-tone LSP database analysis and from other Lao varieties. No new runtime rule or IPA gold is introduced.
+
+
+## Ueda (1994) tone-rhyme evidence verification closeout — 2026-12-17
+
+- Evidence/test head: 5f724c8dfe2129929bd52c5a9093e2f6897370df.
+- Exact Verify [49997026161 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/49997026161): 400 Python tests, 211 Node/browser-engine tests, 30 Chromium UI tests, evidence/data audits, generated-data reproducibility and built-page/relative-asset checks.
+- This verifies the expanded SRC-UEDA source scope, linked claim and regression test. It does not provide multi-speaker lexical acoustic measurements or complete tone × vowel × quantity × coda coverage.
+- PR #325 remains open and unmerged; PR #145 remains untouched. No deployment was performed.
