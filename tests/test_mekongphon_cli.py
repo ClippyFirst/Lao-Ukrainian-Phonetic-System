@@ -60,17 +60,18 @@ class MekongPhonCliTests(unittest.TestCase):
         ipa.assert_called_once_with("ຂາ", tonal=False, revision=None, device="auto", num_beams=5)
         target.assert_not_called()
 
-    def test_default_engine_remains_deterministic_rules(self):
+    def test_default_engine_uses_mekongphon_tonal_ipa_stage(self):
         output = StringIO()
         with patch.object(sys, "argv", ["lao-ua", "ຂາ"]), \
-             patch("lao_ukrainian.cli.analyze", return_value=SimpleNamespace(
-                 input="ຂາ", status="OK", syllables=[], to_dict=lambda: {}
-             )) as rules, \
-             patch("lao_ukrainian.mekongphon.transcribe_ipa") as ipa, \
+             patch("lao_ukrainian.cli.analyze", side_effect=AssertionError("default must not select grapheme rules")), \
+             patch("lao_ukrainian.mekongphon.transcribe_ipa", return_value=neural_result()) as ipa, \
+             patch("lao_ukrainian.mekongphon.transcribe_lao") as target, \
              redirect_stdout(output):
             main()
-        rules.assert_called_once()
-        ipa.assert_not_called()
+        ipa.assert_called_once_with("ຂາ", tonal=True, revision=None, device="auto", num_beams=5)
+        target.assert_not_called()
+        self.assertIn("IPA: kʰaː˩˥", output.getvalue())
+        self.assertNotIn("Ukrainian:", output.getvalue())
 
     def test_missing_neural_dependencies_never_fall_back_to_rules(self):
         with patch.object(sys, "argv", ["lao-ua", "ຂາ", "--engine", "mekongphon-tonal"]), \
