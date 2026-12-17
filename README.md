@@ -282,7 +282,7 @@ Verify #4525 / [run 44035119603 — SUCCESS](https://github.com/ClippyFirst/Lao-
 
 ## Exact-head verification — coda reconciliation and reporting sync (2026-11-17)
 
-Verify #4526 / [run 44035383672 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/44035383672) passed on exact PR head `843b7695afd983b4dddd573eb570af80a71cbea2`. All configured steps passed: IPA-gold schema, repository/data/evidence audit, Python tests, external-G2P syntax/CLI, locked browser dependencies, browser engine, build/canonical data generation, generated-data reproducibility, real Chromium UI, and built-page/relative-asset checks. This head contains the coda source-conflict claim, nine-item audit invariant, fail-closed ກາຢ regression, and canonical docs/README synchronization. Registry: 81 unique sources / 105 unique claims; no duplicates or missing claim-source references. Branch comparison at this checkpoint: 132 ahead / 0 behind main. PR #247 remains open and unmerged; PR #145 remains open and untouched (24 ahead / 374 behind main; neural-first default conflicts with deterministic-default contract).
+Verify #4526 / [run 44035383672 — SUCCESS](https://github.com/ClippyFirst/Lao-Ukrainian-Phonetic-System/actions/runs/44035383672) passed on exact PR head `843b7695afd983b4dddd573eb570af80a71cbea2`. All configured steps passed: IPA-gold schema, repository/data/evidence audit, Python tests, external-G2P syntax/CLI, locked browser dependencies, browser engine, build/canonical data generation, generated-data reproducibility, real Chromium UI, and built-page/relative-asset checks. This head contains the coda source-conflict claim, nine-item audit invariant, fail-closed ກາຢ regression, and canonical docs/README synchronization. Registry: 81 unique sources / 105 unique claims; no duplicates or missing claim-source references. Branch comparison at this checkpoint: 132 ahead / 0 behind main. PR #247 remains open and unmerged; PR #145 remains open, unmerged and stale/diverged (24 ahead / 465 behind main); the current-main port is tracked in PR #326.
 
 ## Numeric input → Lao words → IPA
 
@@ -291,7 +291,7 @@ Lao and ASCII decimal digits are expanded with the pinned CLDR Lao spellout rule
 
 ## CLI default: neural IPA-first stage
 
-The Python CLI now defaults to the pinned MekongPhon tonal model for Lao orthography → raw/typed IPA. It stops after stage 1 by default. Add --to-ukrainian to invoke the separate typed-IPA → Ukrainian adapter. The deterministic rules and hybrid engines remain explicit alternatives; there is no silent fallback if optional neural dependencies are missing.
+The Python CLI now defaults to the pinned MekongPhon tonal model for Lao orthography → raw/typed IPA. Install the optional neural dependencies first with `pip install -e '.[neural]'`. It stops after stage 1 by default. Add --to-ukrainian to invoke the separate typed-IPA → Ukrainian adapter. The deterministic rules and hybrid engines remain explicit alternatives; there is no silent fallback if optional neural dependencies are missing.
 
 ```bash
 lao-ua "ຂາ"                                  # pinned MekongPhon tonal → IPA only
