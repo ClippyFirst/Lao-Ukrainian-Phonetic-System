@@ -1,4 +1,5 @@
 name: Deploy Lao web to GitHub Pages
+# Rebuild the deterministic public bundle after the IPA-first CLI release.
 
 on:
   push:
