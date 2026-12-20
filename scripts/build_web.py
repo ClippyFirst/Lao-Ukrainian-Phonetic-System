@@ -9,7 +9,7 @@ if DIST.exists():
     shutil.rmtree(DIST)
 DIST.mkdir(parents=True)
 
-for name in ("index.html", "system.html"):
+for name in ("index.html", "system.html", "methodology.html"):
     shutil.copy2(ROOT / name, DIST / name)
 shutil.copytree(ROOT / "web", DIST / "web")
 
