@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Методологія лаосько-української фонетичної системи: від графем і складової структури через IPA до послідовної української практичної передачі.">
+<meta name="theme-color" content="#F4EFE5">
+<title>Методологія — Лаоська → Українська</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./web/styles.css?v=20261220-methodology-fresh-1">
+<style>
+:root{--method-width:1120px}
+.method-page{width:min(var(--method-width),calc(100% - 48px));margin:0 auto;padding:54px 0 96px}
+.method-hero{position:relative;padding:clamp(28px,6vw,72px);background:var(--mekong);color:var(--silk);overflow:hidden}
+.method-hero:after{content:"ລາວ";position:absolute;right:3%;bottom:-.38em;font:700 clamp(8rem,22vw,19rem)/1 var(--font-lao);color:rgba(255,252,245,.07);pointer-events:none}
+.method-hero>*{position:relative;z-index:1}
+.method-hero .eyebrow{color:#e0b879}
+.method-hero h1{max-width:850px;margin:18px 0 22px;font-size:clamp(2.5rem,6vw,5.2rem);line-height:1.03;letter-spacing:-.065em}
+.method-hero .lead{max-width:820px;color:#e5e9e3;font-size:1.08rem}
+.method-route{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.22);font-size:.78rem;font-weight:800;color:#f5e8d2}
+.method-route b{color:#e0b879}
+.method-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;margin:30px 0 44px}
+.method-intro>div{padding:25px 28px;background:var(--silk);border:1px solid var(--line)}
+.method-intro h2{margin:0 0 12px;font-size:1.2rem;color:var(--mekong)}
+.method-intro p{margin:0;color:#505d55;line-height:1.75}
+.method-toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 56px}
+.method-toc a{display:flex;gap:12px;align-items:flex-start;min-height:78px;padding:15px 14px;border:1px solid var(--line);background:rgba(255,252,245,.55);text-decoration:none;color:var(--ink);font-size:.82rem;font-weight:800;line-height:1.4;transition:background .18s,border-color .18s}
+.method-toc a:hover,.method-toc a:focus-visible{background:var(--silk);border-color:var(--mekong)}
+.method-toc span{color:var(--lac);font:600 .75rem/1.5 var(--font-ipa)}
+.method-section{padding:52px 0;border-top:1px solid var(--line);scroll-margin-top:24px}
+.section-head{display:grid;grid-template-columns:70px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:28px}
+.section-no{color:var(--lac);font:500 2.3rem/1 var(--font-ipa)}
+.section-head h2{margin:0;color:var(--mekong);font-size:clamp(1.65rem,3.2vw,2.55rem);line-height:1.12;letter-spacing:-.045em}
+.section-head p{max-width:850px;margin:12px 0 0;color:var(--muted);line-height:1.7}
+.method-section h3{margin:34px 0 13px;color:var(--mekong);font-size:1.22rem;letter-spacing:-.025em}
+.method-section h4{margin:24px 0 9px;color:var(--ink);font-size:1rem}
+.method-section p,.method-section li{line-height:1.78}
+.method-section p{max-width:1000px}
+.method-section ul,.method-section ol{padding-left:1.35rem}
+.method-section li{padding-left:.2rem;margin:.32rem 0}
+.method-table-wrap{overflow:auto;margin:18px 0 26px;border:1px solid var(--line);background:var(--silk)}
+.method-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.method-table th,.method-table td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #e6dfd3}
+.method-table th{background:#eae3d7;color:var(--mekong);font-size:.74rem;letter-spacing:.025em;font-weight:800;white-space:nowrap}
+.method-table tr:last-child td{border-bottom:0}
+.method-table td:first-child{font-family:var(--font-lao);font-size:1.08rem;color:var(--mekong);white-space:nowrap}
+.method-table code,.ipa{font-family:var(--font-ipa);font-size:.94em}
+.note{margin:20px 0;padding:18px 21px;border-left:3px solid var(--brass);background:#eee7da;color:#38433d;line-height:1.75}
+.note strong{color:var(--mekong)}
+.pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0}
+.pipeline div{padding:16px 13px;background:var(--silk);border:1px solid var(--line)}
+.pipeline small{display:block;margin-bottom:7px;color:var(--lac);font:600 .68rem var(--font-ipa)}
+.pipeline strong{display:block;color:var(--mekong);font-size:.87rem}
+.example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.example{padding:19px;background:var(--silk);border:1px solid var(--line)}
+.example small{display:block;color:var(--muted);font-size:.7rem;font-weight:800;letter-spacing:.06em}
+.example strong{display:block;margin:7px 0;color:var(--mekong);font-size:1.35rem}
+.example .lao{font:1.7rem var(--font-lao)}
+.example p{margin:0;color:var(--muted);font-size:.82rem}
+.method-footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:25px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem}
+.method-section a{color:var(--mekong);text-underline-offset:3px}
+@media(max-width:800px){.method-toc{grid-template-columns:repeat(2,minmax(0,1fr))}.method-intro{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.method-page{width:calc(100% - 32px);padding-top:25px}.method-hero{padding:28px 22px}.method-toc{gap:7px}.method-toc a{min-height:68px;padding:11px;font-size:.75rem}.section-head{grid-template-columns:42px minmax(0,1fr);gap:10px}.section-no{font-size:1.55rem}.method-section{padding:38px 0}.example-grid{grid-template-columns:1fr}.method-table{min-width:650px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#methodology">Перейти до методології</a>
+<header class="site-header">
+<a class="brand" href="./" aria-label="Лаоська → Українська, на головну"><span class="brand-mark" lang="lo" aria-hidden="true">ລາວ</span><span class="brand-wordmark">Лаоська <span aria-hidden="true">→</span> Українська</span></a>
+<nav aria-label="Основна навігація"><a href="./">Інструмент</a><a class="active" aria-current="page" href="./methodology.html">Методологія</a></nav>
+</header>
+<main id="methodology" class="method-page">
+<section class="method-hero">
+<p class="eyebrow">LAO → UKRAINIAN · МЕТОДОЛОГІЯ СИСТЕМИ</p>
+<h1>Як лаоська вимова стає українським текстом</h1>
+<p class="lead">Ця сторінка послідовно описує принципи авторської системи української фонетичної передачі лаоської мови: як читати письмо, відновлювати структуру складу, визначати фонологічні характеристики, записувати їх у Міжнародному фонетичному алфавіті та адаптувати до української графіки.</p>
+<div class="method-route"><span>Лаоське письмо</span><b>→</b><span>Складова структура</span><b>→</b><span>Фонологічний аналіз</span><b>→</b><span>IPA</span><b>→</b><span>Український запис</span></div>
+</section>
+<div class="method-intro">
+<div><h2>Основний принцип</h2><p>Українська форма виводиться зі звукового аналізу, а не з механічної заміни лаоських букв. IPA є обов’язковим аналітичним проміжним рівнем між письмом і практичним українським записом.</p></div>
+<div><h2>Мовна основа</h2><p>Орієнтиром є сучасна стандартна лаоська мова з в’єнтьянською референтною моделлю там, де її підтверджують фонологічні реєстри та джерела проєкту.</p></div>
+</div>
+<nav class="method-toc" aria-label="Зміст методології">
+<a href="#s1"><span>01</span>Вступ і призначення системи</a>
+<a href="#s2"><span>02</span>Фонетичний принцип і IPA</a>
+<a href="#s3"><span>03</span>Таблиці основних відповідників</a>
+<a href="#s4"><span>04</span>Позиційні правила</a>
+<a href="#s5"><span>05</span>Особливі фонетичні явища</a>
+<a href="#s6"><span>06</span>Правила практичного написання</a>
+<a href="#s7"><span>07</span>Повна таблиця транскрипції</a>
+<a href="#s8"><span>08</span>Рушії та українські адаптери</a>
+</nav>
+
+<section class="method-section" id="s1">
+<div class="section-head"><div class="section-no">01</div><div><h2>Вступ і призначення системи</h2><p>Що саме передає система, для кого призначений результат і які рівні аналізу вона розділяє.</p></div></div>
+<p><strong>Lao → Ukrainian Phonetic System</strong> — авторська система практичної української фонетичної передачі лаоської мови. Її завдання — подати українськими літерами вимову лаоських слів і висловів так, щоб зберегти основні розрізнення звукової структури та водночас отримати читабельний український запис.</p>
+<p>Система не є побуквеною транслітерацією. Лаоська графема може виконувати різні структурні функції: позначати початковий приголосний, бути частиною складного голосного, вказувати клас приголосного для тонового обчислення або виступати тоновим селектором. Тому написання спочатку аналізується як цілісна складова структура.</p>
+<p>Основний обсяг охоплює сучасне лаоське письмо та сучасну стандартну вимову. Регіональні, історичні й запозичені реалізації розглядаються лише там, де для них є окреме обґрунтування; вони не підмінюють базову модель автоматично.</p>
+<h3>Завдання системи</h3>
+<ul>
+<li>нормалізувати послідовність Unicode та розпізнати лаоські графеми;</li>
+<li>визначити початковий приголосний, його клас і можливу кінцеву приголосну;</li>
+<li>зібрати графічні компоненти голосного в повну голосну структуру;</li>
+<li>визначити тип складу, довготу ядра та характеристики рими;</li>
+<li>обчислити тон за класом початкового приголосного, типом складу й тоновим знаком;</li>
+<li>побудувати фонемний запис IPA та передати його українському адаптеру;</li>
+<li>показати результат разом із поскладовим аналізом і походженням відповідників.</li>
+</ul>
+<div class="note"><strong>Три рівні не можна змішувати:</strong> лаоське написання є графічним входом; IPA — аналітичним поданням вимови; український запис — практичною адаптацією IPA. Кожен наступний рівень спирається на попередній, але не є його механічною копією.</div>
+</section>
+
+<section class="method-section" id="s2">
+<div class="section-head"><div class="section-no">02</div><div><h2>Фонетичний принцип і IPA</h2><p>IPA виступає центральним посередником і дозволяє відокремити фонологічний аналіз від українських графічних рішень.</p></div></div>
+<div class="pipeline">
+<div><small>КРОК 01</small><strong>Лаоський текст</strong></div><div><small>КРОК 02</small><strong>Unicode і графеми</strong></div><div><small>КРОК 03</small><strong>Складова структура</strong></div><div><small>КРОК 04</small><strong>Фонологічні ознаки</strong></div>
+<div><small>КРОК 05</small><strong>Фонемний IPA</strong></div><div><small>КРОК 06</small><strong>Типізований адаптер</strong></div><div><small>КРОК 07</small><strong>Українські відповідники</strong></div><div><small>КРОК 08</small><strong>Практичний запис</strong></div>
+</div>
+<h3>Роль IPA</h3>
+<p>IPA фіксує звукові одиниці, визначені під час аналізу. Український адаптер отримує вже сформований IPA-рядок або типізовану послідовність сегментів. Він не повинен повторно інтерпретувати лаоські графеми чи самостійно вгадувати складову структуру.</p>
+<ul>
+<li>Лаоська графема не обов’язково відповідає одному звукові.</li>
+<li>Клас приголосного — граматично-фонологічна ознака, яка бере участь у визначенні тону, а не окрема фонема.</li>
+<li>Тоновий знак обирає правило тону; сам знак не є тоновим контуром.</li>
+<li>Довгота голосного зберігається в IPA, навіть якщо українська практична форма не подвоює голосну.</li>
+<li>Тон є супрасегментною характеристикою складу й не ототожнюється з українським словесним наголосом.</li>
+<li>Межі складів та походження сегментів зберігаються настільки, наскільки це потрібно для пояснення результату.</li>
+</ul>
+<h3>Фонемний і фонетичний рівні</h3>
+<p>Основний внутрішній результат — фонемний IPA. Поверхнева фонетична реалізація, якщо вона отримана від зовнішнього джерела або окремого аналізатора, має зберігатися як окремий шар. Її не можна підміняти копією фонемного рядка або непозначеним результатом іншого рушія.</p>
+<h3>Два незалежні способи отримання української форми</h3>
+<p><strong>Фонетичний спосіб — основний:</strong> лаоське письмо → фонологічний аналіз → IPA → український адаптер → українська форма.</p>
+<p><strong>Спосіб за романізацією — допоміжний:</strong> латинський запис розбирається на початковий приголосний, голосне ядро та кінцевий елемент, після чого складається українська форма за окремою таблицею. Цей шлях не створює IPA і не видається за фонетичний аналіз.</p>
+</section>
+
+<section class="method-section" id="s3">
+<div class="section-head"><div class="section-no">03</div><div><h2>Таблиці основних відповідників</h2><p>Базові приголосні, голосні структури, складні початкові елементи та відповідники IPA для української графіки.</p></div></div>
+<h3>3.1. Приголосні лаоської мови</h3>
+<p>Традиційна система розрізняє високий, середній і низький класи початкових приголосних. Цей поділ важливий для тонового правила. У таблиці наведено основні позиційні звукові значення; риска означає, що відповідна графема не є типовою фіналлю складу.</p>
+<div class="method-table-wrap"><table class="method-table"><thead><tr><th>Графема</th><th>Клас</th><th>IPA на початку</th><th>IPA в кінці</th><th>Український відповідник</th></tr></thead><tbody>
+<tr><td>ກ</td><td>середній</td><td><code>/k/</code></td><td><code>/k/</code></td><td>к</td></tr>
+<tr><td>ຂ</td><td>високий</td><td><code>/kʰ/</code></td><td>—</td><td>к'</td></tr>
+<tr><td>ຄ</td><td>низький</td><td><code>/kʰ/</code></td><td>—</td><td>к'</td></tr>
+<tr><td>ງ</td><td>низький</td><td><code>/ŋ/</code></td><td><code>/ŋ/</code></td><td>нг</td></tr>
+<tr><td>ຈ</td><td>середній</td><td><code>/t͡ɕ/</code></td><td>—</td><td>ч</td></tr>
+<tr><td>ຊ</td><td>низький</td><td><code>/s/</code></td><td>—</td><td>с</td></tr>
+<tr><td>ຍ</td><td>низький</td><td><code>/ɲ/</code></td><td><code>/j/</code></td><td>нь / й</td></tr>
+<tr><td>ດ</td><td>середній</td><td><code>/d/</code></td><td><code>/t/</code></td><td>д / т</td></tr>
+<tr><td>ຕ</td><td>середній</td><td><code>/t/</code></td><td>—</td><td>т</td></tr>
+<tr><td>ຖ</td><td>високий</td><td><code>/tʰ/</code></td><td>—</td><td>т'</td></tr>
+<tr><td>ທ</td><td>низький</td><td><code>/tʰ/</code></td><td>—</td><td>т'</td></tr>
+<tr><td>ນ</td><td>низький</td><td><code>/n/</code></td><td><code>/n/</code></td><td>н</td></tr>
+<tr><td>ບ</td><td>середній</td><td><code>/b/</code></td><td><code>/p/</code></td><td>б / п</td></tr>
+<tr><td>ປ</td><td>середній</td><td><code>/p/</code></td><td>—</td><td>п</td></tr>
+<tr><td>ຜ</td><td>високий</td><td><code>/pʰ/</code></td><td>—</td><td>п'</td></tr>
+<tr><td>ຝ</td><td>високий</td><td><code>/f/</code></td><td>—</td><td>ф</td></tr>
+<tr><td>ພ</td><td>низький</td><td><code>/pʰ/</code></td><td>—</td><td>п'</td></tr>
+<tr><td>ຟ</td><td>низький</td><td><code>/f/</code></td><td>—</td><td>ф</td></tr>
+<tr><td>ມ</td><td>низький</td><td><code>/m/</code></td><td><code>/m/</code></td><td>м</td></tr>
+<tr><td>ຢ</td><td>середній</td><td><code>/j/</code></td><td>—</td><td>й</td></tr>
+<tr><td>ຣ</td><td>низький</td><td><code>/l/</code> у сучасній моделі</td><td><code>/n/</code> у реєстрі</td><td>л; залежить від позиції</td></tr>
+<tr><td>ລ</td><td>низький</td><td><code>/l/</code></td><td>—</td><td>л</td></tr>
+<tr><td>ວ</td><td>низький</td><td><code>/ʋ/</code></td><td><code>/w/</code></td><td>в</td></tr>
+<tr><td>ສ</td><td>високий</td><td><code>/s/</code></td><td>—</td><td>с</td></tr>
+<tr><td>ຫ</td><td>високий</td><td><code>/h/</code></td><td>—</td><td>г</td></tr>
+<tr><td>ອ</td><td>середній</td><td><code>/ʔ/</code> або носій голосного</td><td>—</td><td>окремо не передається</td></tr>
+<tr><td>ຮ</td><td>низький</td><td><code>/h/</code></td><td>—</td><td>г</td></tr>
+<tr><td>ໜ</td><td>високий</td><td><code>/n/</code></td><td>—</td><td>н</td></tr>
+<tr><td>ໝ</td><td>високий</td><td><code>/m/</code></td><td>—</td><td>м</td></tr>
+</tbody></table></div>
+<p>Графеми <span lang="lo">ໜ</span> і <span lang="lo">ໝ</span> трактуються як цілісні висококласові початкові приголосні. Компонент <span lang="lo">ຫ</span> у цих написаннях виконує класову функцію і не додає окремого вимовного /h/. Для <span lang="lo">ຣ</span> базовою сучасною реалізацією є /l/; /r/ може стосуватися запозичених, історичних або спеціально позначених читань.</p>
+<h3>3.2. Голосні та дифтонги</h3>
+<p>Голосний знак часто розташований не після початкового приголосного. Написання перед голосним, над ним, під ним і після нього збираються в одну логічну структуру; саме тому порядок кодових точок не можна читати як порядок звуків.</p>
+<div class="method-table-wrap"><table class="method-table"><thead><tr><th>Структура</th><th>Графічна форма</th><th>IPA</th><th>Довгота</th><th>Тип</th><th>Практично</th></tr></thead><tbody>
+<tr><td>ະ</td><td>A</td><td><code>/a/</code></td><td>коротка</td><td>монофтонг</td><td>а</td></tr>
+<tr><td>ັ</td><td>A2</td><td><code>/a/</code></td><td>коротка</td><td>монофтонг</td><td>а</td></tr>
+<tr><td>າ</td><td>AA</td><td><code>/aː/</code></td><td>довга</td><td>монофтонг</td><td>а</td></tr>
+<tr><td>ິ</td><td>I</td><td><code>/i/</code></td><td>коротка</td><td>монофтонг</td><td>і</td></tr>
+<tr><td>ີ</td><td>II</td><td><code>/iː/</code></td><td>довга</td><td>монофтонг</td><td>і</td></tr>
+<tr><td>ຶ</td><td>Y</td><td><code>/ɯ/</code></td><td>коротка</td><td>монофтонг</td><td>и</td></tr>
+<tr><td>ື</td><td>YY</td><td><code>/ɯː/</code></td><td>довга</td><td>монофтонг</td><td>и</td></tr>
+<tr><td>ຸ</td><td>U</td><td><code>/u/</code></td><td>коротка</td><td>монофтонг</td><td>у</td></tr>
+<tr><td>ູ</td><td>UU</td><td><code>/uː/</code></td><td>довга</td><td>монофтонг</td><td>у</td></tr>
+<tr><td>ເ◌ະ / ເ◌ັ◌</td><td>E</td><td><code>/e/</code></td><td>коротка</td><td>монофтонг</td><td>е</td></tr>
+<tr><td>ເ◌</td><td>EE</td><td><code>/eː/</code></td><td>довга</td><td>монофтонг</td><td>е</td></tr>
+<tr><td>ແ◌ະ / ແ◌ັ◌</td><td>AE</td><td><code>/ɛ/</code></td><td>коротка</td><td>монофтонг</td><td>е</td></tr>
+<tr><td>ແ◌</td><td>AEE</td><td><code>/ɛː/</code></td><td>довга</td><td>монофтонг</td><td>е</td></tr>
+<tr><td>ໂ◌ະ / ◌ົ</td><td>O</td><td><code>/o/</code></td><td>коротка</td><td>монофтонг</td><td>о</td></tr>
+<tr><td>ໂ◌</td><td>OO</td><td><code>/oː/</code></td><td>довга</td><td>монофтонг</td><td>о</td></tr>
+<tr><td>ເ◌າະ</td><td>AW</td><td><code>/ɔ/</code></td><td>коротка</td><td>монофтонг</td><td>о</td></tr>
+<tr><td>◌ັອ</td><td>AWW_SHORT_ALT</td><td><code>/ɔ/</code></td><td>коротка</td><td>монофтонг</td><td>о</td></tr>
+<tr><td>◌ໍ / ◌ອ</td><td>AWW / AWW_MEDIAL</td><td><code>/ɔː/</code></td><td>довга</td><td>монофтонг</td><td>о</td></tr>
+<tr><td>ເ◌ິ</td><td>OE</td><td><code>/ɤ/</code></td><td>коротка</td><td>монофтонг</td><td>е</td></tr>
+<tr><td>ເ◌ີ</td><td>OEE</td><td><code>/ɤː/</code></td><td>довга</td><td>монофтонг</td><td>е</td></tr>
+<tr><td>ເ◌ັຍ / ◌ັຽ</td><td>IA</td><td><code>/iə/</code></td><td>коротка</td><td>дифтонг</td><td>іа</td></tr>
+<tr><td>ເ◌ຍ / ◌ຽ</td><td>IA_LONG</td><td><code>/iːə/</code></td><td>довга</td><td>дифтонг</td><td>іа</td></tr>
+<tr><td>ເ◌ຶອ</td><td>UA</td><td><code>/ɯə/</code></td><td>коротка</td><td>дифтонг</td><td>иа</td></tr>
+<tr><td>ເ◌ືອ</td><td>UA_LONG</td><td><code>/ɯːə/</code></td><td>довга</td><td>дифтонг</td><td>иа</td></tr>
+<tr><td>◌ົວະ / ◌ັວ</td><td>UO</td><td><code>/uə/</code></td><td>коротка</td><td>дифтонг</td><td>уа</td></tr>
+<tr><td>◌ົວ / ◌ວ</td><td>UO_LONG</td><td><code>/uːə/</code></td><td>довга</td><td>дифтонг</td><td>уа</td></tr>
+<tr><td>ໄ◌ / ໃ◌</td><td>AI / AI2</td><td><code>/ai/</code></td><td>коротка</td><td>дифтонг</td><td>ай</td></tr>
+<tr><td>ເ◌ົາ</td><td>AW_LONG</td><td><code>/aw/</code></td><td>коротка</td><td>дифтонг</td><td>ав</td></tr>
+<tr><td>◌ຳ</td><td>AM</td><td><code>/am/</code></td><td>коротка</td><td>структурна голосна</td><td>ам</td></tr>
+<tr><td>ເ◌ີຍ</td><td>OEY</td><td><code>/ɤːj/</code></td><td>довга</td><td>дифтонг</td><td>ей</td></tr>
+<tr><td>ໂ◌ຍ</td><td>OOY</td><td><code>/oːj/</code></td><td>довга</td><td>дифтонг</td><td>ой</td></tr>
+<tr><td>ແ◌ວ</td><td>AEW</td><td><code>/ɛːw/</code></td><td>довга</td><td>дифтонг</td><td>ев</td></tr>
+<tr><td>◌ອຍ</td><td>AOY</td><td><code>/ɔːj/</code></td><td>довга</td><td>дифтонг</td><td>ой</td></tr>
+<tr><td>◌າຽ</td><td>AAJ</td><td><code>/aːj/</code></td><td>довга</td><td>дифтонг</td><td>ай</td></tr>
+</tbody></table></div>
+<p>Українська форма нейтралізує кількісну відмінність багатьох пар голосних: /a/ і /aː/ обидва передаються через «а», /i/ та /iː/ — через «і» тощо. Довгота залишається доступною в IPA та поскладовому аналізі.</p>
+<h3>3.3. Фінальні приголосні</h3>
+<div class="method-table-wrap"><table class="method-table"><thead><tr><th>Фінальний звук</th><th>IPA</th><th>Українська форма</th><th>Тип рими</th></tr></thead><tbody>
+<tr><td>p</td><td><code>/p/</code></td><td>п</td><td>зімкнена</td></tr><tr><td>t</td><td><code>/t/</code></td><td>т</td><td>зімкнена</td></tr><tr><td>k</td><td><code>/k/</code></td><td>к</td><td>зімкнена</td></tr><tr><td>ʔ</td><td><code>/ʔ/</code></td><td>окремо не позначається</td><td>гортанна зімкнена</td></tr><tr><td>m</td><td><code>/m/</code></td><td>м</td><td>носова</td></tr><tr><td>n</td><td><code>/n/</code></td><td>н</td><td>носова</td></tr><tr><td>ŋ</td><td><code>/ŋ/</code></td><td>нг</td><td>носова</td></tr><tr><td>w</td><td><code>/w/</code></td><td>в</td><td>апроксимантна</td></tr><tr><td>j</td><td><code>/j/</code></td><td>й</td><td>апроксимантна</td></tr></tbody></table></div>
+<h3>3.4. Початкові лабіалізовані форми</h3>
+<p>У графемному реєстрі зафіксовано сполучення <span lang="lo">ຖວ, ທວ, ຈວ, ກວ, ຂວ, ຄວ, ອວ, ສວ, ຊວ, ງວ, ລວ</span>. Для них у реєстрі наведено IPA із надрядковим знаком лабіалізації: <code>/tʷʰ, tɕʷ, kʷ, kʷʰ, ʔʷ, sʷ, ŋʷ, lʷ/</code>. Ці форми не слід автоматично переписувати як приголосний плюс окремий /w/: це різні фонологічні структури.</p>
+<h3>3.5. Загальні відповідники IPA → українська</h3>
+<div class="method-table-wrap"><table class="method-table"><thead><tr><th>IPA</th><th>Українська</th><th>Пояснення</th></tr></thead><tbody>
+<tr><td>k</td><td>к</td><td>глухий велярний зімкнений</td></tr><tr><td>kʰ</td><td>к'</td><td>придих позначено окремим графічним знаком</td></tr><tr><td>t</td><td>т</td><td>глухий альвеолярний зімкнений</td></tr><tr><td>tʰ</td><td>т'</td><td>придих позначено апострофом</td></tr><tr><td>p</td><td>п</td><td>глухий губний зімкнений</td></tr><tr><td>pʰ</td><td>п'</td><td>придих позначено апострофом</td></tr><tr><td>ŋ</td><td>нг</td><td>велярний носовий</td></tr><tr><td>ɲ</td><td>нь</td><td>піднебінний носовий</td></tr><tr><td>t͡ɕ</td><td>ч</td><td>найближчий практичний український відповідник</td></tr><tr><td>h</td><td>г</td><td>проєктна практична відповідність</td></tr><tr><td>ʋ, w</td><td>в</td><td>практичне зближення губних апроксимантів</td></tr><tr><td>j</td><td>й</td><td>піднебінний апроксимант</td></tr><tr><td>ɯ</td><td>и</td><td>наближена українська передача</td></tr><tr><td>ɤ, ɤː</td><td>е</td><td>наближена українська передача</td></tr><tr><td>ɛ, ɛː</td><td>е</td><td>наближена українська передача</td></tr><tr><td>ɔ, ɔː</td><td>о</td><td>наближена українська передача</td></tr><tr><td>iə, iːə</td><td>іа</td><td>послідовне відтворення дифтонга</td></tr><tr><td>ɯə, ɯːə</td><td>иа</td><td>практична апроксимація</td></tr><tr><td>uə, uːə</td><td>уа</td><td>послідовне відтворення дифтонга</td></tr><tr><td>ai, aːj</td><td>ай</td><td>відтворення голосного з ковзанням</td></tr><tr><td>aw</td><td>ав</td><td>кінцевий /w/ передається через «в»</td></tr><tr><td>am</td><td>ам</td><td>структурна одиниця Sara Am</td></tr><tr><td>ʔ</td><td>∅</td><td>гортанна зімкненість не має окремої української літери</td></tr><tr><td>x</td><td>х</td><td>лише для справжнього /x/, не для придиху</td></tr><tr><td>ɡ</td><td>ґ</td><td>твердий дзвінкий велярний</td></tr><tr><td>t͡s</td><td>ц</td><td>африката</td></tr><tr><td>d͡z</td><td>дз</td><td>дзвінка африката</td></tr><tr><td>ʃ</td><td>ш</td><td>шиплячий фрикативний</td></tr><tr><td>ʒ</td><td>ж</td><td>дзвінкий шиплячий</td></tr><tr><td>ʃt͡ʃ</td><td>щ</td><td>послідовність із найдовшим збігом</td></tr></tbody></table></div>
+</section>
+
+<section class="method-section" id="s4">
+<div class="section-head"><div class="section-no">04</div><div><h2>Позиційні правила</h2><p>Те саме написання може давати різні звукові значення залежно від того, чи стоїть графема на початку або в кінці складу.</p></div></div>
+<h3>4.1. Початок складу та фіналь</h3>
+<p>Початковий приголосний визначається до адаптації голосного. Для графем, які мають позиційні відповідники, окремо враховується початкова та кінцева функція. Наприклад, <span lang="lo">ດ</span> на початку відповідає /d/, але як фіналь реалізується /t/; <span lang="lo">ບ</span> на початку відповідає /b/, а в кінці — /p/.</p>
+<p>Фіналі лаоського складу утворюють обмежений набір: /p, t, k, ʔ, m, n, ŋ, w, j/. Фінальні зімкнені приголосні не мають того самого вибухового випуску, що типовий початковий зімкнений приголосний; у практичному записі їх передають відповідними українськими літерами.</p>
+<h3>4.2. Голосні, розташовані навколо початкового</h3>
+<p>Попередньо написаний голосний знак не є окремим складом. Знаки <span lang="lo">ເ, ແ, ໂ, ໃ, ໄ</span> збираються з початковою графемою та іншими голосними компонентами. Розбір має спершу визначити повний шаблон, а вже потім призначити IPA.</p>
+<h3>4.3. Класи початкових приголосних</h3>
+<p>Клас початкової графеми — високий, середній або низький — зберігається як окрема ознака до завершення тонового аналізу. Дві графеми з однаковим IPA можуть належати до різних класів і тому давати різний тон в однаковому складовому оточенні.</p>
+<h3>4.4. Відкрита та закрита рима</h3>
+<p>Тип складу визначається за кінцевим елементом і тривалістю голосного. Відкритий склад без фінальної приголосної, склад із носовою чи апроксимантною фіналлю та склад із короткою зімкненою фіналлю належать до різних умов тонового правила. Не можна визначати тон лише за написаним знаком або лише за початковим класом.</p>
+<h3>4.5. Послідовність позиційного аналізу</h3>
+<ol>
+<li>Виділити початкову графему або складений початковий знак.</li>
+<li>Зберегти клас початкового приголосного.</li>
+<li>Розпізнати цілісний голосний шаблон з урахуванням усіх його компонентів.</li>
+<li>Визначити фіналь та тип рими.</li>
+<li>Встановити короткість або довготу голосного ядра.</li>
+<li>Передати ці ознаки тоновому модулю.</li>
+<li>Сформувати сегментний IPA і додати тоновий контур як окрему супрасегментну ознаку.</li>
+</ol>
+</section>
+
+<section class="method-section" id="s5">
+<div class="section-head"><div class="section-no">05</div><div><h2>Особливі фонетичні явища</h2><p>Придих, носові та ковзні фіналі, тонові знаки, довгота, складені графеми й лабіалізація.</p></div></div>
+<h3>5.1. Придих і апостроф</h3>
+<p>Придих у практичному українському записі позначається апострофом: <strong>к', т', п'</strong>. Такий спосіб обрано тому, що придих не вимовляється як окремий звук «г» або «х» після приголосного. В інших кириличних системах придих часто передають літерою «х», однак тут апостроф використано як графічний знак придиху, а не як позначення самостійного /x/.</p>
+<div class="example-grid">
+<div class="example"><small>НЕПРИДИХОВИЙ</small><strong>к</strong><p>IPA <span class="ipa">/k/</span></p></div>
+<div class="example"><small>ПРИДИХОВИЙ</small><strong>к'</strong><p>IPA <span class="ipa">/kʰ/</span></p></div>
+<div class="example"><small>ІНШИЙ ЗВУК</small><strong>х</strong><p>IPA <span class="ipa">/x/</span>, якщо він справді присутній</p></div>
+</div>
+<p>Апостроф не додає окремої голосної чи приголосної фонеми. Він модифікує читання попереднього приголосного, позначаючи придихову артикуляцію. Тому /kʰ/ не слід розкладати на /k/ + /h/ або /k/ + /x/.</p>
+<h3>5.2. Носові фіналі</h3>
+<p>Фінальні /m/, /n/ та /ŋ/ зберігають місце творення. Для /ŋ/ використовується українська послідовність «нг», яка дає читачеві впізнаваний практичний запис велярного носового. Вона не означає, що в IPA обов’язково присутні два сегменти /n/ + /ɡ/.</p>
+<h3>5.3. Ковзні фіналі</h3>
+<p>Фінальні /w/ та /j/ передаються як «в» і «й». Відповідник /w/ → «в» застосовується лише тоді, коли /w/ незалежно встановлено як сегмент рими. Він не є дозволом автоматично додавати «в» до будь-якої графічної послідовності з <span lang="lo">ວ</span>.</p>
+<h3>5.4. Лабіалізовані початкові</h3>
+<p>Для послідовностей із <span lang="lo">ວ</span> після початкового приголосного розрізняються три фонологічні інтерпретації: одиничний лабіалізований приголосний /Cʷ/, послідовність двох сегментів /Cw/ або реалізація, у якій /w/ належить до голосної рими чи не вимовляється. Графічне сусідство двох букв саме по собі не вирішує, яка інтерпретація правильна.</p>
+<div class="note"><strong>Правило збереження структури:</strong> якщо IPA містить один сегмент /Cʷ/, не можна автоматично перетворювати його на українську пару «Cв». Така заміна змінює кількість сегментів. Українська послідовність на зразок «кв» розглядається лише тоді, коли аналіз конкретної вимови підтверджує два сегменти /k/ + /w/.</div>
+<h3>5.5. Тон і тонові знаки</h3>
+<p>Лаоська мова є тональною. Тоновий результат визначається сукупністю ознак: класом початкового приголосного, типом складу, довготою голосного та наявністю тонового знака. Тонові знаки <span lang="lo">່, ້, ໊, ໋</span> є графічними селекторами правил і не додаються до сегментного IPA як окремі приголосні чи голосні.</p>
+<div class="method-table-wrap"><table class="method-table"><thead><tr><th>Умова (в’єнтьянський профіль)</th><th>Тонова категорія</th><th>Контур IPA</th></tr></thead><tbody>
+<tr><td>Високий клас, живий склад, без знака</td><td>низько-висхідний</td><td><code>˨˦</code></td></tr>
+<tr><td>Середній клас, живий склад, без знака</td><td>низько-висхідний</td><td><code>˨˦</code></td></tr>
+<tr><td>Низький клас, живий склад, без знака</td><td>високо-висхідний</td><td><code>˧˦</code></td></tr>
+<tr><td>Високий / середній клас, довгий мертвий склад, без знака</td><td>низько-низхідний</td><td><code>˨˩</code></td></tr>
+<tr><td>Низький клас, довгий мертвий склад, без знака</td><td>високо-низхідний</td><td><code>˥˨</code></td></tr>
+<tr><td>Високий / середній клас, короткий мертвий склад, без знака</td><td>високо-висхідний</td><td><code>˧˦</code></td></tr>
+<tr><td>Низький клас, короткий мертвий склад, без знака</td><td>високо-середній</td><td><code>˧</code></td></tr>
+<tr><td>Живий склад із mai ek</td><td>високо-середній</td><td><code>˧</code></td></tr>
+<tr><td>Високий клас із mai tho</td><td>низько-низхідний</td><td><code>˨˩</code></td></tr>
+<tr><td>Середній / низький клас із mai tho</td><td>високо-низхідний</td><td><code>˥˨</code></td></tr>
+</tbody></table></div>
+<p>Це стислий виклад основних рядків тонового реєстру, а не заміна повної матриці правил. Рідкісні тонові знаки та окремі спеціальні умови мають власні записи й застосовуються лише за відповідного структурного контексту.</p>
+<h3>5.6. Довгота голосних</h3>
+<p>Довгота є фонологічно значущою для визначення типу складу й тону, тому обов’язково зберігається в IPA. У практичній українській передачі вона зазвичай не позначається подвоєнням голосної: довгі /aː, iː, uː/ передаються звичайними «а, і, у».</p>
+</section>
+
+<section class="method-section" id="s6">
+<div class="section-head"><div class="section-no">06</div><div><h2>Правила практичного написання</h2><p>Як перетворити фонемний IPA на послідовний український запис без довільних додавань і втрати структури.</p></div></div>
+<h3>6.1. Загальний порядок адаптації</h3>
+<ol>
+<li>Отримати сегментний IPA після завершення лаоського фонологічного аналізу.</li>
+<li>Зберегти тип кожного сегмента: приголосний, голосний, африката, апроксимант, діакритична ознака.</li>
+<li>Застосовувати найдовший відповідник, якщо в таблиці є багатосимвольна послідовність, наприклад <code>/ʃt͡ʃ/ → щ</code>.</li>
+<li>Передавати придих апострофом після відповідної української приголосної.</li>
+<li>Зберігати межі складів у внутрішньому аналізі, навіть якщо в суцільному записі вони не позначаються пробілом.</li>
+<li>Не додавати звуків, яких немає в IPA, на підставі лише графічної форми лаоського слова.</li>
+</ol>
+<h3>6.2. Принципи вибору українських літер</h3>
+<p>Відповідники поділяються на прямі та практичні. Прямий відповідник має близьку артикуляційну характеристику в українській мові. Практичний відповідник обирається там, де точного українського звука немає; він забезпечує послідовність, але не проголошується повною фонетичною тотожністю.</p>
+<ul>
+<li><strong>Приголосні:</strong> зберігати місце й спосіб творення настільки, наскільки це дозволяє українська графіка.</li>
+<li><strong>Голосні:</strong> використовувати стабільні українські літери для найближчих якостей; довготу зберігати в IPA.</li>
+<li><strong>Дифтонги:</strong> передавати послідовністю голосної та ковзного елемента, а не зводити до одного довільного знака.</li>
+<li><strong>Гортанна зімкненість:</strong> не додавати окрему українську літеру, якщо вона не має самостійного сегментного відповідника.</li>
+<li><strong>Невизначена структура:</strong> не підміняти кілька можливих фонологічних аналізів одним упевненим написанням.</li>
+</ul>
+<h3>6.3. Апостроф як маркер придиху</h3>
+<p>Апостроф ставиться безпосередньо після української літери, що передає придиховий приголосний: <strong>к', т', п'</strong>. Він не відокремлюється пробілом і не читається як окрема фонема. У системі це не український орфографічний апостроф для розділення йотованої голосної, а спеціально обраний графічний маркер придиху в практичній транскрипції.</p>
+<h3>6.4. Межі слів, складів і розділові знаки</h3>
+<p>Межі слів і пунктуація вихідного тексту зберігаються. Усередині слова українські склади зазвичай записуються разом; поскладовий IPA та пояснення лишаються доступними в аналітичному поданні. Цифри й нефонологічні знаки не повинні помилково потрапляти до фонетичного адаптера.</p>
+<h3>6.5. Приклади проходження системою</h3>
+<div class="example-grid">
+<div class="example"><small>ПРИКЛАД 1 · ຂາ</small><strong class="lao" lang="lo">ຂາ</strong><p>IPA: <span class="ipa">/kʰaː/</span><br>Українською: <b>к'а</b></p></div>
+<div class="example"><small>ПРИКЛАД 2 · ПРИДИХ</small><strong>к'</strong><p>IPA: <span class="ipa">/kʰ/</span><br>Апостроф позначає придих, не «х».</p></div>
+<div class="example"><small>ПРИКЛАД 3 · ДОВГОТА</small><strong>а</strong><p>IPA: <span class="ipa">/aː/</span><br>Довгота зберігається в IPA, не подвоюється.</p></div>
+</div>
+</section>
+
+<section class="method-section" id="s7">
+<div class="section-head"><div class="section-no">07</div><div><h2>Повна таблиця транскрипції</h2><p>Зведені відповідники для основних лаоських фонем і структур. Таблиця показує практичну форму після IPA-аналізу, а не пряму заміну символів письма.</p></div></div>
+<h3>7.1. Приголосні та ковзні</h3>
+<div class="method-table-wrap"><table class="method-table"><thead><tr><th>IPA</th><th>Українська</th><th>Примітка</th></tr></thead><tbody>
+<tr><td>k</td><td>к</td><td>непридиховий велярний</td></tr><tr><td>kʰ</td><td>к'</td><td>придиховий велярний</td></tr><tr><td>ŋ</td><td>нг</td><td>велярний носовий</td></tr><tr><td>ɲ</td><td>нь</td><td>піднебінний носовий</td></tr><tr><td>t͡ɕ</td><td>ч</td><td>альвеоло-піднебінна африката</td></tr><tr><td>d</td><td>д</td><td>дзвінкий зімкнений</td></tr><tr><td>t</td><td>т</td><td>глухий зімкнений</td></tr><tr><td>tʰ</td><td>т'</td><td>придиховий зімкнений</td></tr><tr><td>p</td><td>п</td><td>непридиховий губний</td></tr><tr><td>pʰ</td><td>п'</td><td>придиховий губний</td></tr><tr><td>b</td><td>б</td><td>дзвінкий губний</td></tr><tr><td>m</td><td>м</td><td>губний носовий</td></tr><tr><td>n</td><td>н</td><td>альвеолярний носовий</td></tr><tr><td>s</td><td>с</td><td>глухий фрикативний</td></tr><tr><td>f</td><td>ф</td><td>глухий губно-зубний фрикативний</td></tr><tr><td>h</td><td>г</td><td>проєктна практична відповідність</td></tr><tr><td>j</td><td>й</td><td>піднебінний апроксимант</td></tr><tr><td>ʋ</td><td>в</td><td>початковий губно-зубний апроксимант</td></tr><tr><td>w</td><td>в</td><td>окремий фінальний /w/</td></tr><tr><td>l</td><td>л</td><td>боковий апроксимант</td></tr><tr><td>r</td><td>р</td><td>лише для відповідного історичного/запозиченого читання</td></tr><tr><td>ʔ</td><td>∅</td><td>окремо не передається</td></tr>
+</tbody></table></div>
+<h3>7.2. Голосні</h3>
+<div class="method-table-wrap"><table class="method-table"><thead><tr><th>IPA</th><th>Українська</th><th>Примітка</th></tr></thead><tbody>
+<tr><td>a, aː</td><td>а</td><td>довгота не подвоюється</td></tr><tr><td>i, iː</td><td>і</td><td>довгота не подвоюється</td></tr><tr><td>ɯ, ɯː</td><td>и</td><td>практичне наближення</td></tr><tr><td>u, uː</td><td>у</td><td>довгота не подвоюється</td></tr><tr><td>e, eː</td><td>е</td><td>довгота не подвоюється</td></tr><tr><td>ɛ, ɛː</td><td>е</td><td>практичне наближення</td></tr><tr><td>o, oː</td><td>о</td><td>довгота не подвоюється</td></tr><tr><td>ɔ, ɔː</td><td>о</td><td>практичне наближення</td></tr><tr><td>ɤ, ɤː</td><td>е</td><td>практичне наближення</td></tr><tr><td>iə, iːə</td><td>іа</td><td>дифтонг</td></tr><tr><td>ɯə, ɯːə</td><td>иа</td><td>дифтонг, практичне наближення</td></tr><tr><td>uə, uːə</td><td>уа</td><td>дифтонг</td></tr><tr><td>ai, aːj</td><td>ай</td><td>голосний із кінцевим ковзанням</td></tr><tr><td>aw</td><td>ав</td><td>окремий /w/ у римі</td></tr><tr><td>am</td><td>ам</td><td>структура Sara Am</td></tr><tr><td>ɤːj</td><td>ей</td><td>голосний із /j/</td></tr><tr><td>oːj</td><td>ой</td><td>голосний із /j/</td></tr><tr><td>ɛːw</td><td>ев</td><td>голосний із /w/</td></tr><tr><td>ɔːj</td><td>ой</td><td>голосний із /j/</td></tr>
+</tbody></table></div>
+<h3>7.3. Тонові контури</h3>
+<div class="method-table-wrap"><table class="method-table"><thead><tr><th>Тонова категорія</th><th>IPA-контур</th><th>Коментар</th></tr></thead><tbody>
+<tr><td>низько-висхідний</td><td><code>˨˦</code></td><td>базові живі склади високого/середнього класу</td></tr><tr><td>високо-висхідний</td><td><code>˧˦</code></td><td>базові живі склади низького класу; окремі короткі мертві</td></tr><tr><td>низько-низхідний</td><td><code>˨˩</code></td><td>окремі довгі мертві склади та mai tho високого класу</td></tr><tr><td>високо-низхідний</td><td><code>˥˨</code></td><td>низький клас у довгих мертвих; окремі mai tho</td></tr><tr><td>високо-середній</td><td><code>˧</code></td><td>окремі короткі мертві й mai ek</td></tr>
+</tbody></table></div>
+<p>Тоновий контур додається до фонемного аналізу складу як супрасегментна характеристика. Він не замінює сегментні відповідники й не перетворюється на окрему українську літеру. Повна тонова матриця враховує клас, живість/мертвість складу, довготу, тоновий знак і профіль вимови.</p>
+</section>
+
+<section class="method-section" id="s8">
+<div class="section-head"><div class="section-no">08</div><div><h2>Рушії та українські адаптери</h2><p>Розподіл відповідальності між структурним аналізом, фонологічним рушієм і модулем практичного українського запису.</p></div></div>
+<h3>8.1. Структурний аналізатор</h3>
+<p>Перший рівень нормалізує текст, розпізнає графеми, збирає компоненти голосних незалежно від їхнього візуального порядку та визначає межі складових структур. Він також розрізняє основні сучасні лаоські графеми, цифри, пунктуацію, повторювальні знаки й спеціальні символи письма.</p>
+<h3>8.2. Фонологічний рушій</h3>
+<p>Фонологічний рушій визначає початковий приголосний, його клас, голосне ядро, фіналь, тип складу та тон. Для кожного результату важливо зберігати не лише IPA, а й підстави його побудови: ідентифікатор правила, джерело даних, позиційні ознаки та статус упевненості.</p>
+<p>У проєкті застосовується гібридна детермінована архітектура: таблиці та правила забезпечують відтворюваний базовий аналіз, а додаткові словникові чи зовнішні підказки можуть уточнювати окремі випадки лише в межах визначених умов. Зовнішній рушій не повинен непомітно перезаписувати підтверджений результат основної моделі.</p>
+<h3>8.3. IPA → Ukrainian adapter</h3>
+<p>Український адаптер є окремим модулем. Його вхід — IPA, його вихід — практичний український запис. Він не визначає лаоські тони, не розбирає лаоські графеми та не виводить фонеми з романізації. Це розділення дає змогу перевіряти фонологічну модель та українські відповідники незалежно.</p>
+<h3>8.4. Режим романізації</h3>
+<p>Романізаційний адаптер обробляє латинські профілі окремо від фонетичного шляху. Він може зіставляти початковий елемент, голосне ядро й фіналь, але його результат має бути позначений як передача за романізацією, а не як IPA-підтверджена вимова.</p>
+<h3>8.5. Перевірка узгодженості</h3>
+<ul>
+<li>однаковий вхід має давати відтворюваний структурний розбір;</li>
+<li>Python- і браузерна реалізації мають узгоджуватися на контрольних прикладах;</li>
+<li>IPA та український результат мають зберігати однаковий порядок сегментів;</li>
+<li>адаптер не повинен створювати сегменти, відсутні у вхідному IPA;</li>
+<li>позначки невизначеності та походження правила мають бути доступні для перевірки;</li>
+<li>зміни в таблицях відповідників мають перевірятися окремо від змін у фонологічних правилах.</li>
+</ul>
+<div class="note"><strong>Підсумковий принцип:</strong> якість української форми залежить від якості попереднього фонологічного аналізу. Український адаптер має бути послідовним і прозорим, але не повинен приховувати невизначеність, яку ще не розв’язано на рівні лаоської вимови.</div>
+</section>
+
+<div class="method-footer"><span>Лаоська → Українська · Методологія фонетичної системи</span><span><a href="./">Повернутися до інструмента</a> · <a href="#methodology">На початок сторінки ↑</a></span></div>
+</main>
+<footer><span><span translate="no">ClippyFirst</span> · Lao → Ukrainian Phonetic System</span><span>Методологія української фонетичної передачі</span></footer>
+</body>
+</html>
