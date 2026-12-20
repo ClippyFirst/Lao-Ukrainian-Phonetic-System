@@ -1,140 +1,727 @@
-# Methodology
+# Методологія української фонетичної системи для лаоської мови
 
-Primary scope: contemporary Standard Lao with a Vientiane-oriented reference model where supported. Regional, historical and Tai varieties are not silently mixed into the core.
+## Структура методології
 
-Pipeline:
+1. Вступ і призначення системи.
+2. Фонетичний принцип і IPA.
+3. Таблиці основних відповідників.
+4. Позиційні правила.
+5. Особливі фонетичні явища.
+6. Правила практичного написання.
+7. Повна таблиця транскрипції.
+8. Рушії та українські адаптери.
 
-**Unicode → normalization → graphemic parsing → syllable structure → consonant class → vowel/length → live/dead → tone → phonology → IPA → Ukrainian target → practical orthography**
+---
 
-Critical separations:
+## 1. Вступ і призначення системи
 
-- grapheme ≠ phoneme;
-- consonant class ≠ phonetic realization;
-- tone mark ≠ tone;
-- tone ≠ Ukrainian stress;
-- Unicode order ≠ phonological order;
-- structural generation ≠ lexical attestation;
-- phonemic IPA ≠ surface phonetics;
-- Russian/Serbian/Bulgarian output ≠ Ukrainian source-of-truth.
+**Lao → Ukrainian Phonetic System** — авторська система практичної української фонетичної передачі лаоської мови. Її призначення — відтворювати українськими літерами звукову структуру лаоських слів і висловів на підставі фонологічного аналізу вихідної мови.
 
-Lao-specific handling includes context-sensitive ອ, structural ຳ, sequence-like ໜ/ໝ, and a separate Pali/Sanskrit namespace.
+Система не є механічною заміною лаоських знаків українськими літерами. Вона розглядає письмо, склад, фонологічні ознаки, IPA та українську практичну форму як окремі рівні обробки. Це дає змогу враховувати позицію приголосного, тип голосного, довготу, складовий тип і тон.
 
-## Tone-mark selector domain
+Основний орієнтир — сучасна стандартна лаоська мова з в'єнтьянською референтною моделлю вимови там, де її підтримують джерела та реєстри проєкту. Фонетичні характеристики регіональних, історичних і споріднених тайських різновидів не переносяться до основної моделі автоматично.
 
-The Vientiane-oriented selector applies written tone-mark rules only to **live/open syllables**. A marked dead/checked syllable (short-vowel syllable or a syllable closed by a stop) does not receive a tone from this matrix; its tone remains unresolved and the analysis is marked `ANALYSIS DEPENDENT`. This is a conservative domain restriction, not a claim that every possible string containing a tone mark is a well-formed Lao syllable.
+Система розв'язує такі завдання:
 
-The two common marks, `mai ek` (່) and `mai tho` (້), retain their class-dependent live-syllable mappings. The less common `mai ti` (໊) and `mai catawa` (໋) are represented only for middle-class onsets: high-falling and low-rising, respectively. Appen Butler Hill's *Language Specific Peculiarities Document for Lao as Spoken in Laos* (p. 14) explicitly describes all tone marks as used with open syllables and identifies the latter two as rare in modern writing and restricted to mid-class consonants. The SEAsite Vientiane chart independently places its two common tone-mark columns under live syllables. See the source-linked claims `CLM-LAO-VIENTIANE-TONE-MATRIX` and `CLM-LAO-TONE-RARE-MARKS` in the evidence registry.
+- структурний розбір лаоського письма та визначення складових одиниць;
+- визначення початкових приголосних, їхніх класів і кінцевих приголосних;
+- розпізнавання простих і складних голосних, їхньої якості та довготи;
+- визначення типу рими й складового класу;
+- обчислення тону за фонологічним оточенням;
+- побудова фонемного запису IPA;
+- адаптація IPA до української графіки;
+- пояснення результату через послідовність застосованих фонетичних і графічних правил.
 
-For tone classification, **phonetic vowel length and rhyme type are separate properties**. A short diphthong can form an open/live rhyme; the short/long label alone must not force it into the dead class. The `AM` spelling includes a nasal coda and is live for the same reason as an overt sonorant-final syllable. The canonical vowel registry records `nucleus_type` and `coda_class`, and both engines use those fields before falling back to monophthong length. Ueda (1994, pp. 96–97) describes VV rhymes as permitting an absent coda and contrasts them with short monophthongs, which generally require a coda; the source-linked implementation claim is `CLM-LAO-OPEN-RHYMES`.
+У системі розрізняються три рівні: **лаоське оригінальне письмо**, **IPA** як фонетично-фонологічне представлення та **українська практична передача** як результат застосування українського адаптера.
 
+## 2. Фонетичний принцип і IPA
 
-The Ukrainian target is the external canonical inventory. Comparative Cyrillic systems are evidence and diagnostics, not hidden source-of-truth tables.
+Система побудована на фонетичному принципі. Центральним посередником між лаоським написанням та українською передачею є IPA — Міжнародний фонетичний алфавіт.
 
+Основний ланцюжок перетворення:
 
-## Optional romanization-to-Ukrainian mode
+**Лаоський текст → нормалізація Unicode → графемний розбір → складова структура → фонологічний аналіз → IPA → український адаптер → український практичний запис.**
 
-The service offers a second, explicitly lower-information method alongside the primary phonetic method:
+### 2.1. Роль IPA
 
-- **Phonetic (default):** Lao → structural/phonological analysis → IPA → Ukrainian practical adaptation.
-- **By romanization:** Lao → provisional CLDR Lao-Latin/BGN transform → source-grapheme/romanization crosswalk → independent romanized-syllable parser → Ukrainian syllable assembly.
-- **Direct romanization input:** user-supplied BGN/PCGN-derived CLDR or bounded ALA-LC 2012 Latin text → profile normalization (when applicable) → independent onset/nucleus/coda parser → Ukrainian syllable assembly. No Lao source evidence or IPA is fabricated.
+IPA фіксує звукові одиниці, які визначені під час аналізу лаоської мови. Український адаптер отримує вже сформований типізований фонетичний результат, а не читає лаоські графеми безпосередньо.
 
-The second route is not a letter-by-letter Latin-to-Cyrillic transliterator. It parses the romanized string into a **syllable onset, vowel nucleus and coda**, then checks all three against the original Lao syllable: the onset grapheme must agree with the romanized onset, the source vowel-structure ID must permit the parsed CLDR nucleus, and a supported coda grapheme must agree with the CLDR coda output. This source evidence can resolve ambiguities that Latin spelling alone cannot, including `kam` as either `ka+m` (an A nucleus plus final ມ) or `k+am` (the single AM vowel nucleus). Without the original Lao structure, the ambiguous romanized form remains partial. A Latin digraph can encode one Lao phoneme rather than two independent consonants, and CLDR's transform is not position-sensitive for every consonant. The route does not consume the IPA string or call the phonetic target adapter; it uses the source grapheme and vowel registries plus documented orthographic correspondences to validate onset, nucleus and supported coda. The IPA-first engine remains unchanged. The user selects the method explicitly; there is no silent fallback. Input rejected by Lao validation is not passed through the romanization method. The main copy action follows the selected Ukrainian result.
+Це принципове розмежування:
 
-### Direct Latin input and profile limits
+- лаоська графема не дорівнює автоматично одному звукові;
+- клас приголосного є структурною ознакою, а не окремим звуком;
+- написаний знак тону є селектором тонового правила, а не самим тоном;
+- довгота голосного зберігається в IPA, навіть якщо український запис не подвоює голосну;
+- тон є супрасегментною характеристикою лаоського складу, а не українським словесним наголосом;
+- український адаптер працює з IPA-сегментами та їхніми типами, а не з вихідним лаоським письмом.
 
-The service accepts a romanized Lao string directly, without requiring a Lao-script source. The profile selector supports BGN/PCGN 1966 / CLDR Lao-Latin and a bounded ALA-LC 2012 normalization profile; automatic selection is only a heuristic based on distinctive ALA-LC diacritics, modifier-apostrophe vowels, `oe`, and the `ny` spelling before a vowel. When the convention is known, explicit selection is preferred.
+### 2.2. Фонемний запис і фонетична реалізація
 
-Direct BGN/PCGN parsing also applies note 4 from the 1966 agreement: a word-initial onsetless vowel may be unmarked, but a medial onsetless syllable must be hyphenated. This keeps the documented Viangchan parse unambiguous without relaxing the parser's general ambiguity gate.
+Основний рушій формує фонемний IPA. Поля для широкої поверхневої транскрипції та зовнішньої IPA-відповіді відокремлені від фонемного запису: вони не заповнюються копіюванням фонемного рядка.
 
-The ALA-LC 2012 normalizer now follows the table's listed vowel spellings for the implemented subset: `u` vs `ū`, `uʼ` vs `ūʼ`, `e`/`ē`, `æ`/`ǣ`, `oe`/`ōe`, `ia`/`īa`, `ua`/`ūa`, `ai`/`āi`, `ao` and `am`. It keeps `ny` as an ALA-LC palatal-nasal onset rather than rewriting it to the BGN/PCGN `gn` token. When Lao source syllable groups are supplied, the onset crosswalk is also profile-specific (`ຊ` → `s`, `ຍ` → `ny`), rather than validating ALA-LC input against BGN/CLDR onset aliases. Final-position parsing is profile-specific: `k`, `ng`, `t`, `p`, `n`, `m`, and final `ວ` represented by `o` after a vowel. When source syllable structure is supplied, the ALA-LC crosswalk validates against the LOC final-position values (including `ດ` → `t`, `ບ` → `p`, `ຣ/ລ` → `n`, and `ວ` → `o`) rather than reusing BGN/CLDR finals (`d`, `b`, `r/l`, `v`). LOC Note 2 also treats final `ຍ` as the closing `i` of the `ai`/`āi` diphthong; the crosswalk validates it as part of the `ai` nucleus rather than a consonant coda. Parenthesized final values apply to loanword cases; the romanization cannot reveal which underlying Lao consonant was used when multiple source consonants share one Latin value. ALA-LC `x`, BGN/PCGN `gn`, final `s`, `v`, `r` and `l` are not accepted as ALA-LC final spellings. The profile still does not implement initial `ʻ` as a Ukrainian target, medial `w` clusters, every contextual `ວ` alternation, or all loanword and word-boundary rules. In particular, a normalized `ūa` sequence such as `būak` may admit both a one-syllable and a multi-syllable parse without source boundaries; it is deliberately returned as PARTIAL rather than guessed. This bounded profile must not be described as full ALA-LC conformance.
+У результаті можуть зберігатися фонемний IPA, тип кожного сегмента, межі складів, довгота голосного, категорія тону та тоновий контур, походження правила й позначки невизначеності.
 
-RTGS appears among romanization schemes used for Lao in the LDC language-specific documentation, but a complete normative Lao RTGS mapping is not established by that source. The Thai RTGS standard must not be applied to Lao without a separately evidenced Lao adaptation. Informal karaoke/French-style spellings are likewise not auto-guessed.
+### 2.3. Два способи отримання української форми
 
-Direct romanization input is an orthographic route, not a pronunciation reconstruction. It cannot restore tones, vowel length, consonant-class distinctions or other information omitted by the input convention. If a string has multiple valid syllable parses, the parser preserves the unresolved fragment in `⟦…⟧` and marks the result PARTIAL. It does not create an IPA result from the romanized spelling.
+**Фонетичний спосіб — основний:** лаоське письмо → фонологічний аналіз → IPA → український адаптер → українська форма.
 
-### Syllable-level mapping policy
+**Спосіб за романізацією — окремий:** лаоське письмо або введений латинський запис → аналіз складу в романізації → українське складання.
 
-The current [CLDR Lao-Latin transform](https://github.com/unicode-org/cldr/blob/7afa5cdb6b7fe7ae65f934c6dbaa374f25b5a616/common/transforms/Lao-Latin.xml) is provisional and based on the BGN/PCGN 1966 Lao romanization material reproduced in the [Estonian Institute of Language / UNGEGN status report](https://eki.ee/wgrs/rom2_lo.pdf). That report explicitly distinguishes syllable-initial and syllable-final consonant spellings, and documents the vowel nuclei. It also states that no Lao romanization system has been approved at UN conferences and that Laos has no national romanization system. Accordingly, the project labels this route as a provisional romanization-based method, not as an official or universal standard.
+Романізаційний спосіб не створює IPA і не є спрощеним варіантом фонетичного адаптера. Він розбирає романізовану форму на початковий приголосний, голосне ядро та кінцевий елемент. Якщо доступне вихідне лаоське написання, розбір зіставляється з його складовою структурою.
 
-The project mapping table is position-sensitive:
+## 3. Таблиці основних відповідників
 
-| Position | Lao source grapheme | CLDR form | Ukrainian target |
+### 3.1. Приголосні
+
+У лаоській мові приголосні розподіляються на три орфографічні класи: високий, середній і низький. Клас бере участь у визначенні тону, але сам по собі не є фонетичною реалізацією приголосного.
+
+| Лаоська графема | Клас | IPA на початку складу | IPA в кінці складу | Українська передача |
+|---|---|---|---|---|
+| ກ | середній | /k/ | /k/ | к |
+| ຂ | високий | /kʰ/ | — | к' |
+| ຄ | низький | /kʰ/ | — | к' |
+| ງ | низький | /ŋ/ | /ŋ/ | нг |
+| ຈ | середній | /t͡ɕ/ | — | ч |
+| ຊ | низький | /s/ | — | с |
+| ຍ | низький | /ɲ/ | /j/ | нь; у кінці — й |
+| ດ | середній | /d/ | /t/ | д; у кінці — т |
+| ຕ | середній | /t/ | — | т |
+| ຖ | високий | /tʰ/ | — | т' |
+| ທ | низький | /tʰ/ | — | т' |
+| ນ | низький | /n/ | /n/ | н |
+| ບ | середній | /b/ | /p/ | б; у кінці — п |
+| ປ | середній | /p/ | — | п |
+| ຜ | високий | /pʰ/ | — | п' |
+| ຝ | високий | /f/ | — | ф |
+| ພ | низький | /pʰ/ | — | п' |
+| ຟ | низький | /f/ | — | ф |
+| ມ | низький | /m/ | /m/ | м |
+| ຢ | середній | /j/ | — | й |
+| ຣ | низький | /l/ у сучасній моделі | /n/ у реєстрі | л; позиційне читання |
+| ລ | низький | /l/ | — | л |
+| ວ | низький | /ʋ/ | /w/ | в |
+| ສ | високий | /s/ | — | с |
+| ຫ | високий | /h/ | — | г |
+| ອ | середній | /ʔ/ або нульовий носій голосного | — | окремо не передається |
+| ຮ | низький | /h/ | — | г |
+| ໜ | високий | /n/ | — | н |
+| ໝ | високий | /m/ | — | м |
+
+Графеми ໜ та ໝ функціонують як цілісні висококласові початкові приголосні. Їх не слід читати як послідовності чутного /h+n/ або /h+m/: компонент ຫ у відповідних традиційних написаннях виконує класову функцію.
+
+Для ຣ у сучасній лаоській моделі основним є /l/. Читання /r/ пов'язане з іншими, зокрема запозиченими або історичними, вимовами й не підставляється автоматично замість сучасного значення.
+
+### 3.2. Голосні
+
+У реєстрі голосних зберігаються ідентифікатор структури, лаоський графічний шаблон, IPA, довгота, позиція знака та тип ядра. Знак голосного може розміщуватися перед приголосним, над ним, під ним, після нього або охоплювати кілька позицій.
+
+| ID | Лаоський шаблон | IPA | Довгота | Тип | Українська передача |
+|---|---|---|---|---|---|
+| A | ະ | /a/ | короткий | монофтонг | а |
+| A2 | ັ | /a/ | короткий | монофтонг | а |
+| AA | າ | /aː/ | довгий | монофтонг | а |
+| I | ິ | /i/ | короткий | монофтонг | і |
+| II | ີ | /iː/ | довгий | монофтонг | і |
+| Y | ຶ | /ɯ/ | короткий | монофтонг | и |
+| YY | ື | /ɯː/ | довгий | монофтонг | и |
+| U | ຸ | /u/ | короткий | монофтонг | у |
+| UU | ູ | /uː/ | довгий | монофтонг | у |
+| E | ເ◌ະ, ເ◌ັ◌ | /e/ | короткий | монофтонг | е |
+| EE | ເ◌ | /eː/ | довгий | монофтонг | е |
+| AE | ແ◌ະ, ແ◌ັ◌ | /ɛ/ | короткий | монофтонг | е |
+| AEE | ແ◌ | /ɛː/ | довгий | монофтонг | е |
+| O | ໂ◌ະ, ◌ົ | /o/ | короткий | монофтонг | о |
+| OO | ໂ◌ | /oː/ | довгий | монофтонг | о |
+| AW | ເ◌າະ | /ɔ/ | короткий | монофтонг | о |
+| AWW_SHORT_ALT | ◌ັອ | /ɔ/ | короткий | монофтонг | о |
+| AWW | ◌ໍ | /ɔː/ | довгий | монофтонг | о |
+| AWW_MEDIAL | ◌ອ | /ɔː/ | довгий | монофтонг | о |
+| OE | ເ◌ິ | /ɤ/ | короткий | монофтонг | е |
+| OEE | ເ◌ີ | /ɤː/ | довгий | монофтонг | е |
+| IA | ເ◌ັຍ, ◌ັຽ | /iə/ | короткий | дифтонг | іа |
+| IA_LONG | ເ◌ຍ, ເ◌ັຽ, ◌ຽ | /iːə/ | довгий | дифтонг | іа |
+| UA | ເ◌ຶອ | /ɯə/ | короткий | дифтонг | иа |
+| UA_LONG | ເ◌ືອ | /ɯːə/ | довгий | дифтонг | иа |
+| UO | ◌ົວະ | /uə/ | короткий | дифтонг | уа |
+| UO_LONG | ◌ົວ | /uːə/ | довгий | дифтонг | уа |
+| UO_SHORT_ALT | ◌ັວ | /uə/ | короткий | дифтонг | уа |
+| UO_LONG_ALT | ◌ວ | /uːə/ | довгий | дифтонг | уа |
+| UO_LONG_OPEN | ◌ວາ | /uːə/ | довгий | дифтонг | уа |
+| AI | ໄ◌ | /ai/ | короткий | дифтонг | ай |
+| AI2 | ໃ◌ | /ai/ | короткий | дифтонг | ай |
+| AW_LONG | ເ◌ົາ | /aw/ | короткий | дифтонг | ав |
+| AM | ◌ຳ | /am/ | короткий | структурна голосна з носовим фінальним елементом | ам |
+| OEY | ເ◌ີຍ | /ɤːj/ | довгий | дифтонг | е + й |
+| OOY | ໂ◌ຍ | /oːj/ | довгий | дифтонг | о + й |
+| AEW | ແ◌ວ | /ɛːw/ | довгий | дифтонг | е + в |
+| AOY | ◌ອຍ | /ɔːj/ | довгий | дифтонг | о + й |
+| AAJ | ◌າຽ | /aːj/ | довгий | дифтонг | ай |
+
+Українська передача голосних є практичною адаптацією: довгі й короткі варіанти однієї якості зазвичай мають однакове українське написання. Відмінність довготи при цьому залишається в IPA та структурних метаданих.
+
+### 3.3. Складні звуки та сполучення
+
+Окремий реєстр містить одинадцять написань із графемою ວ після базового приголосного. У фонетичному аналізі вони представлені через надрядковий знак лабіалізації /ʷ/:
+
+| Лаоське сполучення | Базова графема | Клас | IPA початкового елемента |
 |---|---|---|---|
-| Onset | ກ | `k` | `к` |
-| Onset | ຂ/ຄ | `kh` | `к'` (aspirated /kʰ/) |
-| Onset | ງ | `ng` | `нг` |
-| Onset | ຈ | `ch` | `ч` |
-| Onset | ສ | `s` | `с` |
-| Onset | ຊ | `x` | `с` (not literal /ks/) |
-| Onset | ຍ | `gn` | `нь` |
-| Onset | ດ/ຕ | `d/t` | `д/т` |
-| Onset | ຖ/ທ | `th` | `т'` (aspirated /tʰ/) |
-| Onset | ນ | `n` | `н` |
-| Onset | ບ/ປ | `b/p` | `б/п` |
-| Onset | ຜ/ພ | `ph` | `п'` (aspirated /pʰ/) |
-| Onset | ຝ/ຟ | `f` | `ф` |
-| Onset | ມ | `m` | `м` |
-| Onset | ຢ | `y` | `й` |
-| Onset | ຣ/ລ | `r/l` | `л` (modern default for ຣ) |
-| Onset | ວ | `v` | `в` |
-| Onset | ຫ/ຮ | `h` | `г` (/h/, not aspiration) |
-| Onset | ໜ | `n` | `н` (silent ຫ + ນ) |
-| Onset | ໝ | `m` | `м` (silent ຫ + ມ) |
-| Nucleus | vowel combinations | CLDR sequences | project-defined Ukrainian vowel complexes |
-| Coda | ກ/ງ | `k/ng` | `к/нг` |
-| Coda | ດ/ບ | `d/b` | `т/п` |
-| Coda | ນ/ມ | `n/m` | `н/м` |
-| Coda | ຍ | `gn` (CLDR alias; BGN final form is `y`) | `й` |
-| Coda | ວ | `v` | `о` (or `оу` after `i`) |
+| ຖວ | ຖ | високий | /tʷʰ/ |
+| ທວ | ທ | низький | /tʷʰ/ |
+| ຈວ | ຈ | середній | /tɕʷ/ |
+| ກວ | ກ | середній | /kʷ/ |
+| ຂວ | ຂ | високий | /kʷʰ/ |
+| ຄວ | ຄ | низький | /kʷʰ/ |
+| ອວ | ອ | середній | /ʔʷ/ |
+| ສວ | ສ | високий | /sʷ/ |
+| ຊວ | ຊ | низький | /sʷ/ |
+| ງວ | ງ | низький | /ŋʷ/ |
+| ລວ | ລ | низький | /lʷ/ |
 
-**The former blanket rule `h → г` was linguistically wrong for BGN digraphs.** In `kh`, `th`, and `ph`, the letter `h` is part of the conventional spelling of aspirated Lao stops, not a separate /h/ segment. The correct project outputs are therefore `к'`, `т'`, and `п'`. A standalone `h` from Lao ຫ or ຮ represents /h/ and maps to `г`. The source-to-romanization check must agree for onset, source vowel ID and supported coda before the Ukrainian syllable is emitted; a mismatch or missing alignment is withheld as `PARTIAL`.
+Усі ці написання зберігають клас першої приголосної. Графема ວ у такій позиції не перетворюється автоматично на окремий звук /w/: розрізняються одиничний лабіалізований приголосний /Cʷ/ та послідовність /Cw/.
 
-The vowel crosswalk is also position-aware and is checked against the source parser's `VOWEL:<ID>` trace:
+### 3.4. Відповідники IPA → українська передача
 
-| Source vowel IDs | CLDR nucleus accepted by the adapter | Ukrainian nucleus |
+Наведена нижче таблиця відтворює реєстр українських відповідників. Довгота в голосних зберігається на рівні IPA, а практичний український запис здебільшого не подвоює відповідну літеру.
+
+| IPA | Українська передача | Статус відповідника |
 |---|---|---|
-| A, A2, AA | `a` | а |
-| I, II | `i` | і |
-| Y, YY | `u` | и |
-| U, UU | `ou` | у |
-| E, EE | `é` | е |
-| AE, AEE | `è` | е |
-| O, OO | `ô` | о |
-| AW, AWW_SHORT_ALT, AWW | `o` | о |
-| OE, OEE | `eu` | е |
-| IA, IA_LONG | `ia` | іа |
-| UA, UA_LONG | `ua` | уа |
-| UO, UO_LONG, UO_SHORT_ALT | `oua` | уа |
-| AI, AI2 | `ai` | ай |
-| AW_LONG | `ao` or transform-shaped `ôa` | ао |
-| AM | `am` | ам |
+| /k/ | к | усталений |
+| /kʰ/ | к' | авторська політика |
+| /ŋ/ | нг | авторська політика |
+| /ɲ/ | нь (альтернатива: н) | авторська політика |
+| /tɕ/, /t͡ɕ/ | ч | усталений / авторський |
+| /d/ | д | усталений |
+| /t/ | т | усталений |
+| /tʰ/ | т' | авторська політика |
+| /p/ | п | усталений |
+| /pʰ/ | п' | авторська політика |
+| /b/ | б | усталений |
+| /m/ | м | усталений |
+| /n/ | н | усталений |
+| /s/ | с | усталений |
+| /f/ | ф | усталений |
+| /h/ | г | авторська практична відповідність |
+| /j/ | й | авторська політика |
+| /ʋ/ | в | авторська політика |
+| /w/ | в | авторська політика |
+| /r/ | р | позиційно й лексично залежний |
+| /l/ | л | авторська політика |
+| /ʔ/ | ∅ | окремо не передається |
+| /a/, /aː/ | а | усталений / авторський |
+| /i/, /iː/ | і | усталений / авторський |
+| /ɯ/, /ɯː/ | и | авторська апроксимація |
+| /u/, /uː/ | у | усталений / авторський |
+| /e/, /eː/ | е | усталений / авторський |
+| /ɛ/, /ɛː/ | е | авторська апроксимація |
+| /o/, /oː/ | о | усталений / авторський |
+| /ɔ/, /ɔː/ | о | авторська апроксимація |
+| /ɤ/, /ɤː/ | е | авторська апроксимація |
+| /iə/, /iːə/ | іа | послідовна передача |
+| /ɯə/, /ɯːə/ | иа | контекстуально залежна апроксимація |
+| /uə/, /uːə/ | уа | послідовна передача |
+| /ai/ | ай | авторська політика |
+| /aːj/ | ай | нейтралізація довготи в практичному записі |
+| /aw/ | ав | авторська політика |
+| /am/ | ам | структурна передача |
+| /ɡ/, /g/ | ґ | для твердого дзвінкого велярного |
+| /x/ | х | для справжнього /x/ |
+| /ɦ/ | г | відповідність українському /ɦ/ |
+| /t͡s/ | ц | авторська політика |
+| /d͡z/ | дз | авторська політика |
+| /t͡ʃ/ | ч | авторська політика |
+| /d͡ʒ/ | дж | авторська політика |
+| /ʃ/ | ш | авторська політика |
+| /ʒ/ | ж | авторська політика |
+| /tʲ/ | ть | авторська політика |
+| /dʲ/ | дь | авторська політика |
+| /nʲ/ | нь | авторська політика |
+| /lʲ/ | ль | авторська політика |
+| /rʲ/ | рь | контекстуально залежний |
+| /tɕʰ/ | ч' | контекстуально залежний |
+| /dʑ/, /d͡ʑ/ | дж | дзвінка альвеоло-палатальна африката |
+| /ʃt͡ʃ/ | щ | найдовший зареєстрований збіг |
 
-The romanization collapses distinctions such as short versus long vowels; this table validates the represented nucleus but does not reconstruct lost length. Source IDs whose material is deleted or not represented by the supported CLDR subset (for example, medial `ອ` cases) are withheld rather than inferred. The target vowel spelling is an explicit project orthographic policy, not a claim of phonetic equivalence.
+Реєстр також містить окремі записи для африкат і послідовностей, потрібних для адаптації інших фонетичних джерел. Їхня наявність не означає, що кожен із цих звуків входить до основного інвентарю сучасної лаоської мови.
 
-The CLDR transform also maps ຊ to `x`, but this `x` represents Lao /s/ and therefore maps to Ukrainian `с`, not `кс`. Modern ຣ defaults to /l/ in the project source registry and is rendered `л`; a historical or loanword /r/ reading is not guessed from the romanized letter alone. The crosswalk preserves the source grapheme so these aliases are not mistaken for literal Latin sounds.
+## 4. Позиційні правила
 
-The Lao syllable model does not license an arbitrary /k/+ /h/ onset cluster: [Richard Ishida's Lao Orthography Notes](https://r12a.github.io/scripts/laoo/lo.html) describes only restricted labialized onsets as productive audible clusters and separately describes written high-class sequences with ຫ. Consequently, `kh` must not be expanded into `кг`; a genuine /h/ is rendered `г` only when the Lao source identifies an /h/ onset. The adapter does not invent a single-syllable `кг` sequence to satisfy a literal reading of Latin letters. A genuine /k/ syllable followed by an independent /h/ onset remains two syllables: the supported Lao sequence `ກາຮາ` → `kaha` is assembled as `кага`, not reinterpreted as aspirated `kha`. Final `h` is not accepted as a Lao coda. **Important exception:** BGN/PCGN 1966 note 5 explicitly says that silent ຫ is generally omitted before sonorants and that ໜ/ໝ are abbreviated forms of ຫນ/ຫມ. The romanizer therefore removes the silent marker in the supported expanded forms ຫງ, ຫຍ, ຫນ, ຫມ, ຫລ and ຫວ, and treats ຫຼ as the /l/ form; the source parser preserves the written onset form while the crosswalk checks its underlying onset. The atomic ໜ/ໝ likewise cross-check as `n/m` → Ukrainian `н/м`, never as audible /h+n/ or /h+m/. BGN note 5 also lists an /r/ environment, but the current structural parser does not yet model ຫຣ as a high-class onset, so that case is deliberately not normalized by this implementation.
+### 4.1. Початок і кінець складу
 
-For preposed Lao vowels, the CLDR output can retain vowel-before-consonant order and can also leave a preposed marker before a postposed vowel nucleus (for example, `ékhôa`); the syllable adapter recognizes these patterns and assembles Ukrainian in onset-before-vowel order. The short `a` left after some literal CLDR transforms is treated as a transform artefact only in those recognized preposed patterns. The adapter parses the individual CLDR syllable forms `ékhôa` (`kh + ôa` → `к'ао`) and `niav` (`n + ia + v` → `ніао`). Without source evidence, `niav` has competing parses (`n + ia + v` versus `n + i` + `av`) and is withheld. With the original Lao syllable group, the crosswalk confirms ໜ as `n`, the `IA_LONG` nucleus as `ia`, and final ວ as `v`; the full `ເຂົ້າໜຽວ` sequence can therefore be resolved without inserting a guessed word boundary. The explicitly hyphenated romanization `ékhôa-niav` likewise yields `к'ао-ніао` when source syllable evidence is supplied. It also withholds `éku` because the provisional CLDR transform has deleted the Lao `ອ` that would distinguish the relevant vowel sequence. Position-sensitive final mappings follow the cited BGN/PCGN table; in particular, `d` and `b` become `t` and `p` in coda position, and final `v` is rendered as `o` (or `ou` after `i`).
+Одна лаоська приголосна графема може мати різні фонетичні значення залежно від позиції. Найвиразніші приклади:
 
-The segmenter uses dynamic parsing of the romanized string. If a complete unique syllable parse is not available, or if multiple parses are possible, the affected segment is retained in visible brackets and the result is marked `PARTIAL`. It does not guess word boundaries from spaces: Lao spaces are phrase-level, and romanization can be ambiguous when multiple syllables are concatenated without a delimiter. This remains a constrained syllable adapter, not a validated lexical segmenter.
+- ດ на початку складу відповідає /d/, а в кінці — /t/;
+- ບ на початку складу відповідає /b/, а в кінці — /p/;
+- ງ, ນ і ມ можуть бути початковими та кінцевими носовими;
+- ຍ на початку відповідає /ɲ/, а в кінці — /j/;
+- ວ на початку відповідає /ʋ/, а в кінці — /w/.
 
-These mappings are explicit project policy for the romanized spelling, not a claim that the romanization preserves pronunciation. This route cannot restore tone, vowel length, consonant-class distinctions, or any other information absent from the Latin form. The upstream CLDR implementation is itself a constrained provisional subset, not a full ICU transform interpreter. A complete software parse therefore does not imply a verified pronunciation.
+Тому таблиця приголосних не може застосовуватися як безпозиційна заміна графем.
 
-The adapter and selector are covered by deterministic tests for onset/nucleus/coda parsing, position-sensitive finals, preposed vowels, source-grapheme cross-checks, aspiration versus /h/, invalid final `h`, alias normalization, ambiguity withholding, and UI wiring. These tests establish software behavior for the implemented subset, not linguistic accuracy or completeness of the CLDR profile.
+### 4.2. Клас приголосного
 
+Клас початкової приголосної визначається до обчислення тону. Розрізняються високий, середній і низький класи.
 
-## Lao tone-mark storage order
+Для складених початкових написань із німим ຫ класова функція може зберігатися, хоча /h/ не входить до фактичної вимови. Атомарні ໜ і ໝ уже містять відповідну класову інформацію.
 
-The Lao orthography reference specifies that tone marks are stored after the base consonant or a superscript vowel sign; when an onset is written with multiple characters, the mark is attached to the second character. The AM sign `ຳ` is a spacing letter, so the tone mark precedes it (for example, `ກ່ຳ`). This storage order is distinct from the visual stacking performed by fonts. The parser now rejects a mark placed before a following combining vowel sign, after AM, after a coda, or before the onset. For malformed placement, it withholds IPA, tone, and Ukrainian output rather than normalizing the sequence into a plausible result. Valid forms such as `ກ່າ`, `ກິ່`, `ກ່ຳ`, `ຂວັ່ນ`, and `ຫຍ້າ` are preserved. This is an orthographic validation rule; it does not establish acoustic tone contours or independent pronunciation accuracy. Source: [Richard Ishida, Lao Orthography Notes](https://r12a.github.io/scripts/laoo/lo), sections on tone and code-point sequences.
+### 4.3. Попередні голосні
 
-## Restricted labialized onset inventory
+Знаки ເ, ແ, ໂ, ໃ та ໄ візуально записуються перед початковою приголосною. Під час фонологічного аналізу голосне ядро приєднується до відповідного складу, а українська форма складається у звичайному порядку: початковий приголосний, голосна частина, кінцевий елемент.
 
-The orthographic reference describes modern Lao syllables as `(C)w?V(C)`: one restricted onset class is written as a base consonant followed by `ວ`, with secondary labialization (`ʷ`) on the onset. The source lists eight phonological values: `tʷʰ`, `tɕʷ`, `kʷ`, `kʷʰ`, `ʔʷ`, `sʷ`, `ŋʷ`, and `lʷ`. The canonical `data/lao/onset_clusters.csv` registry records the eleven high/mid/low-class spellings and keeps tone class tied to the first consonant.
+Отже, порядок Unicode-запису не слід плутати з послідовністю фонем.
 
-Clusters are accepted only when the following nucleus is unrounded. Where both a base-onset plus UO-long-open rhyme and a labialized-onset plus AA rhyme consume the same `Cວາ` spelling, the parser returns `AMBIGUOUS_LABIALIZED_ONSET_VOWEL_BOUNDARY` and withholds IPA, tone, and target output. Rounded-nucleus cluster candidates are rejected. Preposed vowels are analyzed before the complete onset; silent high-class `ຫ` digraphs are recognized after the preposed vowel.
+### 4.4. Контекстуальна графема ອ
 
-The IPA adapter preserves the source's superscript-labialization notation. No Ukrainian correspondence is registered for these `ʷ` sequences, so the system deliberately exposes the IPA analysis but withholds Ukrainian output (`EVIDENCE LIMITED`). This is a target-adaptation gap, not a claim that a Ukrainian spelling has been validated. The cluster fixture is a structural grammar control, not independent pronunciation gold.
+ອ має кілька структурних функцій:
 
-Source: Richard Ishida, *Lao Orthography Notes*, syllable structure and onset sections (phonological inventory, spelling as base consonant + `ວ`, and tone-mark placement on the second character): https://r12a.github.io/scripts/laoo/lo.
+- може бути носієм голосної без окремого початкового сегмента;
+- у відповідних голосних структурах бере участь у формуванні /ɔː/;
+- у зареєстрованому сполученні ອວ бере участь у лабіалізованому початковому елементі /ʔʷ/.
+
+Її IPA визначається не ізольованим знаком, а всією складовою структурою.
+
+### 4.5. Кінцеві елементи й тип рими
+
+Кінцевий приголосний аналізується разом із голосним ядром. Рима визначає, чи належить склад до живого або мертвого типу у в'єнтьянській тоновій моделі.
+
+Для цього використовуються фонетична довгота, тип ядра та клас кінцевого елемента. Самої позначки «короткий» або «довгий» недостатньо: відкриті дифтонги та структура AM мають окрему класифікацію.
+
+## 5. Особливі фонетичні явища
+
+### 5.1. Придих
+
+Придих у системі позначається апострофом (') після відповідної української приголосної: **к'**, **т'**, **п'**.
+
+Таке позначення обране тому, що придих не вимовляється як окремий звук «г» або «х». В інших кириличних системах придих часто передають літерою «х», однак у цій українській системі апостроф запроваджено саме як графічний символ придиху. Він не читається як «х» у класичному розумінні й не додає до приголосного окремого фонемного сегмента /h/ або /x/.
+
+| IPA | Український запис |
+|---|---|
+| /kʰ/ | к' |
+| /tʰ/ | т' |
+| /pʰ/ | п' |
+
+Це розмежування також не дозволяє плутати придих із самостійним лаоським /h/, яке в авторській практичній передачі відтворюється як **г**.
+
+### 5.2. Тони
+
+У в'єнтьянській референтній моделі використовуються п'ять тонових категорій:
+
+| Категорія | Контур IPA |
+|---|---|
+| низхідно-висхідний низький | /˨˦/ |
+| висхідний високий | /˧˦/ |
+| високий рівний | /˧/ |
+| низхідний низький | /˨˩/ |
+| низхідний високий | /˥˨/ |
+
+Тон визначається сукупністю ознак: класом початкової приголосної, типом складу, довготою та типом голосного ядра, наявністю і типом письмового тонового знака.
+
+### 5.3. Тонові знаки
+
+| Лаоський знак | Назва | Роль у моделі |
+|---|---|---|
+| відсутній | без знака | базове правило для класу й типу складу |
+| ່ | mai ek | селектор тонового правила |
+| ້ | mai tho | селектор тонового правила |
+| ໊ | mai ti | рідкісний селектор для середнього класу |
+| ໋ | mai catawa | рідкісний селектор для середнього класу |
+
+У базовій таблиці для складів без тонового знака:
+
+| Клас | Живий склад | Мертвий довгий склад | Мертвий короткий склад |
+|---|---|---|---|
+| високий | низхідно-висхідний низький | низхідний низький | висхідний високий |
+| середній | низхідно-висхідний низький | низхідний низький | висхідний високий |
+| низький | висхідний високий | низхідний високий | високий рівний |
+
+Для живих складів із поширеними тоновими знаками:
+
+| Клас | ່ mai ek | ້ mai tho |
+|---|---|---|
+| високий | високий рівний | низхідний низький |
+| середній | високий рівний | низхідний високий |
+| низький | високий рівний | низхідний високий |
+
+Для рідкісних знаків у реєстрі задані правила лише для середнього класу: ໊ mai ti → низхідний високий; ໋ mai catawa → низхідно-висхідний низький.
+
+Тоновий знак не додається до українського запису як літера. Тон залишається в IPA та в окремих полях результату, а практичне українське написання передає сегментну основу слова.
+
+### 5.4. Довгота голосних
+
+Короткі й довгі голосні розрізняються в IPA за допомогою знака /ː/. Українська практична форма зазвичай не подвоює голосну для відображення кількості.
+
+- /a/ → а; /aː/ → а;
+- /i/ → і; /iː/ → і.
+
+Таким чином, довгота не губиться у фонетичному результаті, навіть якщо не дублюється в українській графіці.
+
+### 5.5. Носові та напівголосні
+
+Носові кінцеві приголосні зберігають власне місце творення: /m/ → м, /n/ → н, /ŋ/ → нг. Кінцеві /j/ та /w/ передаються як й та в. Початкове /ʋ/ також адаптується як в.
+
+### 5.6. Лабіалізація
+
+Знак /ʷ/ у IPA зберігає ознаку лабіалізації початкового приголосного. Він не переписується автоматично як окрема українська в: це змінило б кількість фонетичних сегментів. Відповідник /w/ → в застосовується тоді, коли /w/ присутній у типізованому IPA як окремий сегмент.
+
+### 5.7. Складова структура
+
+Лаоський склад аналізується як поєднання початкового елемента, голосного ядра та, за наявності, кінцевого елемента. Голосні можуть бути складеними й розташованими навколо приголосної графеми. Межі складів зберігаються у фонетичному результаті окремо від меж слів і фраз.
+
+## 6. Правила практичного написання
+
+### 6.1. Послідовність перетворення
+
+1. Зберегти вихідний лаоський текст і виконати передбачену Unicode-нормалізацію.
+2. Визначити графемні одиниці та їхню структурну роль.
+3. Розібрати послідовність на складові структури.
+4. Визначити початкову приголосну та її клас.
+5. Розпізнати голосне ядро, його якість і довготу.
+6. Визначити кінцевий елемент і тип рими.
+7. Обчислити тон за відповідним правилом.
+8. Побудувати типізований IPA-результат.
+9. Передати IPA українському адаптеру.
+10. Скласти український практичний запис зі збереженням меж складів і статусу фонетичного результату.
+
+### 6.2. Склади та слова
+
+Українська форма складається з адаптованих IPA-сегментів у межах кожного складу. Межі складових одиниць не виводяться з механічного підрахунку літер: вони надходять із графемного та фонологічного аналізу.
+
+Для складених голосних адаптер зберігає послідовність звукових компонентів. Наприклад, /iə/ передається як іа, /uə/ — як уа, /ai/ — як ай.
+
+### 6.3. Йотація на початку складу
+
+Коли склад починається з /j/ перед голосним, застосовується українська йотована передача для відповідних одиночних голосних:
+
+| IPA-послідовність | Українська форма |
+|---|---|
+| /ja/ | я |
+| /je/, /jɛ/ | є |
+| /ji/ | ї |
+| /jo/, /jɔ/ | йо |
+| /ju/ | ю |
+| /jɯ/ | йи |
+| /jɤ/ | йе |
+
+У середині складу та в кінцевій позиції /j/ передається як й. Послідовності з багатокомпонентним голосним ядром не згортаються в одну йотовану літеру без окремого правила.
+
+### 6.4. Написання власних назв
+
+Власні назви обробляються тим самим фонетичним ланцюжком, що й загальна лексика: лаоське написання → складовий аналіз → IPA → українська адаптація. Для імен та географічних назв не застосовується довільне читання латинської романізації замість вихідного письма.
+
+### 6.5. Словосполучення та фрази
+
+Пробіли та інші явні межі зберігаються як роздільники фразових фрагментів. Аналіз складової структури не означає автоматичного визначення лексичних меж у всьому реченні. У практичному записі зберігається послідовність вихідного вислову, а кожен склад проходить той самий фонетичний адаптер.
+
+### 6.6. Українська графічна політика
+
+- придих позначається апострофом після приголосної;
+- /h/ передається як г, а справжній /x/ — як х;
+- /ŋ/ передається послідовністю нг;
+- /ɯ/ та /ɤ/ передаються найближчими українськими голосними відповідниками;
+- довгота голосних не відтворюється подвоєнням букв;
+- тони зберігаються в IPA-результаті, а не перетворюються на український наголос;
+- для одного IPA-сегмента може використовуватися кілька українських літер, а зареєстрована українська графема щ може відповідати найдовшій послідовності /ʃt͡ʃ/.
+
+### 6.7. Приклади застосування
+
+| IPA | Українська передача |
+|---|---|
+| /kʰaː/ | к'а |
+| /tʰa/ | т'а |
+| /pʰa/ | п'а |
+| /ŋaː/ | нга |
+| /ɲaː/ | ньа |
+| /ʋaː/ | ва |
+| /iə/ | іа |
+| /uːə/ | уа |
+| /aw/ | ав |
+| /am/ | ам |
+
+Приклади показують роботу українського адаптера над IPA-послідовністю; вони не замінюють повного аналізу конкретної лаоської лексеми.
+
+## 7. Повна таблиця транскрипції
+
+У таблицях цього розділу зведено графеми й графемні комбінації з канонічного реєстру grapheme_inventory.csv, приголосного реєстру consonants.csv, голосного реєстру vowels.csv, реєстру початкових сполучень onset_clusters.csv та українського реєстру ukrainian_correspondences.csv.
+
+### 7.1. Приголосні графеми
+
+| Код Unicode | Графема | IPA / структурна роль | Українська передача |
+|---|---|---|---|
+| U+0E81 | ກ | /k/; фінальне /k/ | к |
+| U+0E82 | ຂ | /kʰ/ | к' |
+| U+0E84 | ຄ | /kʰ/ | к' |
+| U+0E86 | ຆ | палійська приголосна | — |
+| U+0E87 | ງ | /ŋ/; фінальне /ŋ/ | нг |
+| U+0E88 | ຈ | /t͡ɕ/ | ч |
+| U+0E89 | ຉ | палійська приголосна | — |
+| U+0E8A | ຊ | /s/ | с |
+| U+0E8C | ຌ | палійська приголосна | — |
+| U+0E8D | ຍ | /ɲ/ на початку; /j/ у кінці | нь / й |
+| U+0E8E | ຎ | палійська приголосна | — |
+| U+0E8F | ຏ | палійська приголосна | — |
+| U+0E90 | ຐ | палійська приголосна | — |
+| U+0E91 | ຑ | палійська приголосна | — |
+| U+0E92 | ຒ | палійська приголосна | — |
+| U+0E93 | ຓ | палійська приголосна | — |
+| U+0E94 | ດ | /d/ на початку; /t/ у кінці | д / т |
+| U+0E95 | ຕ | /t/ | т |
+| U+0E96 | ຖ | /tʰ/ | т' |
+| U+0E97 | ທ | /tʰ/ | т' |
+| U+0E98 | ຘ | палійська приголосна | — |
+| U+0E99 | ນ | /n/; фінальне /n/ | н |
+| U+0E9A | ບ | /b/ на початку; /p/ у кінці | б / п |
+| U+0E9B | ປ | /p/ | п |
+| U+0E9C | ຜ | /pʰ/ | п' |
+| U+0E9D | ຝ | /f/ | ф |
+| U+0E9E | ພ | /pʰ/ | п' |
+| U+0E9F | ຟ | /f/ | ф |
+| U+0EA0 | ຠ | палійська приголосна | — |
+| U+0EA1 | ມ | /m/; фінальне /m/ | м |
+| U+0EA2 | ຢ | /j/ | й |
+| U+0EA3 | ຣ | сучасне /l/; історичне або іншомовне /r/ | л / р |
+| U+0EA5 | ລ | /l/ | л |
+| U+0EA7 | ວ | початкове /ʋ/; фінальне /w/ | в |
+| U+0EA8 | ຨ | санскритська приголосна | — |
+| U+0EA9 | ຩ | санскритська приголосна | — |
+| U+0EAA | ສ | /s/ | с |
+| U+0EAB | ຫ | /h/ або висококласовий модифікатор | г; у складених написаннях не звучить |
+| U+0EAC | ຬ | палійська приголосна | — |
+| U+0EAD | ອ | носій голосного; контекстуально /ʔ/ або голосна структура | ∅ для носія |
+| U+0EAE | ຮ | /h/ | г |
+| U+0EDC | ໜ | атомарний висококласовий /n/ | н |
+| U+0EDD | ໝ | атомарний висококласовий /m/ | м |
+| U+0EDE | ໞ | приголосна кхму | — |
+| U+0EDF | ໟ | приголосна кхму | — |
+
+### 7.2. Голосні та голосні компоненти
+
+| Код Unicode | Графема | IPA / структурна роль | Українська передача |
+|---|---|---|---|
+| U+0EB0 | ະ | /a/ | а |
+| U+0EB1 | ັ | /a/ у відповідній структурі | а |
+| U+0EB2 | າ | /aː/ | а |
+| U+0EB3 | ຳ | /am/ | ам |
+| U+0EB4 | ິ | /i/ | і |
+| U+0EB5 | ີ | /iː/ | і |
+| U+0EB6 | ຶ | /ɯ/ | и |
+| U+0EB7 | ື | /ɯː/ | и |
+| U+0EB8 | ຸ | /u/ | у |
+| U+0EB9 | ູ | /uː/ | у |
+| U+0EBB | ົ | компонент голосних структур /o/, /uə/ | о / уа |
+| U+0EBD | ຽ | компонент дифтонга /iə/ або /iːə/ | частина іа |
+| U+0EC0 | ເ | попередній компонент /e/, /eː/, /ɤ/, /ɤː/, складених голосних | е-відповідник |
+| U+0EC1 | ແ | попередній компонент /ɛ/, /ɛː/ | е |
+| U+0EC2 | ໂ | попередній компонент /o/, /oː/ | о |
+| U+0EC3 | ໃ | компонент /ai/ | ай |
+| U+0EC4 | ໄ | компонент /ai/ | ай |
+| U+0ECD | ໍ | компонент /ɔː/ та відповідних структур | о |
+
+### 7.3. Складені голосні структури
+
+| Лаоська графемна структура | ID реєстру | IPA | Українська передача |
+|---|---|---|---|
+| ◌ະ | A | /a/ | а |
+| ◌ັ | A2 | /a/ | а |
+| ◌າ | AA | /aː/ | а |
+| ◌ິ | I | /i/ | і |
+| ◌ີ | II | /iː/ | і |
+| ◌ຶ | Y | /ɯ/ | и |
+| ◌ື | YY | /ɯː/ | и |
+| ◌ຸ | U | /u/ | у |
+| ◌ູ | UU | /uː/ | у |
+| ເ◌ະ / ເ◌ັ◌ | E | /e/ | е |
+| ເ◌ | EE | /eː/ | е |
+| ແ◌ະ / ແ◌ັ◌ | AE | /ɛ/ | е |
+| ແ◌ | AEE | /ɛː/ | е |
+| ໂ◌ະ / ◌ົ | O | /o/ | о |
+| ໂ◌ | OO | /oː/ | о |
+| ເ◌າະ | AW | /ɔ/ | о |
+| ◌ັອ | AWW_SHORT_ALT | /ɔ/ | о |
+| ◌ໍ | AWW | /ɔː/ | о |
+| ◌ອ | AWW_MEDIAL | /ɔː/ | о |
+| ເ◌ິ | OE | /ɤ/ | е |
+| ເ◌ີ | OEE | /ɤː/ | е |
+| ເ◌ັຍ / ◌ັຽ | IA | /iə/ | іа |
+| ເ◌ຍ / ເ◌ັຽ / ◌ຽ | IA_LONG | /iːə/ | іа |
+| ເ◌ຶອ | UA | /ɯə/ | иа |
+| ເ◌ືອ | UA_LONG | /ɯːə/ | иа |
+| ◌ົວະ | UO | /uə/ | уа |
+| ◌ົວ | UO_LONG | /uːə/ | уа |
+| ◌ັວ | UO_SHORT_ALT | /uə/ | уа |
+| ◌ວ | UO_LONG_ALT | /uːə/ | уа |
+| ◌ວາ | UO_LONG_OPEN | /uːə/ | уа |
+| ໄ◌ | AI | /ai/ | ай |
+| ໃ◌ | AI2 | /ai/ | ай |
+| ເ◌ົາ | AW_LONG | /aw/ | ав |
+| ◌ຳ | AM | /am/ | ам |
+| ເ◌ີຍ | OEY | /ɤːj/ | е + й |
+| ໂ◌ຍ | OOY | /oːj/ | о + й |
+| ແ◌ວ | AEW | /ɛːw/ | е + в |
+| ◌ອຍ | AOY | /ɔːj/ | о + й |
+| ◌າຽ | AAJ | /aːj/ | ай |
+
+### 7.4. Лабіалізовані початкові сполучення
+
+| Графема | IPA | Українська передача |
+|---|---|---|
+| ຖວ | /tʷʰ/ | окремий український відповідник не задається |
+| ທວ | /tʷʰ/ | окремий український відповідник не задається |
+| ຈວ | /tɕʷ/ | окремий український відповідник не задається |
+| ກວ | /kʷ/ | окремий український відповідник не задається |
+| ຂວ | /kʷʰ/ | окремий український відповідник не задається |
+| ຄວ | /kʷʰ/ | окремий український відповідник не задається |
+| ອວ | /ʔʷ/ | окремий український відповідник не задається |
+| ສວ | /sʷ/ | окремий український відповідник не задається |
+| ຊວ | /sʷ/ | окремий український відповідник не задається |
+| ງວ | /ŋʷ/ | окремий український відповідник не задається |
+| ລວ | /lʷ/ | окремий український відповідник не задається |
+
+### 7.5. Тонові, орфографічні та спеціальні знаки
+
+| Код Unicode | Графема | Функція | Фонетична передача |
+|---|---|---|---|
+| U+0EAF | ຯ | лаоський знак трикрапки | не має окремого IPA |
+| U+0EC6 | ໆ | знак повторення | повторює відповідну мовну одиницю |
+| U+0EC8 | ່ | mai ek | тоновий селектор |
+| U+0EC9 | ້ | mai tho | тоновий селектор |
+| U+0ECA | ໊ | mai ti | тоновий селектор |
+| U+0ECB | ໋ | mai catawa | тоновий селектор |
+| U+0ECC | ໌ | знак скасування | окрема орфографічна функція |
+| U+0EBA | ຺ | палійська вірама | окрема палійська орфографічна функція |
+| U+0ECE | ໎ | палійський знак ямаккан | окрема палійська орфографічна функція |
+
+### 7.6. Лаоські цифри
+
+Цифри не є фонетичними графемами. Вони зберігають числове значення, а в окремому числовому режимі можуть бути розгорнуті в лаоську словесну форму перед основним фонетичним аналізом.
+
+| Код Unicode | Цифра | Значення |
+|---|---|---:|
+| U+0ED0 | ໐ | 0 |
+| U+0ED1 | ໑ | 1 |
+| U+0ED2 | ໒ | 2 |
+| U+0ED3 | ໓ | 3 |
+| U+0ED4 | ໔ | 4 |
+| U+0ED5 | ໕ | 5 |
+| U+0ED6 | ໖ | 6 |
+| U+0ED7 | ໗ | 7 |
+| U+0ED8 | ໘ | 8 |
+| U+0ED9 | ໙ | 9 |
+
+### 7.7. Додаткові правила відповідників IPA → українська
+
+| IPA | Українська форма | Умови застосування |
+|---|---|---|
+| /ɡ/ | ґ | твердий дзвінкий велярний |
+| /g/ | ґ | ASCII-варіант запису /ɡ/ |
+| /x/ | х | самостійний велярний фрикативний |
+| /ɦ/ | г | дзвінкий глотковий фрикативний |
+| /t͡s/ | ц | африката |
+| /d͡z/ | дз | дзвінка африката |
+| /t͡ʃ/ | ч | постальвеолярна африката |
+| /d͡ʒ/ | дж | дзвінка постальвеолярна африката |
+| /ʃ/ | ш | постальвеолярний фрикативний |
+| /ʒ/ | ж | дзвінкий постальвеолярний фрикативний |
+| /tʲ/ | ть | палаталізований зубний зімкнений |
+| /dʲ/ | дь | палаталізований дзвінкий зубний |
+| /nʲ/ | нь | палаталізований носовий |
+| /lʲ/ | ль | палаталізований боковий |
+| /rʲ/ | рь | палаталізований дрижачий у відповідному читанні |
+| /tɕʰ/ | ч' | придихова африката в окремому джерельному записі |
+| /dʑ/, /d͡ʑ/ | дж | дзвінка альвеоло-палатальна африката |
+| /ʃt͡ʃ/ | щ | послідовність, що адаптується найдовшим збігом |
+
+## 8. Рушії та українські адаптери
+
+### 8.1. Авторський детермінований рушій ClippyFirst
+
+Основний авторський рушій — **hybrid-deterministic**. Він використовується як стандартний профіль у Python API, правилах CLI та браузерному рушії.
+
+Його обробка складається з таких етапів: нормалізація й перевірка лаоського Unicode-тексту; структурний розбір графем і складів; визначення класу початкової приголосної; визначення голосного ядра та довготи; аналіз кінцевого елемента й типу рими; визначення тону; формування IPA; передача типізованого IPA українському адаптеру.
+
+Профіль hybrid-deterministic використовує в'єнтьянську фонологічну модель як основу та застосовує зареєстровані контекстні відповідності, зіставлені з матеріалами MekongPhon. Заміна відбувається за конкретними фонологічними умовами, а не через механічне переписування всіх голосних або приголосних.
+
+У проєкті також присутні профілі **vientiane** та **mekongphon-reference**. Вони зберігають окремі варіанти правил для сумісності та порівняння фонетичних рішень.
+
+**Результат:** авторський рушій формує фонемний IPA з метаданими про склад, тон, довготу, походження правила та статус аналізу. Після цього основний український адаптер формує практичний запис.
+
+### 8.2. Український IPA-адаптер ClippyFirst
+
+Український адаптер реалізований окремо від лаоського парсера. Його вхід — типізований PhoneticResult, а не лаоський текст.
+
+Адаптер розбиває IPA на зареєстровані сегменти, застосовує таблицю data/lao/ukrainian_correspondences.csv, використовує найдовший відповідний IPA-фрагмент, враховує початкову йотацію, зберігає межі складів і передає невизначеність та походження результату. Він не підмінює IPA прямим зіставленням лаоських графем з українськими літерами.
+
+Однаковий контракт реалізований у Python- та браузерному адаптерах. Спільні тестові випадки перевіряють відповідність їхньої поведінки.
+
+### 8.3. MekongPhon Neural
+
+**MekongPhonEngine** — зовнішній нейромережевий рушій, який використовується як окреме джерело IPA. Він має тональний і нетональний режими та працює з фіксованими версіями моделей.
+
+Його результат містить початковий рядок IPA від моделі, ідентифікатор моделі та її ревізію, тип режиму, типізовані IPA-сегменти, статус і попередження, а також український результат, якщо всі потрібні IPA-відповідники наявні.
+
+Модельний IPA проходить той самий український IPA-адаптер. Зовнішній рушій не створює окремої прямої таблиці «лаоська графема → українська літера».
+
+### 8.4. Hybrid v2
+
+**Hybrid v2** — авторський двоканальний дослідницький режим, у якому розділено сегментну та тонову інформацію:
+
+- сегментний IPA й український результат залишаються за детермінованим ClippyFirst;
+- тональний MekongPhon надає окремий сирий тональний IPA-потік;
+- тонові контури можуть бути пов'язані зі складами лише за однозначного зіставлення їхньої послідовності з кількістю детермінованих складів;
+- початковий тональний IPA зберігається окремо, без штучного створення змішаного рядка.
+
+**Результат:** детермінований український запис і сегментний IPA, а також окремий тональний IPA MekongPhon з метаданими про зіставлення контурів.
+
+### 8.5. Meta-Hybrid v3
+
+**Meta-Hybrid v3** запускає три незалежні доріжки: детермінований ClippyFirst, нетональний MekongPhon і тональний MekongPhon.
+
+Рушій зіставляє сегментні результати, фіксує збіги та розбіжності й окремо аналізує тоновий потік. Він не проводить голосування між моделями й не замінює авторський український результат результатом зовнішньої моделі.
+
+**Результат:** один обраний український запис ClippyFirst, окремий звіт про сегментну узгодженість і окремі результати тонального та нетонального зовнішніх рушіїв.
+
+### 8.6. Сторонні рушії порівняння
+
+У дослідницькому порівнянні проєкту фігурують такі сторонні системи:
+
+| Рушій | Роль | Результат, який використовується |
+|---|---|---|
+| MekongPhon | Нейромережевий Lao G2P | Сирий тональний або нетональний IPA |
+| Lao2IPA 1.0.0 | Незалежний Lao G2P-компаратор | IPA-послідовність для зіставлення |
+| Epitran (lao-Laoo) | Мультимовний графемно-фонемний компаратор | Сегментний IPA |
+| orthography2ipa | Альтернативний графемно-фонемний компаратор | IPA за окремою специфікацією |
+| Phonetisaurus Lao | Статистичний G2P-компаратор | Модельна фонетична послідовність |
+| Transphone | Мультимовний G2P-компаратор | Сегментний та тональний вихід, коли доступний |
+| Goruut | Мультимовний IPA-фонемізатор | Зовнішня IPA-відповідь для аналізу |
+
+Сторонні рушії виконують роль незалежних джерел фонетичних гіпотез і порівняльних виходів. Їхні результати не підміняють авторський фонологічний аналіз та не обходять український IPA-адаптер.
+
+### 8.7. Результати роботи компонентів
+
+| Компонент | Вхід | Вихід |
+|---|---|---|
+| Лаоський графемний аналізатор | Лаоський Unicode-текст | Графемні та складові структури |
+| Фонологічний аналізатор ClippyFirst | Складова структура й реєстри | Приголосні, голосні, тип рими, тон |
+| IPA-формувач | Фонологічний результат | Типізований фонемний IPA |
+| Український IPA-адаптер | Типізований IPA | Українська практична форма |
+| MekongPhon Neural | Лаоський текст | Зовнішній тональний або нетональний IPA |
+| Hybrid v2 | Детермінований аналіз і тональний IPA | Український запис та окремі тонові зіставлення |
+| Meta-Hybrid v3 | Детермінований і два нейромережеві результати | Український запис та порівняльна структура |
+| Романізаційний адаптер | Лаоський або латинський романізований склад | Окрема українська форма за романізацією |
+
+---
+
+## Канонічні реєстри системи
+
+Таблиці цієї методології відповідають предметним реєстрам репозиторію:
+
+- data/lao/grapheme_inventory.csv — інвентар лаоських графем і структурних знаків;
+- data/lao/consonants.csv — приголосні, класи, початкові та кінцеві IPA-відповідники;
+- data/lao/vowels.csv — голосні, графічні шаблони, IPA, довгота й тип ядра;
+- data/lao/vowel_structures.csv — складені графічні та фонологічні структури голосних;
+- data/lao/codas.csv — класи кінцевих фонем;
+- data/lao/onset_clusters.csv — зареєстровані лабіалізовані початкові сполучення;
+- data/lao/tone_rules.csv — тонові правила;
+- data/lao/special_tone_rules.csv — спеціальні тонові умови;
+- data/lao/ukrainian_correspondences.csv — IPA → українська передача;
+- data/lao/ukrainian_labialization_policy.json — правила збереження лабіалізації в IPA та українській адаптації.
+
+Документ описує фонетичну архітектуру й відповідники системи; канонічні реєстри залишаються джерелом конкретних машинно-читаних значень.
