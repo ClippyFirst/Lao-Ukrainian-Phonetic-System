@@ -7,6 +7,7 @@ on:
     paths:
       - "index.html"
       - "system.html"
+      - "methodology.html"
       - "web/**"
       - "scripts/generate_web_data.py"
       - "scripts/build_web.py"
@@ -42,7 +43,7 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Run browser-engine and application tests
         run: npm test
-      - name: Build both public pages and generated data
+      - name: Build all public pages and generated data
         run: npm run build
       - name: Test actual static site in Chromium
         run: |
@@ -53,6 +54,9 @@ jobs:
           set -euo pipefail
           test -s dist/index.html
           test -s dist/system.html
+          test -s dist/methodology.html
+          grep -q 'href="./methodology.html"' dist/index.html
+          grep -q 'href="./methodology.html"' dist/methodology.html
           test -s dist/web/app.js
           test -s dist/web/data.js
           test -s dist/web/engine.js
@@ -95,6 +99,7 @@ jobs:
           base="${PAGE_URL%/}"
           curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "$base/" -o /tmp/index.html
           curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "$base/system.html" -o /tmp/system.html
+          curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "$base/methodology.html" -o /tmp/methodology.html
           curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "$base/web/app.js" -o /tmp/app.js
           curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "$base/web/data.js" -o /tmp/data.js
           curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "$base/web/engine.js" -o /tmp/engine.js
